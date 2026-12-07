@@ -1,0 +1,277 @@
+{
+ "task": "P7.13 dependency audit (report only; nothing was fixed or upgraded)",
+ "date": "2026-12-07",
+ "npm": {
+  "command": "npm audit --omit=dev --json",
+  "npm_version": "11.21.1",
+  "counts_by_severity": {
+   "info": 0,
+   "low": 0,
+   "moderate": 2,
+   "high": 7,
+   "critical": 2,
+   "total": 11
+  },
+  "dependencies_scanned": {
+   "prod": 232,
+   "dev": 360,
+   "optional": 79,
+   "peer": 0,
+   "peerOptional": 0,
+   "total": 626
+  },
+  "packages": {
+   "baseline-browser-mapping": {
+    "severity": "moderate",
+    "direct": false,
+    "range": ">=2.0.0 <2.11.0",
+    "fix_available": true,
+    "advisories": [
+     "https://github.com/advisories/GHSA-w5vr-8v7q-w6rv"
+    ]
+   },
+   "browserslist": {
+    "severity": "high",
+    "direct": false,
+    "range": "<=4.28.6",
+    "fix_available": true,
+    "advisories": [
+     "https://github.com/advisories/GHSA-73wf-gq98-2v4g",
+     "https://github.com/advisories/GHSA-c83g-rgw3-j3cx"
+    ]
+   },
+   "cross-spawn": {
+    "severity": "critical",
+    "direct": false,
+    "range": "7.0.0 - 7.1.0",
+    "fix_available": true,
+    "advisories": [
+     "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+     "https://github.com/advisories/GHSA-m6qr-m48x-3xhh",
+     "https://github.com/advisories/GHSA-w3gc-668g-rf8f"
+    ]
+   },
+   "fflate": {
+    "severity": "moderate",
+    "direct": false,
+    "range": "0.6.0 - 0.6.10 || 0.8.0 - 0.8.2",
+    "fix_available": true,
+    "advisories": [
+     "https://github.com/advisories/GHSA-px8p-9vwx-vf98"
+    ]
+   },
+   "lodash": {
+    "severity": "high",
+    "direct": false,
+    "range": "4.0.0 - 4.17.23",
+    "fix_available": true,
+    "advisories": [
+     "https://github.com/advisories/GHSA-r5fr-rjxr-66jc",
+     "https://github.com/advisories/GHSA-xxjr-mmjv-4gpg"
+    ]
+   },
+   "nanoid": {
+    "severity": "high",
+    "direct": false,
+    "range": "<=3.3.17",
+    "fix_available": true,
+    "advisories": [
+     "https://github.com/advisories/GHSA-28wg-ghj8-5hjv",
+     "https://github.com/advisories/GHSA-2v37-7h3g-55p8",
+     "https://github.com/advisories/GHSA-xwg4-73v4-xw9w"
+    ]
+   },
+   "next": {
+    "severity": "critical",
+    "direct": true,
+    "range": "9.3.4-canary.0 - 16.4.4",
+    "fix_available": true,
+    "advisories": [
+     "https://github.com/advisories/GHSA-2464-fhr4-w9xw",
+     "https://github.com/advisories/GHSA-267c-6grr-h53f",
+     "https://github.com/advisories/GHSA-26hh-7cqf-hhc6",
+     "https://github.com/advisories/GHSA-2xp9-vwfh-vxw4",
+     "https://github.com/advisories/GHSA-36qx-fr4f-26g5",
+     "https://github.com/advisories/GHSA-39w2-rjm5-chcv",
+     "https://github.com/advisories/GHSA-3g8h-86w9-wvmq",
+     "https://github.com/advisories/GHSA-3x4c-7xq6-9pq8",
+     "https://github.com/advisories/GHSA-4633-3j49-mh5q",
+     "https://github.com/advisories/GHSA-492v-c6pp-mqqv",
+     "https://github.com/advisories/GHSA-4c39-4ccg-62r3",
+     "https://github.com/advisories/GHSA-4jqv-mc3x-m676",
+     "https://github.com/advisories/GHSA-5f7q-jpqc-wp7h",
+     "https://github.com/advisories/GHSA-673q-mjm6-r5xr",
+     "https://github.com/advisories/GHSA-68g3-v927-f742",
+     "https://github.com/advisories/GHSA-6gpp-xcg3-4w24",
+     "https://github.com/advisories/GHSA-7qx7-33qx-rqx2",
+     "https://github.com/advisories/GHSA-89xv-2m56-2m9x",
+     "https://github.com/advisories/GHSA-8h8q-6873-q5fj",
+     "https://github.com/advisories/GHSA-955p-x3mx-jcvp",
+     "https://github.com/advisories/GHSA-9g9p-9gw9-jx7f",
+     "https://github.com/advisories/GHSA-c4j6-fc7j-m34r",
+     "https://github.com/advisories/GHSA-cjq9-62q9-8jv4",
+     "https://github.com/advisories/GHSA-f3mh-rxg3-f5g2",
+     "https://github.com/advisories/GHSA-f87g-xv8r-7p7x",
+     "https://github.com/advisories/GHSA-ffhc-5mcf-pf4q",
+     "https://github.com/advisories/GHSA-ggv3-7p47-pfv8",
+     "https://github.com/advisories/GHSA-gx5p-jg67-6x7h",
+     "https://github.com/advisories/GHSA-h25m-26qc-wcjf",
+     "https://github.com/advisories/GHSA-h27x-g6w4-24gq",
+     "https://github.com/advisories/GHSA-h64f-5h5j-jqjh",
+     "https://github.com/advisories/GHSA-jcc7-9wpm-mj36",
+     "https://github.com/advisories/GHSA-m99w-x7hq-7vfj",
+     "https://github.com/advisories/GHSA-mcj8-r9mp-w47p",
+     "https://github.com/advisories/GHSA-mg66-mrh9-m8jx",
+     "https://github.com/advisories/GHSA-mq59-m269-xvcx",
+     "https://github.com/advisories/GHSA-p293-qw3h-jr36",
+     "https://github.com/advisories/GHSA-p3m5-59mp-jv5r",
+     "https://github.com/advisories/GHSA-p9j2-gv94-2wf4",
+     "https://github.com/advisories/GHSA-pc58-hwjq-p385",
+     "https://github.com/advisories/GHSA-q4gf-8mx6-v5v3",
+     "https://github.com/advisories/GHSA-q8wf-6r8g-63ch",
+     "https://github.com/advisories/GHSA-rhh4-g77r-r9qj",
+     "https://github.com/advisories/GHSA-vfv6-92ff-j949",
+     "https://github.com/advisories/GHSA-wfc6-r584-vfw7"
+    ]
+   },
+   "postcss": {
+    "severity": "high",
+    "direct": true,
+    "range": "<=8.5.22",
+    "fix_available": true,
+    "advisories": [
+     "https://github.com/advisories/GHSA-6g55-p6wh-862q",
+     "https://github.com/advisories/GHSA-fxqj-rqcc-2cmp",
+     "https://github.com/advisories/GHSA-qx2v-qp2m-jg93",
+     "https://github.com/advisories/GHSA-r28c-9q8g-f849"
+    ]
+   },
+   "sharp": {
+    "severity": "high",
+    "direct": false,
+    "range": "<=0.35.5-rc.1",
+    "fix_available": true,
+    "advisories": [
+     "https://github.com/advisories/GHSA-f88m-g3jw-g9cj",
+     "https://github.com/advisories/GHSA-rgj7-g3m4-5g8c",
+     "https://github.com/advisories/GHSA-wq5f-xc86-pv6w"
+    ]
+   },
+   "source-map-js": {
+    "severity": "high",
+    "direct": false,
+    "range": "1.0.0 - 1.2.1",
+    "fix_available": true,
+    "advisories": [
+     "https://github.com/advisories/GHSA-68fv-2mgg-jv7q"
+    ]
+   },
+   "zod": {
+    "severity": "high",
+    "direct": true,
+    "range": "<4.6.6",
+    "fix_available": {
+     "name": "zod",
+     "version": "4.6.7",
+     "isSemVerMajor": true
+    },
+    "advisories": [
+     "https://github.com/advisories/GHSA-mrhx-c7xc-m3w5"
+    ]
+   }
+  }
+ },
+ "pip": {
+  "command": "pip-audit -f json (whole shared venv /mnt/e/Medlink/.venv)",
+  "pip_audit_version": "pip-audit 2.10.1",
+  "notes": [
+   "The venv is shared by the backend and the ML scripts, so this covers more than backend/pyproject.toml; backend_direct_dependency marks packages listed there.",
+   "pip-audit does not report severity; counts are by package and advisory id. Its JSON lists some advisories twice (n_vuln_entries vs unique_ids).",
+   "Not auditable: packages not on PyPI (torch CPU wheel)."
+  ],
+  "packages_scanned": 157,
+  "packages_with_vulns": 3,
+  "vuln_entries_total": 38,
+  "unique_ids_total": 36,
+  "skipped": [
+   {
+    "name": "torch",
+    "reason": "Dependency not found on PyPI and could not be audited: torch (2.15.0+cpu)"
+   }
+  ],
+  "vulnerable": [
+   {
+    "name": "chromadb",
+    "version": "1.5.9",
+    "backend_direct_dependency": true,
+    "n_vuln_entries": 5,
+    "unique_ids": 4,
+    "ids": [
+     "PYSEC-2026-311",
+     "PYSEC-2026-3813",
+     "PYSEC-2026-3814",
+     "PYSEC-2026-3815"
+    ],
+    "fix_versions": []
+   },
+   {
+    "name": "filelock",
+    "version": "4.2.4",
+    "backend_direct_dependency": false,
+    "n_vuln_entries": 30,
+    "unique_ids": 30,
+    "ids": [
+     "CVE-2026-144333",
+     "CVE-2026-144334",
+     "CVE-2026-144335",
+     "CVE-2026-144336",
+     "CVE-2026-144338",
+     "CVE-2026-144339",
+     "CVE-2026-144340",
+     "CVE-2026-144342",
+     "CVE-2026-144349",
+     "CVE-2026-144350",
+     "CVE-2026-144351",
+     "CVE-2026-144352",
+     "CVE-2026-144353",
+     "CVE-2026-144381",
+     "CVE-2026-144382",
+     "CVE-2026-144383",
+     "CVE-2026-144384",
+     "CVE-2026-144385",
+     "CVE-2026-144386",
+     "CVE-2026-144387",
+     "CVE-2026-144388",
+     "CVE-2026-144389",
+     "CVE-2026-144391",
+     "CVE-2026-144392",
+     "CVE-2026-144393",
+     "CVE-2026-144394",
+     "CVE-2026-144395",
+     "CVE-2026-144403",
+     "CVE-2026-144404",
+     "CVE-2026-144405"
+    ],
+    "fix_versions": [
+     "4.2.12",
+     "4.3.0"
+    ]
+   },
+   {
+    "name": "setuptools",
+    "version": "79.0.1",
+    "backend_direct_dependency": false,
+    "n_vuln_entries": 3,
+    "unique_ids": 2,
+    "ids": [
+     "GHSA-xmj3-9gf7-h52w",
+     "PYSEC-2026-3447"
+    ],
+    "fix_versions": [
+     "83.0.0",
+     "84.1.0"
+    ]
+   }
+  ]
+ }
+}
