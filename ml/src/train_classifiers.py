@@ -279,6 +279,41 @@ def train_xgb(Xtr, ytr, Xte, out_dir: Path, max_rounds: int = XGB_MAX_ROUNDS,
     return info
 
 
+def diagnose_xgb(Xtr, ytr, out_path: Path, rounds: int) -> dict:
+    """Diagnostic only (no model saved): the shared XGB settings for ``rounds`` rounds, logging the
+    fit-slice AND val-slice mlogloss and the size of the leaf values per round. Used to tell
+    optimisation divergence (fit loss rises) from overfitting (only val loss rises)."""
+    import xgboost as xgb
+
+    fit_idx, val_idx = val_split(ytr)
+    dfit = xgb.QuantileDMatrix(Xtr[fit_idx], label=ytr[fit_idx])
+    dval = xgb.QuantileDMatrix(Xtr[val_idx], label=ytr[val_idx], ref=dfit)
+    res: dict = {}
+    b = xgb.train(XGB_PARAMS, dfit, num_boost_round=rounds, evals=[(dfit, "fit"), (dval, "val")],
+                  evals_result=res, verbose_eval=1)
+    dump = b.get_dump(dump_format="json")
+    out = {"params": XGB_PARAMS, "rounds": []}
+    for r in range(rounds):
+        leaves: list[float] = []
+
+        def walk(n):
+            if "leaf" in n:
+                leaves.append(n["leaf"])
+            else:
+                for c in n["children"]:
+                    walk(c)
+
+        for t in dump[r * N_DISEASES:(r + 1) * N_DISEASES]:
+            walk(json.loads(t))
+        a = np.abs(np.array(leaves))
+        out["rounds"].append({"round": r, "fit_mlogloss": res["fit"]["mlogloss"][r],
+                              "val_mlogloss": res["val"]["mlogloss"][r],
+                              "max_abs_leaf": float(a.max()), "p99_abs_leaf": float(np.percentile(a, 99))})
+        print(out["rounds"][-1], flush=True)
+    out_path.write_text(json.dumps(out, indent=1), encoding="utf-8")
+    return out
+
+
 def library_versions() -> dict:
     import xgboost
 
@@ -294,6 +329,8 @@ def main() -> None:
     ap.add_argument("--rf-parallel", type=int, default=2, help="RF trees grown at once (RAM bound)")
     ap.add_argument("--xgb-max-rounds", type=int, default=XGB_MAX_ROUNDS)
     ap.add_argument("--time-rounds", type=int, default=None)
+    ap.add_argument("--diagnose-rounds", type=int, default=None,
+                    help="log fit/val mlogloss + leaf sizes for N rounds to xgb_diagnostic.json; no model")
     args = ap.parse_args()
     if getattr(args, "corpus_dir", None) is not None:
         args.corpus_dir = args.corpus_dir.resolve()
@@ -303,6 +340,9 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     Xtr, ytr = load_split(data_dir, "train")
     assert len(np.unique(ytr)) == N_DISEASES
+    if args.diagnose_rounds:
+        diagnose_xgb(Xtr, ytr, data_dir / "xgb_diagnostic.json", args.diagnose_rounds)
+        return
     if args.time_rounds:
         train_xgb(Xtr, ytr, None, out_dir, args.xgb_max_rounds, args.time_rounds)
         return

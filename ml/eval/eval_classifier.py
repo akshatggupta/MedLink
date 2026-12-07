@@ -242,6 +242,25 @@ def write_md(a: dict | None, b: dict | None) -> None:
                      "figures reflect a barely trained model. Nothing was changed for route B (no "
                      "route-specific settings, run once); a variant with other settings would be a "
                      "separate, labelled run.")
+        diag = {}
+        for nm, dd in (("A", PROCESSED), ("B", PROCESSED / "generated")):
+            f = dd / "xgb_diagnostic.json"
+            if f.exists():
+                diag[nm] = json.loads(f.read_text())["rounds"]
+        if "B" in diag:
+            def fmt(rows):
+                return "; ".join(f"r{x['round']}: fit {x['fit_mlogloss']}, val {x['val_mlogloss']}, "
+                                 f"max |leaf| {x['max_abs_leaf']}, p99 |leaf| {x['p99_abs_leaf']}" for x in rows)
+            lines.append("- Divergence check (`train_classifiers.py --diagnose-rounds 4`, same settings, no "
+                         "model kept): route B — " + fmt(diag["B"])
+                         + (". Route A — " + fmt(diag["A"]) if "A" in diag else "")
+                         + ". On route B the loss on the **training** slice rises too, so this is the "
+                         "Newton step overshooting (softmax hessians are tiny at p ≈ 1/773, giving leaf "
+                         "values in the tens of logits), not overfitting. Checked and ruled out as causes: "
+                         "label mapping (train/test labels match diseases.json, all 773 classes in train), "
+                         "model file (the route-B model has 2 × 773 trees; the evaluated predictions agree "
+                         "100 % with the training-time ones), validation slice (same function and seed as "
+                         "route A), feature order (symptoms.json, asserted).")
     gaps = []
     for name, r in (("Route A", a), ("Route B", b)):
         if not r:
