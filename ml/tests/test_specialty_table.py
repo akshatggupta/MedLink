@@ -12,7 +12,7 @@ TABLES = REPO / "ml/data/tables"
 DISEASES = json.loads((REPO / "ml/artifacts/diseases.json").read_text(encoding="utf-8"))
 URGENCIES = ("emergency", "urgent", "routine", "self_care")
 COLUMNS = ["disease", "specialty", "urgency", "self_care_ok", "reviewed"]
-REVIEW_VALUES = {"draft", "agent_second_pass"}  # never "human"/"clinician": nobody human reviewed it
+REVIEW_VALUES = {"draft", "agent_second_pass"}  # never "human"/"clinician": no human reviewed it
 
 
 def _read(name: str) -> tuple[list[str], list[dict[str, str]]]:
