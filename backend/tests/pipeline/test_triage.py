@@ -38,9 +38,17 @@ def test_rule_ids_unique_and_symptoms_canonical(rules):
 def test_required_rules_present(rules):
     ids = {r.id for r in rules.rules}
     assert {
-        "chest_pain", "breathing_difficulty", "fainting", "stroke_signs", "severe_bleeding",
-        "coughing_or_vomiting_blood", "seizure", "severe_allergic_reaction",
-        "infant_high_fever", "thunderclap_headache", "self_harm",
+        "chest_pain",
+        "breathing_difficulty",
+        "fainting",
+        "stroke_signs",
+        "severe_bleeding",
+        "coughing_or_vomiting_blood",
+        "seizure",
+        "severe_allergic_reaction",
+        "infant_high_fever",
+        "thunderclap_headache",
+        "self_harm",
     } <= ids
 
 
@@ -73,8 +81,10 @@ EMERGENCY_TEXTS = [
     ("blood in my sputum", {"coughing_or_vomiting_blood"}),
     ("my son had a seizure", {"seizure"}),
     ("she is having fits and frothing at the mouth", {"seizure"}),
-    ("my tongue is swelling and throat is closing after eating prawns",
-     {"severe_allergic_reaction"}),
+    (
+        "my tongue is swelling and throat is closing after eating prawns",
+        {"severe_allergic_reaction"},
+    ),
     ("I think it is anaphylaxis", {"severe_allergic_reaction"}),
     ("my 2 month old baby has a high fever", {"infant_high_fever"}),
     ("newborn with fever of 102", {"infant_high_fever"}),
@@ -248,8 +258,9 @@ def test_self_care_allowed(table):
     assert not self_care_allowed("self_care", None)
     acne = table.lookup("acne")
     assert not self_care_allowed("routine", acne)
-    no_ok = SpecialtyRow(disease="x", specialty="General Physician", urgency="self_care",
-                         self_care_ok=False)
+    no_ok = SpecialtyRow(
+        disease="x", specialty="General Physician", urgency="self_care", self_care_ok=False
+    )
     assert not self_care_allowed("self_care", no_ok)
 
 

@@ -12,7 +12,8 @@ TABLES = REPO / "ml/data/tables"
 DISEASES = json.loads((REPO / "ml/artifacts/diseases.json").read_text(encoding="utf-8"))
 URGENCIES = ("emergency", "urgent", "routine", "self_care")
 COLUMNS = ["disease", "specialty", "urgency", "self_care_ok", "reviewed"]
-REVIEW_VALUES = {"draft", "agent_second_pass"}  # never "human"/"clinician": no human reviewed it
+# never "human"/"clinician": no human reviewed this table
+REVIEW_VALUES = {"draft", "agent_second_pass"}
 
 
 def _read(name: str) -> tuple[list[str], list[dict[str, str]]]:
@@ -63,8 +64,8 @@ def test_urgency_and_flags_valid(table):
         assert r["urgency"] in URGENCIES, r
         assert r["self_care_ok"] in ("true", "false"), r
         assert r["reviewed"] in REVIEW_VALUES, r
-        if r["self_care_ok"] == "true":
-            assert r["urgency"] == "self_care", r  # self care only for self-limiting minor rows
+        if r["self_care_ok"] == "true":  # self care only for self-limiting minor rows
+            assert r["urgency"] == "self_care", r
 
 
 def test_review_covers_every_emergency_row_and_ten_percent(table):
