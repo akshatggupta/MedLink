@@ -1,0 +1,30 @@
+# Build context for the web image (root Dockerfile). Only the Next.js app is needed.
+.git
+.github
+**/node_modules
+.next/
+out/
+build/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+
+# secrets and local env files (never in an image)
+.env
+.env.*
+
+# not part of the web app
+backend/
+ml/
+deploy/
+docs/
+scripts/
+plan/
+.venv/
+.cache/
+.pgdata/
+**/__pycache__
+.pytest_cache/
+.ruff_cache/
+Dockerfile
+.dockerignore
