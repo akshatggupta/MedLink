@@ -33,7 +33,7 @@ import pandas as pd
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from prepare_data import load_vocab  # noqa: E402
+from prepare_data import load_vocab
 
 REPO = Path(__file__).resolve().parents[2]
 CONFIG = REPO / "ml/src/generator_config.yaml"
@@ -171,7 +171,7 @@ def main() -> None:
     df.to_parquet(out / "corpus.parquet", index=False)
     meta.update({"config": str(args.config.relative_to(REPO)) if args.config.is_relative_to(REPO) else str(args.config),
                  "structure": str(args.structure), "cut_points": struct["cut_points"].tolist(),
-                 "diseases_present": int(len(np.unique(y))), "seconds": time.time() - t0})
+                 "diseases_present": len(np.unique(y)), "seconds": time.time() - t0})
     (out / "generation_meta.json").write_text(json.dumps(meta, indent=1), encoding="utf-8")
     print(json.dumps(meta, indent=1))
 

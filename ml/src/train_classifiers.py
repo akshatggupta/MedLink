@@ -44,7 +44,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from vocab import N_DISEASES  # noqa: E402
+from vocab import N_DISEASES
 
 REPO = Path(__file__).resolve().parents[2]
 ARTIFACTS = REPO / "ml/artifacts"
@@ -259,8 +259,8 @@ def train_xgb(Xtr, ytr, Xte, out_dir: Path, max_rounds: int = XGB_MAX_ROUNDS,
         "early_stopping_rounds": XGB_EARLY_STOP,
         "validation": "10 % stratified slice cut from train (random_state=42); "
                       "classes with < 2 train rows kept in the fit part",
-        "fit_rows": int(len(fit_idx)),
-        "val_rows": int(len(val_idx)),
+        "fit_rows": len(fit_idx),
+        "val_rows": len(val_idx),
         "rounds_run": int(rounds_run),
         "best_iteration": best,
         "trees_in_saved_model": int(final.num_boosted_rounds() * N_DISEASES),
@@ -308,7 +308,7 @@ def main() -> None:
 
     log_path = data_dir / "train_log.json"
     log = json.loads(log_path.read_text()) if log_path.exists() else {}
-    log.update({"corpus": args.corpus, "seed": SEED, "train_rows": int(len(ytr)),
+    log.update({"corpus": args.corpus, "seed": SEED, "train_rows": len(ytr),
                 "libraries": library_versions(), "machine": platform.platform()})
     for m in [s.strip() for s in args.models.split(",") if s.strip()]:
         started = time.strftime("%Y-%m-%dT%H:%M:%S")

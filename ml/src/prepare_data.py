@@ -31,7 +31,7 @@ import pandas as pd
 from sklearn.model_selection import train_test_split
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from vocab import N_DISEASES, N_SYMPTOMS, build_vocab, normalise  # noqa: E402
+from vocab import N_DISEASES, N_SYMPTOMS, build_vocab, normalise
 
 REPO = Path(__file__).resolve().parents[2]
 RAW_CSV = REPO / "ml/data/raw/diseases_symptoms.csv"
@@ -98,7 +98,7 @@ def ceiling_stats(X: np.ndarray, y: np.ndarray) -> dict:
     """Distinct-vector counts and the in-sample accuracy ceiling for any f(x)."""
     xk = row_keys(X)
     _, inv, counts = np.unique(xk, return_inverse=True, return_counts=True)
-    n_unique_x = int(len(counts))
+    n_unique_x = len(counts)
     # count of most frequent label per distinct x
     pair = pd.DataFrame({"x": inv, "y": y})
     per = pair.groupby(["x", "y"]).size()
@@ -107,10 +107,10 @@ def ceiling_stats(X: np.ndarray, y: np.ndarray) -> dict:
     conflict = n_labels[n_labels > 1]
     return {
         "unique_x": n_unique_x,
-        "x_with_conflicting_labels": int(len(conflict)),
+        "x_with_conflicting_labels": len(conflict),
         "rows_in_conflicting_x": int(counts[conflict.index.to_numpy()].sum()),
         "accuracy_ceiling_numerator": int(best.sum()),
-        "accuracy_ceiling_denominator": int(len(y)),
+        "accuracy_ceiling_denominator": len(y),
         "accuracy_ceiling": float(best.sum() / len(y)),
     }
 
@@ -239,13 +239,13 @@ def prepare(
         "split": {
             "method": "sklearn train_test_split, stratify=label, test_size=0.2, random_state=42, "
                       "after de-duplication; classes with < 2 rows go to train only (R2)",
-            "train_rows": int(len(ytr)),
-            "test_rows": int(len(yte)),
+            "train_rows": len(ytr),
+            "test_rows": len(yte),
             "classes_train_only_single_row": n_single,
-            "classes_in_train": int(len(train_classes)),
-            "classes_in_test": int(len(test_classes)),
+            "classes_in_train": len(train_classes),
+            "classes_in_test": len(test_classes),
             "classes_absent_from_test": int(N_DISEASES - len(test_classes)),
-            "xy_pairs_in_both_splits": int(len(overlap)),
+            "xy_pairs_in_both_splits": len(overlap),
         },
         "outputs": {
             "train": str((out_dir / "train.parquet").relative_to(REPO)),

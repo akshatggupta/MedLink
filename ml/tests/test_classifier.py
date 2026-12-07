@@ -10,7 +10,7 @@ from sklearn.ensemble import RandomForestClassifier
 ML = Path(__file__).resolve().parents[1]
 REPO = ML.parent
 sys.path.insert(0, str(ML / "src"))
-from train_classifiers import rf_streamed_proba, topk  # noqa: E402
+from train_classifiers import rf_streamed_proba, topk
 
 MODEL = REPO / "ml/artifacts/xgb_model.json"
 SYMPTOMS = json.loads((REPO / "ml/artifacts/symptoms.json").read_text())

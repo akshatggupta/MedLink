@@ -7,7 +7,13 @@ import pytest
 
 ML = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ML / "src"))
-from prepare_data import ceiling_stats, dedup, row_keys, stratified_split, symptom_given_disease  # noqa: E402
+from prepare_data import (
+    ceiling_stats,
+    dedup,
+    row_keys,
+    stratified_split,
+    symptom_given_disease,
+)
 
 REPO = ML.parent
 

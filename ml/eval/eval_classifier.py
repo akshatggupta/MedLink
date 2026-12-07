@@ -77,8 +77,8 @@ def metrics_from_top(y: np.ndarray, top_idx: np.ndarray) -> dict:
         "f1_macro": float(f),
         "top5_accuracy": float((top_idx[:, :5] == y[:, None]).any(axis=1).mean()),
         "top3_accuracy": float((top_idx[:, :3] == y[:, None]).any(axis=1).mean()),
-        "test_rows": int(len(y)),
-        "classes_in_macro_average": int(len(present)),
+        "test_rows": len(y),
+        "classes_in_macro_average": len(present),
     }
 
 
@@ -124,8 +124,8 @@ def evaluate(corpus: str, corpus_dir: Path | None) -> dict:
     train_log = json.loads(train_log_path.read_text()) if train_log_path.exists() else {}
     out = {
         "corpus": corpus,
-        "test_rows": int(len(yte)),
-        "classes_in_test": int(len(np.unique(yte))),
+        "test_rows": len(yte),
+        "classes_in_test": len(np.unique(yte)),
         "classes_total": 773,
         "macro_average_note": "macro precision/recall/F1 over the classes present in the test "
                               "split (labels=present, zero_division=0); single-row classes "
@@ -265,21 +265,16 @@ def write_fig4(a: dict, b: dict | None) -> None:
             if not np.isnan(v):
                 ax.text(rect.get_x() + rect.get_width() / 2, v + 0.4, f"{v:.2f}", ha="center",
                         va="bottom", fontsize=7, color="#191919")
-    ax.axhline(a["accuracy_ceiling_after_dedup"] * 100, color="#257de0", ls="--", lw=1, zorder=1)
-    ax.text(len(cats) - 0.5, a["accuracy_ceiling_after_dedup"] * 100 + 0.3,
-            f"route A ceiling {a['accuracy_ceiling_after_dedup'] * 100:.2f} %", ha="right",
-            va="bottom", fontsize=7, color="#257de0")
-    allv = [PAPER[m][k] * 100 for m, k, _ in cats if PAPER[m][k] is not None]
-    for _, res, _ in series[1:]:
-        allv += [res["models"][m][k] * 100 for m, k, _ in cats if m in res["models"]]
-    ax.set_ylim(max(0, min(allv) - 10), 101)
+    ax.axhline(a["accuracy_ceiling_after_dedup"] * 100, color="#257de0", ls="--", lw=1, zorder=1,
+               label=f"Route A accuracy ceiling ({a['accuracy_ceiling_after_dedup'] * 100:.2f} %)")
+    ax.set_ylim(0, 105)  # bars start at zero
     ax.set_xticks(x, [c[2] for c in cats], fontsize=8)
     ax.set_ylabel("% on held-out test split", fontsize=8, color="#666666")
     ax.set_title("Fig. 4 — classifier performance: paper vs. measured (macro P/R/F1)", fontsize=10)
     ax.grid(axis="y", color="#e5e5e5", lw=0.6, zorder=0)
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
-    ax.legend(fontsize=7, frameon=False, loc="lower right")
+    ax.legend(fontsize=7, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=4)
     fig.tight_layout()
     fig.savefig(REPORTS / "fig4_accuracy.png")
     plt.close(fig)

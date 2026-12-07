@@ -24,8 +24,8 @@ import yaml
 from scipy import sparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from prepare_data import load_frame, load_vocab, sha256_of  # noqa: E402
-from vocab import normalise  # noqa: E402
+from prepare_data import load_frame, load_vocab, sha256_of
+from vocab import normalise
 
 REPO = Path(__file__).resolve().parents[2]
 CONFIG = REPO / "ml/src/generator_config.yaml"

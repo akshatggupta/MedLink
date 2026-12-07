@@ -5,8 +5,8 @@ import numpy as np
 
 ML = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ML / "src"))
-from build_generator_structure import greedy_groups, prevalence, theta_from_f  # noqa: E402
-from generate_corpus import Generator  # noqa: E402
+from build_generator_structure import greedy_groups, prevalence, theta_from_f
+from generate_corpus import Generator
 
 
 def tiny_struct():
