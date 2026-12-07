@@ -1,0 +1,3889 @@
+{
+ "threshold": 0.4,
+ "target": 0.7,
+ "query": "each disease name from ml/artifacts/diseases.json, top-1 chunk",
+ "before": {
+  "n_diseases": 773,
+  "min_sim": 0.4,
+  "n_covered": 699,
+  "coverage": 0.9043,
+  "best_similarity": {
+   "min": 0.1488,
+   "median": 0.6033830046653748,
+   "mean": 0.6,
+   "p95": 0.7584476470947266,
+   "max": 0.8748
+  },
+  "per_disease": [
+   {
+    "disease": "abdominal aortic aneurysm",
+    "best": 0.6655,
+    "top_title": "Aortic Aneurysm"
+   },
+   {
+    "disease": "abdominal hernia",
+    "best": 0.7236,
+    "top_title": "Hernia"
+   },
+   {
+    "disease": "abscess of nose",
+    "best": 0.5829,
+    "top_title": "Abscess"
+   },
+   {
+    "disease": "abscess of the lung",
+    "best": 0.6404,
+    "top_title": "Abscess"
+   },
+   {
+    "disease": "abscess of the pharynx",
+    "best": 0.5266,
+    "top_title": "Abscess"
+   },
+   {
+    "disease": "acanthosis nigricans",
+    "best": 0.3923,
+    "top_title": "Cirrhosis"
+   },
+   {
+    "disease": "acariasis",
+    "best": 0.388,
+    "top_title": "Malaria"
+   },
+   {
+    "disease": "achalasia",
+    "best": 0.3706,
+    "top_title": "Esophagus Disorders"
+   },
+   {
+    "disease": "acne",
+    "best": 0.5853,
+    "top_title": "Acne"
+   },
+   {
+    "disease": "actinic keratosis",
+    "best": 0.4702,
+    "top_title": "Corneal Disorders"
+   },
+   {
+    "disease": "acute bronchiolitis",
+    "best": 0.722,
+    "top_title": "Acute Bronchitis"
+   },
+   {
+    "disease": "acute bronchitis",
+    "best": 0.7601,
+    "top_title": "Acute Bronchitis"
+   },
+   {
+    "disease": "acute bronchospasm",
+    "best": 0.6386,
+    "top_title": "Acute Bronchitis"
+   },
+   {
+    "disease": "acute fatty liver of pregnancy (aflp)",
+    "best": 0.4643,
+    "top_title": "Steatotic Liver Disease"
+   },
+   {
+    "disease": "acute glaucoma",
+    "best": 0.6168,
+    "top_title": "Glaucoma"
+   },
+   {
+    "disease": "acute kidney injury",
+    "best": 0.4145,
+    "top_title": "Kidney Diseases"
+   },
+   {
+    "disease": "acute otitis media",
+    "best": 0.6904,
+    "top_title": "Ear Infections"
+   },
+   {
+    "disease": "acute pancreatitis",
+    "best": 0.6728,
+    "top_title": "Pancreatitis"
+   },
+   {
+    "disease": "acute respiratory distress syndrome (ards)",
+    "best": 0.4317,
+    "top_title": "Acute Flaccid Myelitis"
+   },
+   {
+    "disease": "acute sinusitis",
+    "best": 0.7158,
+    "top_title": "Sinusitis"
+   },
+   {
+    "disease": "acute stress reaction",
+    "best": 0.4672,
+    "top_title": "Stress"
+   },
+   {
+    "disease": "adhesive capsulitis of the shoulder",
+    "best": 0.5408,
+    "top_title": "Shoulder Injuries and Disorders"
+   },
+   {
+    "disease": "adjustment reaction",
+    "best": 0.2276,
+    "top_title": "Refractive Errors"
+   },
+   {
+    "disease": "adrenal adenoma",
+    "best": 0.6577,
+    "top_title": "Adrenal Gland Disorders"
+   },
+   {
+    "disease": "adrenal cancer",
+    "best": 0.7192,
+    "top_title": "Adrenal Gland Cancer"
+   },
+   {
+    "disease": "alcohol abuse",
+    "best": 0.644,
+    "top_title": "Alcohol"
+   },
+   {
+    "disease": "alcohol intoxication",
+    "best": 0.628,
+    "top_title": "Alcohol"
+   },
+   {
+    "disease": "alcohol withdrawal",
+    "best": 0.6129,
+    "top_title": "Alcohol Use Disorder (AUD) Treatment"
+   },
+   {
+    "disease": "alcoholic liver disease",
+    "best": 0.7582,
+    "top_title": "Steatotic Liver Disease"
+   },
+   {
+    "disease": "allergy",
+    "best": 0.7283,
+    "top_title": "Allergy"
+   },
+   {
+    "disease": "allergy to animals",
+    "best": 0.6195,
+    "top_title": "Allergy"
+   },
+   {
+    "disease": "alopecia",
+    "best": 0.5112,
+    "top_title": "Hair Loss"
+   },
+   {
+    "disease": "alzheimer disease",
+    "best": 0.683,
+    "top_title": "Alzheimer's Disease"
+   },
+   {
+    "disease": "amblyopia",
+    "best": 0.5961,
+    "top_title": "Amblyopia"
+   },
+   {
+    "disease": "amyloidosis",
+    "best": 0.6979,
+    "top_title": "Amyloidosis"
+   },
+   {
+    "disease": "amyotrophic lateral sclerosis (als)",
+    "best": 0.7628,
+    "top_title": "Amyotrophic Lateral Sclerosis"
+   },
+   {
+    "disease": "anal fissure",
+    "best": 0.5083,
+    "top_title": "Anal Cancer"
+   },
+   {
+    "disease": "anal fistula",
+    "best": 0.548,
+    "top_title": "Fistulas"
+   },
+   {
+    "disease": "anemia",
+    "best": 0.6863,
+    "top_title": "Anemia"
+   },
+   {
+    "disease": "anemia due to chronic kidney disease",
+    "best": 0.6128,
+    "top_title": "Chronic Kidney Disease"
+   },
+   {
+    "disease": "anemia due to malignancy",
+    "best": 0.6497,
+    "top_title": "Anemia"
+   },
+   {
+    "disease": "anemia of chronic disease",
+    "best": 0.6592,
+    "top_title": "Anemia"
+   },
+   {
+    "disease": "angina",
+    "best": 0.605,
+    "top_title": "Angina"
+   },
+   {
+    "disease": "ankylosing spondylitis",
+    "best": 0.7323,
+    "top_title": "Ankylosing Spondylitis"
+   },
+   {
+    "disease": "anxiety",
+    "best": 0.6543,
+    "top_title": "Anxiety"
+   },
+   {
+    "disease": "aortic valve disease",
+    "best": 0.619,
+    "top_title": "Heart Valve Diseases"
+   },
+   {
+    "disease": "aphakia",
+    "best": 0.2814,
+    "top_title": "Aphasia"
+   },
+   {
+    "disease": "aphthous ulcer",
+    "best": 0.4671,
+    "top_title": "Peptic Ulcer"
+   },
+   {
+    "disease": "aplastic anemia",
+    "best": 0.7346,
+    "top_title": "Aplastic Anemia"
+   },
+   {
+    "disease": "appendicitis",
+    "best": 0.7276,
+    "top_title": "Appendicitis"
+   },
+   {
+    "disease": "arrhythmia",
+    "best": 0.6267,
+    "top_title": "Arrhythmia"
+   },
+   {
+    "disease": "arthritis of the hip",
+    "best": 0.6298,
+    "top_title": "Hip Injuries and Disorders"
+   },
+   {
+    "disease": "ascending cholangitis",
+    "best": 0.3853,
+    "top_title": "Rotavirus Infections"
+   },
+   {
+    "disease": "asperger syndrome",
+    "best": 0.5983,
+    "top_title": "Autism Spectrum Disorder"
+   },
+   {
+    "disease": "aspergillosis",
+    "best": 0.6821,
+    "top_title": "Aspergillosis"
+   },
+   {
+    "disease": "asthma",
+    "best": 0.6815,
+    "top_title": "Asthma"
+   },
+   {
+    "disease": "astigmatism",
+    "best": 0.3712,
+    "top_title": "Eye Movement Disorders"
+   },
+   {
+    "disease": "atelectasis",
+    "best": 0.367,
+    "top_title": "Ehlers-Danlos Syndrome"
+   },
+   {
+    "disease": "athlete's foot",
+    "best": 0.6308,
+    "top_title": "Athlete's Foot"
+   },
+   {
+    "disease": "atonic bladder",
+    "best": 0.5711,
+    "top_title": "Urinary Incontinence"
+   },
+   {
+    "disease": "atrial fibrillation",
+    "best": 0.6877,
+    "top_title": "Atrial Fibrillation"
+   },
+   {
+    "disease": "atrial flutter",
+    "best": 0.3642,
+    "top_title": "Atrial Fibrillation"
+   },
+   {
+    "disease": "atrophic skin condition",
+    "best": 0.5275,
+    "top_title": "Skin Conditions"
+   },
+   {
+    "disease": "atrophic vaginitis",
+    "best": 0.549,
+    "top_title": "Vaginitis"
+   },
+   {
+    "disease": "atrophy of the corpus cavernosum",
+    "best": 0.3496,
+    "top_title": "Acoustic Neuroma"
+   },
+   {
+    "disease": "attention deficit hyperactivity disorder (adhd)",
+    "best": 0.7112,
+    "top_title": "Attention Deficit Hyperactivity Disorder"
+   },
+   {
+    "disease": "autism",
+    "best": 0.5876,
+    "top_title": "Autism Spectrum Disorder"
+   },
+   {
+    "disease": "autonomic nervous system disorder",
+    "best": 0.7291,
+    "top_title": "Autonomic Nervous System Disorders"
+   },
+   {
+    "disease": "avascular necrosis",
+    "best": 0.5462,
+    "top_title": "Vasculitis"
+   },
+   {
+    "disease": "balanitis",
+    "best": 0.2525,
+    "top_title": "Esophagus Disorders"
+   },
+   {
+    "disease": "bell palsy",
+    "best": 0.6034,
+    "top_title": "Bell's Palsy"
+   },
+   {
+    "disease": "benign kidney cyst",
+    "best": 0.689,
+    "top_title": "Kidney Cysts"
+   },
+   {
+    "disease": "benign paroxysmal positional vertical (bppv)",
+    "best": 0.3692,
+    "top_title": "Trigeminal Neuralgia"
+   },
+   {
+    "disease": "benign prostatic hyperplasia (bph)",
+    "best": 0.7242,
+    "top_title": "Enlarged Prostate (BPH)"
+   },
+   {
+    "disease": "benign vaginal discharge (leukorrhea)",
+    "best": 0.5552,
+    "top_title": "Vaginitis"
+   },
+   {
+    "disease": "bipolar disorder",
+    "best": 0.6376,
+    "top_title": "Bipolar Disorder"
+   },
+   {
+    "disease": "birth trauma",
+    "best": 0.5278,
+    "top_title": "Childbirth Problems"
+   },
+   {
+    "disease": "bladder cancer",
+    "best": 0.7961,
+    "top_title": "Bladder Cancer"
+   },
+   {
+    "disease": "bladder disorder",
+    "best": 0.6987,
+    "top_title": "Bladder Diseases"
+   },
+   {
+    "disease": "bladder obstruction",
+    "best": 0.683,
+    "top_title": "Bladder Diseases"
+   },
+   {
+    "disease": "blepharitis",
+    "best": 0.4854,
+    "top_title": "Bursitis"
+   },
+   {
+    "disease": "blepharospasm",
+    "best": 0.3339,
+    "top_title": "Measles"
+   },
+   {
+    "disease": "bone cancer",
+    "best": 0.6868,
+    "top_title": "Bone Cancer"
+   },
+   {
+    "disease": "bone disorder",
+    "best": 0.5614,
+    "top_title": "Paget's Disease of Bone"
+   },
+   {
+    "disease": "bone spur of the calcaneous",
+    "best": 0.4304,
+    "top_title": "Bone Cancer"
+   },
+   {
+    "disease": "brachial neuritis",
+    "best": 0.4886,
+    "top_title": "Brachial Plexus Injuries"
+   },
+   {
+    "disease": "brain cancer",
+    "best": 0.6973,
+    "top_title": "Brain Tumors"
+   },
+   {
+    "disease": "breast cancer",
+    "best": 0.6698,
+    "top_title": "Breast Cancer"
+   },
+   {
+    "disease": "breast cyst",
+    "best": 0.531,
+    "top_title": "Breast Diseases"
+   },
+   {
+    "disease": "breast infection (mastitis)",
+    "best": 0.4989,
+    "top_title": "Breast Diseases"
+   },
+   {
+    "disease": "broken tooth",
+    "best": 0.4782,
+    "top_title": "Tooth Disorders"
+   },
+   {
+    "disease": "bunion",
+    "best": 0.1705,
+    "top_title": "Pituitary Disorders"
+   },
+   {
+    "disease": "burn",
+    "best": 0.4832,
+    "top_title": "Burns"
+   },
+   {
+    "disease": "bursitis",
+    "best": 0.6275,
+    "top_title": "Bursitis"
+   },
+   {
+    "disease": "callus",
+    "best": 0.2932,
+    "top_title": "Corns and Calluses"
+   },
+   {
+    "disease": "carbon monoxide poisoning",
+    "best": 0.7878,
+    "top_title": "Carbon Monoxide Poisoning"
+   },
+   {
+    "disease": "carcinoid syndrome",
+    "best": 0.6228,
+    "top_title": "Carcinoid Tumors"
+   },
+   {
+    "disease": "cardiac arrest",
+    "best": 0.6525,
+    "top_title": "Sudden Cardiac Arrest"
+   },
+   {
+    "disease": "cardiomyopathy",
+    "best": 0.7548,
+    "top_title": "Cardiomyopathy"
+   },
+   {
+    "disease": "carpal tunnel syndrome",
+    "best": 0.7328,
+    "top_title": "Carpal Tunnel Syndrome"
+   },
+   {
+    "disease": "cat scratch disease",
+    "best": 0.8341,
+    "top_title": "Cat Scratch Disease"
+   },
+   {
+    "disease": "cataract",
+    "best": 0.6176,
+    "top_title": "Cataract"
+   },
+   {
+    "disease": "celiac disease",
+    "best": 0.7356,
+    "top_title": "Celiac Disease"
+   },
+   {
+    "disease": "cellulitis or abscess of mouth",
+    "best": 0.6372,
+    "top_title": "Cellulitis"
+   },
+   {
+    "disease": "central atherosclerosis",
+    "best": 0.6583,
+    "top_title": "Atherosclerosis"
+   },
+   {
+    "disease": "central retinal artery or vein occlusion",
+    "best": 0.4926,
+    "top_title": "Retinal Detachment"
+   },
+   {
+    "disease": "cerebral edema",
+    "best": 0.4977,
+    "top_title": "Stroke"
+   },
+   {
+    "disease": "cerebral palsy",
+    "best": 0.6537,
+    "top_title": "Cerebral Palsy"
+   },
+   {
+    "disease": "cervical cancer",
+    "best": 0.7278,
+    "top_title": "Cervical Cancer"
+   },
+   {
+    "disease": "cervical disorder",
+    "best": 0.6743,
+    "top_title": "Cervix Disorders"
+   },
+   {
+    "disease": "cervicitis",
+    "best": 0.5211,
+    "top_title": "Cervix Disorders"
+   },
+   {
+    "disease": "chalazion",
+    "best": 0.1488,
+    "top_title": "Interstitial Cystitis"
+   },
+   {
+    "disease": "chickenpox",
+    "best": 0.5307,
+    "top_title": "Chickenpox"
+   },
+   {
+    "disease": "chlamydia",
+    "best": 0.5948,
+    "top_title": "Chlamydia Infections"
+   },
+   {
+    "disease": "cholecystitis",
+    "best": 0.4783,
+    "top_title": "Bile Duct Cancer"
+   },
+   {
+    "disease": "choledocholithiasis",
+    "best": 0.4407,
+    "top_title": "Gallstones"
+   },
+   {
+    "disease": "cholesteatoma",
+    "best": 0.4003,
+    "top_title": "Bile Duct Cancer"
+   },
+   {
+    "disease": "chondromalacia of the patella",
+    "best": 0.4367,
+    "top_title": "Knee Replacement"
+   },
+   {
+    "disease": "chorioretinitis",
+    "best": 0.3941,
+    "top_title": "Bile Duct Diseases"
+   },
+   {
+    "disease": "chronic back pain",
+    "best": 0.6934,
+    "top_title": "Back Pain"
+   },
+   {
+    "disease": "chronic constipation",
+    "best": 0.6786,
+    "top_title": "Constipation"
+   },
+   {
+    "disease": "chronic glaucoma",
+    "best": 0.6729,
+    "top_title": "Glaucoma"
+   },
+   {
+    "disease": "chronic inflammatory demyelinating polyneuropathy (cidp)",
+    "best": 0.4813,
+    "top_title": "Guillain-Barre Syndrome"
+   },
+   {
+    "disease": "chronic kidney disease",
+    "best": 0.7892,
+    "top_title": "Chronic Kidney Disease"
+   },
+   {
+    "disease": "chronic knee pain",
+    "best": 0.6401,
+    "top_title": "Knee Injuries and Disorders"
+   },
+   {
+    "disease": "chronic obstructive pulmonary disease (copd)",
+    "best": 0.7404,
+    "top_title": "COPD"
+   },
+   {
+    "disease": "chronic otitis media",
+    "best": 0.6489,
+    "top_title": "Ear Infections"
+   },
+   {
+    "disease": "chronic pain disorder",
+    "best": 0.6878,
+    "top_title": "Chronic Pain"
+   },
+   {
+    "disease": "chronic pancreatitis",
+    "best": 0.6593,
+    "top_title": "Pancreatitis"
+   },
+   {
+    "disease": "chronic rheumatic fever",
+    "best": 0.5662,
+    "top_title": "Infectious Arthritis"
+   },
+   {
+    "disease": "chronic sinusitis",
+    "best": 0.7127,
+    "top_title": "Sinusitis"
+   },
+   {
+    "disease": "chronic ulcer",
+    "best": 0.5583,
+    "top_title": "Ulcerative Colitis"
+   },
+   {
+    "disease": "cirrhosis",
+    "best": 0.5919,
+    "top_title": "Cirrhosis"
+   },
+   {
+    "disease": "coagulation (bleeding) disorder",
+    "best": 0.7033,
+    "top_title": "Bleeding Disorders"
+   },
+   {
+    "disease": "cold sore",
+    "best": 0.6553,
+    "top_title": "Cold Sores"
+   },
+   {
+    "disease": "colonic polyp",
+    "best": 0.6611,
+    "top_title": "Colonic Polyps"
+   },
+   {
+    "disease": "colorectal cancer",
+    "best": 0.6784,
+    "top_title": "Colorectal Cancer"
+   },
+   {
+    "disease": "common cold",
+    "best": 0.6818,
+    "top_title": "Common Cold"
+   },
+   {
+    "disease": "complex regional pain syndrome",
+    "best": 0.6783,
+    "top_title": "Complex Regional Pain Syndrome"
+   },
+   {
+    "disease": "concussion",
+    "best": 0.6021,
+    "top_title": "Concussion"
+   },
+   {
+    "disease": "conduct disorder",
+    "best": 0.5241,
+    "top_title": "Child Behavior Disorders"
+   },
+   {
+    "disease": "conductive hearing loss",
+    "best": 0.6085,
+    "top_title": "Hearing Disorders and Deafness"
+   },
+   {
+    "disease": "congenital heart defect",
+    "best": 0.7404,
+    "top_title": "Congenital Heart Defects"
+   },
+   {
+    "disease": "congenital malformation syndrome",
+    "best": 0.6554,
+    "top_title": "Brain Malformations"
+   },
+   {
+    "disease": "conjunctivitis",
+    "best": 0.6535,
+    "top_title": "Pink Eye"
+   },
+   {
+    "disease": "conjunctivitis due to allergy",
+    "best": 0.6363,
+    "top_title": "Pink Eye"
+   },
+   {
+    "disease": "conjunctivitis due to bacteria",
+    "best": 0.6492,
+    "top_title": "Pink Eye"
+   },
+   {
+    "disease": "conjunctivitis due to virus",
+    "best": 0.6147,
+    "top_title": "Pink Eye"
+   },
+   {
+    "disease": "connective tissue disorder",
+    "best": 0.6887,
+    "top_title": "Connective Tissue Disorders"
+   },
+   {
+    "disease": "contact dermatitis",
+    "best": 0.4873,
+    "top_title": "Rashes"
+   },
+   {
+    "disease": "conversion disorder",
+    "best": 0.3511,
+    "top_title": "Psychotic Disorders"
+   },
+   {
+    "disease": "cornea infection",
+    "best": 0.5405,
+    "top_title": "Corneal Disorders"
+   },
+   {
+    "disease": "corneal abrasion",
+    "best": 0.6062,
+    "top_title": "Corneal Disorders"
+   },
+   {
+    "disease": "corneal disorder",
+    "best": 0.6939,
+    "top_title": "Corneal Disorders"
+   },
+   {
+    "disease": "coronary atherosclerosis",
+    "best": 0.6544,
+    "top_title": "Atherosclerosis"
+   },
+   {
+    "disease": "cranial nerve palsy",
+    "best": 0.5712,
+    "top_title": "Bell's Palsy"
+   },
+   {
+    "disease": "crohn disease",
+    "best": 0.6731,
+    "top_title": "Crohn's Disease"
+   },
+   {
+    "disease": "croup",
+    "best": 0.4655,
+    "top_title": "Croup"
+   },
+   {
+    "disease": "crushing injury",
+    "best": 0.4565,
+    "top_title": "Wounds and Injuries"
+   },
+   {
+    "disease": "cryptococcosis",
+    "best": 0.5687,
+    "top_title": "Cryptosporidiosis"
+   },
+   {
+    "disease": "cryptorchidism",
+    "best": 0.3423,
+    "top_title": "Cryptosporidiosis"
+   },
+   {
+    "disease": "cushing syndrome",
+    "best": 0.6867,
+    "top_title": "Cushing Syndrome"
+   },
+   {
+    "disease": "cyst of the eyelid",
+    "best": 0.5627,
+    "top_title": "Eyelid Disorders"
+   },
+   {
+    "disease": "cystic fibrosis",
+    "best": 0.764,
+    "top_title": "Cystic Fibrosis"
+   },
+   {
+    "disease": "cysticercosis",
+    "best": 0.4653,
+    "top_title": "Cystic Fibrosis"
+   },
+   {
+    "disease": "cystitis",
+    "best": 0.5588,
+    "top_title": "Interstitial Cystitis"
+   },
+   {
+    "disease": "de quervain disease",
+    "best": 0.4594,
+    "top_title": "Chagas Disease"
+   },
+   {
+    "disease": "decubitus ulcer",
+    "best": 0.4508,
+    "top_title": "Peptic Ulcer"
+   },
+   {
+    "disease": "deep vein thrombosis (dvt)",
+    "best": 0.8019,
+    "top_title": "Deep Vein Thrombosis"
+   },
+   {
+    "disease": "degenerative disc disease",
+    "best": 0.6062,
+    "top_title": "Degenerative Nerve Diseases"
+   },
+   {
+    "disease": "delirium",
+    "best": 0.6046,
+    "top_title": "Delirium"
+   },
+   {
+    "disease": "dementia",
+    "best": 0.6576,
+    "top_title": "Dementia"
+   },
+   {
+    "disease": "dengue fever",
+    "best": 0.7426,
+    "top_title": "Dengue"
+   },
+   {
+    "disease": "dental caries",
+    "best": 0.5202,
+    "top_title": "Tooth Decay"
+   },
+   {
+    "disease": "depression",
+    "best": 0.5441,
+    "top_title": "Depression"
+   },
+   {
+    "disease": "dermatitis due to sun exposure",
+    "best": 0.7,
+    "top_title": "Sun Exposure"
+   },
+   {
+    "disease": "developmental disability",
+    "best": 0.737,
+    "top_title": "Developmental Disabilities"
+   },
+   {
+    "disease": "deviated nasal septum",
+    "best": 0.5855,
+    "top_title": "Nose Injuries and Disorders"
+   },
+   {
+    "disease": "diabetes",
+    "best": 0.6912,
+    "top_title": "Diabetes"
+   },
+   {
+    "disease": "diabetes insipidus",
+    "best": 0.61,
+    "top_title": "Diabetes Insipidus"
+   },
+   {
+    "disease": "diabetic ketoacidosis",
+    "best": 0.5772,
+    "top_title": "Hyperglycemia"
+   },
+   {
+    "disease": "diabetic kidney disease",
+    "best": 0.7559,
+    "top_title": "Diabetes and Kidney Disease"
+   },
+   {
+    "disease": "diabetic peripheral neuropathy",
+    "best": 0.7758,
+    "top_title": "Diabetic Nerve Problems"
+   },
+   {
+    "disease": "diabetic retinopathy",
+    "best": 0.7662,
+    "top_title": "Diabetic Eye Problems"
+   },
+   {
+    "disease": "diaper rash",
+    "best": 0.4909,
+    "top_title": "Rashes"
+   },
+   {
+    "disease": "dislocation of the ankle",
+    "best": 0.6438,
+    "top_title": "Dislocations"
+   },
+   {
+    "disease": "dislocation of the elbow",
+    "best": 0.6399,
+    "top_title": "Dislocations"
+   },
+   {
+    "disease": "dislocation of the finger",
+    "best": 0.6099,
+    "top_title": "Finger Injuries and Disorders"
+   },
+   {
+    "disease": "dislocation of the foot",
+    "best": 0.5685,
+    "top_title": "Dislocations"
+   },
+   {
+    "disease": "dislocation of the hip",
+    "best": 0.7412,
+    "top_title": "Hip Injuries and Disorders"
+   },
+   {
+    "disease": "dislocation of the knee",
+    "best": 0.6863,
+    "top_title": "Dislocations"
+   },
+   {
+    "disease": "dislocation of the patella",
+    "best": 0.6057,
+    "top_title": "Dislocations"
+   },
+   {
+    "disease": "dislocation of the shoulder",
+    "best": 0.7372,
+    "top_title": "Dislocated Shoulder"
+   },
+   {
+    "disease": "dislocation of the vertebra",
+    "best": 0.5417,
+    "top_title": "Hip Injuries and Disorders"
+   },
+   {
+    "disease": "dislocation of the wrist",
+    "best": 0.6406,
+    "top_title": "Dislocations"
+   },
+   {
+    "disease": "dissociative disorder",
+    "best": 0.433,
+    "top_title": "Opioids and Opioid Use Disorder (OUD)"
+   },
+   {
+    "disease": "diverticulitis",
+    "best": 0.6842,
+    "top_title": "Diverticulosis and Diverticulitis"
+   },
+   {
+    "disease": "diverticulosis",
+    "best": 0.67,
+    "top_title": "Diverticulosis and Diverticulitis"
+   },
+   {
+    "disease": "down syndrome",
+    "best": 0.623,
+    "top_title": "Down Syndrome"
+   },
+   {
+    "disease": "drug abuse",
+    "best": 0.5926,
+    "top_title": "Drug Use and Addiction"
+   },
+   {
+    "disease": "drug abuse (barbiturates)",
+    "best": 0.5017,
+    "top_title": "Club Drugs"
+   },
+   {
+    "disease": "drug abuse (cocaine)",
+    "best": 0.6031,
+    "top_title": "Cocaine"
+   },
+   {
+    "disease": "drug abuse (methamphetamine)",
+    "best": 0.7255,
+    "top_title": "Methamphetamine"
+   },
+   {
+    "disease": "drug abuse (opioids)",
+    "best": 0.7077,
+    "top_title": "Opioid Overdose"
+   },
+   {
+    "disease": "drug poisoning due to medication",
+    "best": 0.5748,
+    "top_title": "Poisoning"
+   },
+   {
+    "disease": "drug reaction",
+    "best": 0.498,
+    "top_title": "Drug Reactions"
+   },
+   {
+    "disease": "drug withdrawal",
+    "best": 0.5678,
+    "top_title": "Drug Use and Addiction"
+   },
+   {
+    "disease": "dry eye of unknown cause",
+    "best": 0.4956,
+    "top_title": "Diabetic Eye Problems"
+   },
+   {
+    "disease": "dumping syndrome",
+    "best": 0.3892,
+    "top_title": "Myalgic Encephalomyelitis/Chronic Fatigue Syndrome"
+   },
+   {
+    "disease": "dyshidrosis",
+    "best": 0.3886,
+    "top_title": "Ehlers-Danlos Syndrome"
+   },
+   {
+    "disease": "dysthymic disorder",
+    "best": 0.4915,
+    "top_title": "Dystonia"
+   },
+   {
+    "disease": "ear drum damage",
+    "best": 0.525,
+    "top_title": "Noise"
+   },
+   {
+    "disease": "ear wax impaction",
+    "best": 0.4783,
+    "top_title": "Barotrauma"
+   },
+   {
+    "disease": "eating disorder",
+    "best": 0.727,
+    "top_title": "Eating Disorders"
+   },
+   {
+    "disease": "ectopic pregnancy",
+    "best": 0.6839,
+    "top_title": "Ectopic Pregnancy"
+   },
+   {
+    "disease": "ectropion",
+    "best": 0.2292,
+    "top_title": "Eosinophilic Esophagitis"
+   },
+   {
+    "disease": "eczema",
+    "best": 0.4092,
+    "top_title": "Itching"
+   },
+   {
+    "disease": "edward syndrome",
+    "best": 0.4105,
+    "top_title": "Ehlers-Danlos Syndrome"
+   },
+   {
+    "disease": "emphysema",
+    "best": 0.636,
+    "top_title": "Emphysema"
+   },
+   {
+    "disease": "empyema",
+    "best": 0.2935,
+    "top_title": "Edema"
+   },
+   {
+    "disease": "encephalitis",
+    "best": 0.5987,
+    "top_title": "Encephalitis"
+   },
+   {
+    "disease": "endocarditis",
+    "best": 0.6265,
+    "top_title": "Endocarditis"
+   },
+   {
+    "disease": "endometrial cancer",
+    "best": 0.6691,
+    "top_title": "Uterine Cancer"
+   },
+   {
+    "disease": "endometrial hyperplasia",
+    "best": 0.5503,
+    "top_title": "Endometriosis"
+   },
+   {
+    "disease": "endometriosis",
+    "best": 0.7019,
+    "top_title": "Endometriosis"
+   },
+   {
+    "disease": "endophthalmitis",
+    "best": 0.4292,
+    "top_title": "Pink Eye"
+   },
+   {
+    "disease": "envenomation from spider or animal bite",
+    "best": 0.5904,
+    "top_title": "Spider Bites"
+   },
+   {
+    "disease": "ependymoma",
+    "best": 0.4066,
+    "top_title": "Ehlers-Danlos Syndrome"
+   },
+   {
+    "disease": "epididymitis",
+    "best": 0.386,
+    "top_title": "Ehlers-Danlos Syndrome"
+   },
+   {
+    "disease": "epidural hemorrhage",
+    "best": 0.4196,
+    "top_title": "Hemorrhagic Stroke"
+   },
+   {
+    "disease": "epilepsy",
+    "best": 0.6711,
+    "top_title": "Epilepsy"
+   },
+   {
+    "disease": "erectile dysfunction",
+    "best": 0.7676,
+    "top_title": "Erectile Dysfunction"
+   },
+   {
+    "disease": "erythema multiforme",
+    "best": 0.4054,
+    "top_title": "Ehlers-Danlos Syndrome"
+   },
+   {
+    "disease": "esophageal cancer",
+    "best": 0.7094,
+    "top_title": "Esophageal Cancer"
+   },
+   {
+    "disease": "esophageal varices",
+    "best": 0.4979,
+    "top_title": "Esophageal Cancer"
+   },
+   {
+    "disease": "esophagitis",
+    "best": 0.4994,
+    "top_title": "Eosinophilic Esophagitis"
+   },
+   {
+    "disease": "essential tremor",
+    "best": 0.7058,
+    "top_title": "Tremor"
+   },
+   {
+    "disease": "eustachian tube dysfunction (ear disorder)",
+    "best": 0.6192,
+    "top_title": "Ear Disorders"
+   },
+   {
+    "disease": "extrapyramidal effect of drugs",
+    "best": 0.4715,
+    "top_title": "Drug Reactions"
+   },
+   {
+    "disease": "eye alignment disorder",
+    "best": 0.7148,
+    "top_title": "Eye Movement Disorders"
+   },
+   {
+    "disease": "factitious disorder",
+    "best": 0.4083,
+    "top_title": "Psychotic Disorders"
+   },
+   {
+    "disease": "female genitalia infection",
+    "best": 0.606,
+    "top_title": "Sexually Transmitted Infections"
+   },
+   {
+    "disease": "female infertility of unknown cause",
+    "best": 0.752,
+    "top_title": "Female Infertility"
+   },
+   {
+    "disease": "fetal alcohol syndrome",
+    "best": 0.7594,
+    "top_title": "Fetal Alcohol Spectrum Disorders"
+   },
+   {
+    "disease": "fibroadenoma",
+    "best": 0.4623,
+    "top_title": "Pulmonary Fibrosis"
+   },
+   {
+    "disease": "fibrocystic breast disease",
+    "best": 0.6175,
+    "top_title": "Breast Diseases"
+   },
+   {
+    "disease": "fibromyalgia",
+    "best": 0.6833,
+    "top_title": "Fibromyalgia"
+   },
+   {
+    "disease": "flat feet",
+    "best": 0.4107,
+    "top_title": "Foot Health"
+   },
+   {
+    "disease": "floaters",
+    "best": 0.1896,
+    "top_title": "Water Safety (Recreational)"
+   },
+   {
+    "disease": "flu",
+    "best": 0.6167,
+    "top_title": "Flu"
+   },
+   {
+    "disease": "fluid overload",
+    "best": 0.3489,
+    "top_title": "Hydrocephalus"
+   },
+   {
+    "disease": "folate deficiency",
+    "best": 0.5762,
+    "top_title": "Folic Acid"
+   },
+   {
+    "disease": "food allergy",
+    "best": 0.7362,
+    "top_title": "Food Allergy"
+   },
+   {
+    "disease": "foreign body in the ear",
+    "best": 0.6314,
+    "top_title": "Foreign Bodies"
+   },
+   {
+    "disease": "foreign body in the eye",
+    "best": 0.7015,
+    "top_title": "Foreign Bodies"
+   },
+   {
+    "disease": "foreign body in the gastrointestinal tract",
+    "best": 0.7019,
+    "top_title": "Foreign Bodies"
+   },
+   {
+    "disease": "foreign body in the nose",
+    "best": 0.6864,
+    "top_title": "Foreign Bodies"
+   },
+   {
+    "disease": "foreign body in the throat",
+    "best": 0.6763,
+    "top_title": "Foreign Bodies"
+   },
+   {
+    "disease": "foreign body in the vagina",
+    "best": 0.6101,
+    "top_title": "Foreign Bodies"
+   },
+   {
+    "disease": "fracture of the ankle",
+    "best": 0.7338,
+    "top_title": "Ankle Injuries and Disorders"
+   },
+   {
+    "disease": "fracture of the arm",
+    "best": 0.6775,
+    "top_title": "Arm Injuries and Disorders"
+   },
+   {
+    "disease": "fracture of the facial bones",
+    "best": 0.6329,
+    "top_title": "Facial Injuries and Disorders"
+   },
+   {
+    "disease": "fracture of the finger",
+    "best": 0.5864,
+    "top_title": "Finger Injuries and Disorders"
+   },
+   {
+    "disease": "fracture of the foot",
+    "best": 0.5554,
+    "top_title": "Foot Injuries and Disorders"
+   },
+   {
+    "disease": "fracture of the hand",
+    "best": 0.599,
+    "top_title": "Hand Injuries and Disorders"
+   },
+   {
+    "disease": "fracture of the jaw",
+    "best": 0.6391,
+    "top_title": "Jaw Injuries and Disorders"
+   },
+   {
+    "disease": "fracture of the leg",
+    "best": 0.5894,
+    "top_title": "Leg Injuries and Disorders"
+   },
+   {
+    "disease": "fracture of the neck",
+    "best": 0.6188,
+    "top_title": "Neck Injuries and Disorders"
+   },
+   {
+    "disease": "fracture of the patella",
+    "best": 0.517,
+    "top_title": "Ankle Injuries and Disorders"
+   },
+   {
+    "disease": "fracture of the pelvis",
+    "best": 0.5231,
+    "top_title": "Hip Injuries and Disorders"
+   },
+   {
+    "disease": "fracture of the rib",
+    "best": 0.395,
+    "top_title": "Chest Injuries and Disorders"
+   },
+   {
+    "disease": "fracture of the shoulder",
+    "best": 0.6616,
+    "top_title": "Shoulder Injuries and Disorders"
+   },
+   {
+    "disease": "fracture of the skull",
+    "best": 0.5919,
+    "top_title": "Head Injuries"
+   },
+   {
+    "disease": "fracture of the vertebra",
+    "best": 0.5366,
+    "top_title": "Spine Injuries and Disorders"
+   },
+   {
+    "disease": "friedrich ataxia",
+    "best": 0.4549,
+    "top_title": "Friedreich Ataxia"
+   },
+   {
+    "disease": "frostbite",
+    "best": 0.6021,
+    "top_title": "Frostbite"
+   },
+   {
+    "disease": "fungal infection of the hair",
+    "best": 0.6222,
+    "top_title": "Fungal Infections"
+   },
+   {
+    "disease": "fungal infection of the skin",
+    "best": 0.7193,
+    "top_title": "Fungal Infections"
+   },
+   {
+    "disease": "g6pd enzyme deficiency",
+    "best": 0.7132,
+    "top_title": "G6PD Deficiency"
+   },
+   {
+    "disease": "galactorrhea of unknown cause",
+    "best": 0.3687,
+    "top_title": "Gangrene"
+   },
+   {
+    "disease": "gallstone",
+    "best": 0.5643,
+    "top_title": "Gallstones"
+   },
+   {
+    "disease": "ganglion cyst",
+    "best": 0.4995,
+    "top_title": "Syringomyelia"
+   },
+   {
+    "disease": "gas gangrene",
+    "best": 0.5301,
+    "top_title": "Gangrene"
+   },
+   {
+    "disease": "gastritis",
+    "best": 0.5096,
+    "top_title": "Stomach Disorders"
+   },
+   {
+    "disease": "gastroduodenal ulcer",
+    "best": 0.6078,
+    "top_title": "Peptic Ulcer"
+   },
+   {
+    "disease": "gastroesophageal reflux disease (gerd)",
+    "best": 0.6779,
+    "top_title": "GERD"
+   },
+   {
+    "disease": "gastrointestinal hemorrhage",
+    "best": 0.6486,
+    "top_title": "Gastrointestinal Bleeding"
+   },
+   {
+    "disease": "gastroparesis",
+    "best": 0.4715,
+    "top_title": "Stomach Disorders"
+   },
+   {
+    "disease": "genital herpes",
+    "best": 0.7304,
+    "top_title": "Genital Herpes"
+   },
+   {
+    "disease": "gestational diabetes",
+    "best": 0.725,
+    "top_title": "Diabetes and Pregnancy"
+   },
+   {
+    "disease": "glaucoma",
+    "best": 0.6525,
+    "top_title": "Glaucoma"
+   },
+   {
+    "disease": "glucocorticoid deficiency",
+    "best": 0.5106,
+    "top_title": "G6PD Deficiency"
+   },
+   {
+    "disease": "goiter",
+    "best": 0.2365,
+    "top_title": "Hyperthyroidism"
+   },
+   {
+    "disease": "gonorrhea",
+    "best": 0.6765,
+    "top_title": "Gonorrhea"
+   },
+   {
+    "disease": "gout",
+    "best": 0.5892,
+    "top_title": "Gout"
+   },
+   {
+    "disease": "granuloma inguinale",
+    "best": 0.4429,
+    "top_title": "Granulomatosis with Polyangiitis"
+   },
+   {
+    "disease": "graves disease",
+    "best": 0.4459,
+    "top_title": "Hyperthyroidism"
+   },
+   {
+    "disease": "guillain barre syndrome",
+    "best": 0.7798,
+    "top_title": "Guillain-Barre Syndrome"
+   },
+   {
+    "disease": "gum disease",
+    "best": 0.7704,
+    "top_title": "Gum Disease"
+   },
+   {
+    "disease": "gynecomastia",
+    "best": 0.3994,
+    "top_title": "Hysterectomy"
+   },
+   {
+    "disease": "hammer toe",
+    "best": 0.4387,
+    "top_title": "Toe Injuries and Disorders"
+   },
+   {
+    "disease": "hashimoto thyroiditis",
+    "best": 0.4844,
+    "top_title": "Hypothyroidism"
+   },
+   {
+    "disease": "head and neck cancer",
+    "best": 0.7393,
+    "top_title": "Head and Neck Cancer"
+   },
+   {
+    "disease": "head injury",
+    "best": 0.6415,
+    "top_title": "Head Injuries"
+   },
+   {
+    "disease": "headache after lumbar puncture",
+    "best": 0.5086,
+    "top_title": "Headache"
+   },
+   {
+    "disease": "heart attack",
+    "best": 0.6238,
+    "top_title": "Heart Attack"
+   },
+   {
+    "disease": "heart block",
+    "best": 0.5413,
+    "top_title": "Heart Surgery"
+   },
+   {
+    "disease": "heart contusion",
+    "best": 0.5364,
+    "top_title": "Pericardial Disorders"
+   },
+   {
+    "disease": "heart failure",
+    "best": 0.6746,
+    "top_title": "Heart Failure"
+   },
+   {
+    "disease": "heat exhaustion",
+    "best": 0.6538,
+    "top_title": "Heat Illness"
+   },
+   {
+    "disease": "heat stroke",
+    "best": 0.5602,
+    "top_title": "Heat Illness"
+   },
+   {
+    "disease": "hemangioma",
+    "best": 0.4104,
+    "top_title": "Granulomatosis with Polyangiitis"
+   },
+   {
+    "disease": "hemarthrosis",
+    "best": 0.4725,
+    "top_title": "Hemophilia"
+   },
+   {
+    "disease": "hematoma",
+    "best": 0.5699,
+    "top_title": "Hemochromatosis"
+   },
+   {
+    "disease": "hemiplegia",
+    "best": 0.4367,
+    "top_title": "Hemophilia"
+   },
+   {
+    "disease": "hemochromatosis",
+    "best": 0.691,
+    "top_title": "Hemochromatosis"
+   },
+   {
+    "disease": "hemolytic anemia",
+    "best": 0.6333,
+    "top_title": "Anemia"
+   },
+   {
+    "disease": "hemophilia",
+    "best": 0.5952,
+    "top_title": "Hemophilia"
+   },
+   {
+    "disease": "hemorrhoids",
+    "best": 0.6576,
+    "top_title": "Hemorrhoids"
+   },
+   {
+    "disease": "hepatic encephalopathy",
+    "best": 0.5223,
+    "top_title": "Liver Diseases"
+   },
+   {
+    "disease": "hepatitis due to a toxin",
+    "best": 0.601,
+    "top_title": "Hepatitis"
+   },
+   {
+    "disease": "herniated disk",
+    "best": 0.6007,
+    "top_title": "Herniated Disk"
+   },
+   {
+    "disease": "herpangina",
+    "best": 0.2226,
+    "top_title": "Herniated Disk"
+   },
+   {
+    "disease": "hiatal hernia",
+    "best": 0.6436,
+    "top_title": "Hiatal Hernia"
+   },
+   {
+    "disease": "hidradenitis suppurativa",
+    "best": 0.7489,
+    "top_title": "Hidradenitis Suppurativa"
+   },
+   {
+    "disease": "high blood pressure",
+    "best": 0.6726,
+    "top_title": "How to Prevent High Blood Pressure"
+   },
+   {
+    "disease": "hirschsprung disease",
+    "best": 0.424,
+    "top_title": "Creutzfeldt-Jakob Disease"
+   },
+   {
+    "disease": "hirsutism",
+    "best": 0.3289,
+    "top_title": "Hiccups"
+   },
+   {
+    "disease": "histoplasmosis",
+    "best": 0.6136,
+    "top_title": "Histoplasmosis"
+   },
+   {
+    "disease": "hormone disorder",
+    "best": 0.6169,
+    "top_title": "Endocrine Diseases"
+   },
+   {
+    "disease": "hpv",
+    "best": 0.5913,
+    "top_title": "HPV"
+   },
+   {
+    "disease": "human immunodeficiency virus infection (hiv)",
+    "best": 0.6439,
+    "top_title": "HIV"
+   },
+   {
+    "disease": "huntington disease",
+    "best": 0.6978,
+    "top_title": "Huntington's Disease"
+   },
+   {
+    "disease": "hydatidiform mole",
+    "best": 0.3205,
+    "top_title": "Moles"
+   },
+   {
+    "disease": "hydrocele of the testicle",
+    "best": 0.5374,
+    "top_title": "Testicular Disorders"
+   },
+   {
+    "disease": "hydrocephalus",
+    "best": 0.6837,
+    "top_title": "Hydrocephalus"
+   },
+   {
+    "disease": "hydronephrosis",
+    "best": 0.4184,
+    "top_title": "Hydrocephalus"
+   },
+   {
+    "disease": "hypercalcemia",
+    "best": 0.3818,
+    "top_title": "Hyperglycemia"
+   },
+   {
+    "disease": "hypercholesterolemia",
+    "best": 0.6143,
+    "top_title": "LDL: The \"Bad\" Cholesterol"
+   },
+   {
+    "disease": "hyperemesis gravidarum",
+    "best": 0.3267,
+    "top_title": "Myasthenia Gravis"
+   },
+   {
+    "disease": "hypergammaglobulinemia",
+    "best": 0.4715,
+    "top_title": "G6PD Deficiency"
+   },
+   {
+    "disease": "hyperhidrosis",
+    "best": 0.5321,
+    "top_title": "Sweat"
+   },
+   {
+    "disease": "hyperkalemia",
+    "best": 0.4189,
+    "top_title": "Skin Pigmentation Disorders"
+   },
+   {
+    "disease": "hyperlipidemia",
+    "best": 0.4148,
+    "top_title": "Metabolic Syndrome"
+   },
+   {
+    "disease": "hypernatremia",
+    "best": 0.3638,
+    "top_title": "Skin Pigmentation Disorders"
+   },
+   {
+    "disease": "hyperopia",
+    "best": 0.4728,
+    "top_title": "Amblyopia"
+   },
+   {
+    "disease": "hyperosmotic hyperketotic state",
+    "best": 0.3073,
+    "top_title": "Von Hippel-Lindau Syndrome"
+   },
+   {
+    "disease": "hypertension of pregnancy",
+    "best": 0.6907,
+    "top_title": "High Blood Pressure in Pregnancy"
+   },
+   {
+    "disease": "hypertensive heart disease",
+    "best": 0.5544,
+    "top_title": "Cardiomyopathy"
+   },
+   {
+    "disease": "hypertrophic obstructive cardiomyopathy (hocm)",
+    "best": 0.5444,
+    "top_title": "Cardiomyopathy"
+   },
+   {
+    "disease": "hypocalcemia",
+    "best": 0.4424,
+    "top_title": "Hypothermia"
+   },
+   {
+    "disease": "hypoglycemia",
+    "best": 0.6403,
+    "top_title": "Hypoglycemia"
+   },
+   {
+    "disease": "hypokalemia",
+    "best": 0.3444,
+    "top_title": "Fluid and Electrolyte Balance"
+   },
+   {
+    "disease": "hyponatremia",
+    "best": 0.3935,
+    "top_title": "Hypothermia"
+   },
+   {
+    "disease": "hypothermia",
+    "best": 0.6757,
+    "top_title": "Hypothermia"
+   },
+   {
+    "disease": "hypothyroidism",
+    "best": 0.6866,
+    "top_title": "Hypothyroidism"
+   },
+   {
+    "disease": "hypovolemia",
+    "best": 0.3355,
+    "top_title": "Esophagus Disorders"
+   },
+   {
+    "disease": "idiopathic absence of menstruation",
+    "best": 0.6754,
+    "top_title": "Menstruation"
+   },
+   {
+    "disease": "idiopathic excessive menstruation",
+    "best": 0.6876,
+    "top_title": "Menstruation"
+   },
+   {
+    "disease": "idiopathic infrequent menstruation",
+    "best": 0.7342,
+    "top_title": "Menstruation"
+   },
+   {
+    "disease": "idiopathic irregular menstrual cycle",
+    "best": 0.6336,
+    "top_title": "Menstruation"
+   },
+   {
+    "disease": "idiopathic nonmenstrual bleeding",
+    "best": 0.583,
+    "top_title": "Vaginal Bleeding"
+   },
+   {
+    "disease": "idiopathic painful menstruation",
+    "best": 0.6708,
+    "top_title": "Period Pain"
+   },
+   {
+    "disease": "ileus",
+    "best": 0.2953,
+    "top_title": "Anal Disorders"
+   },
+   {
+    "disease": "impetigo",
+    "best": 0.5103,
+    "top_title": "Impetigo"
+   },
+   {
+    "disease": "impulse control disorder",
+    "best": 0.5246,
+    "top_title": "Obsessive-Compulsive Disorder"
+   },
+   {
+    "disease": "indigestion",
+    "best": 0.666,
+    "top_title": "Indigestion"
+   },
+   {
+    "disease": "induced abortion",
+    "best": 0.78,
+    "top_title": "Abortion"
+   },
+   {
+    "disease": "infection of open wound",
+    "best": 0.5335,
+    "top_title": "Cellulitis"
+   },
+   {
+    "disease": "infectious gastroenteritis",
+    "best": 0.6557,
+    "top_title": "Gastroenteritis"
+   },
+   {
+    "disease": "ingrown toe nail",
+    "best": 0.5558,
+    "top_title": "Nail Diseases"
+   },
+   {
+    "disease": "inguinal hernia",
+    "best": 0.6488,
+    "top_title": "Hernia"
+   },
+   {
+    "disease": "injury of the ankle",
+    "best": 0.714,
+    "top_title": "Ankle Injuries and Disorders"
+   },
+   {
+    "disease": "injury to internal organ",
+    "best": 0.4849,
+    "top_title": "Electrical Injuries"
+   },
+   {
+    "disease": "injury to the abdomen",
+    "best": 0.581,
+    "top_title": "Abdominal Pain"
+   },
+   {
+    "disease": "injury to the arm",
+    "best": 0.6981,
+    "top_title": "Arm Injuries and Disorders"
+   },
+   {
+    "disease": "injury to the face",
+    "best": 0.5679,
+    "top_title": "Facial Injuries and Disorders"
+   },
+   {
+    "disease": "injury to the finger",
+    "best": 0.5999,
+    "top_title": "Finger Injuries and Disorders"
+   },
+   {
+    "disease": "injury to the hand",
+    "best": 0.6291,
+    "top_title": "Hand Injuries and Disorders"
+   },
+   {
+    "disease": "injury to the hip",
+    "best": 0.6522,
+    "top_title": "Hip Injuries and Disorders"
+   },
+   {
+    "disease": "injury to the knee",
+    "best": 0.6178,
+    "top_title": "Knee Injuries and Disorders"
+   },
+   {
+    "disease": "injury to the leg",
+    "best": 0.6301,
+    "top_title": "Leg Injuries and Disorders"
+   },
+   {
+    "disease": "injury to the shoulder",
+    "best": 0.6163,
+    "top_title": "Shoulder Injuries and Disorders"
+   },
+   {
+    "disease": "injury to the spinal cord",
+    "best": 0.7335,
+    "top_title": "Spinal Cord Injuries"
+   },
+   {
+    "disease": "injury to the trunk",
+    "best": 0.4289,
+    "top_title": "Wounds and Injuries"
+   },
+   {
+    "disease": "insect bite",
+    "best": 0.6978,
+    "top_title": "Insect Bites and Stings"
+   },
+   {
+    "disease": "insulin overdose",
+    "best": 0.5033,
+    "top_title": "Opioid Overdose"
+   },
+   {
+    "disease": "interstitial lung disease",
+    "best": 0.7603,
+    "top_title": "Interstitial Lung Diseases"
+   },
+   {
+    "disease": "intertrigo (skin condition)",
+    "best": 0.4983,
+    "top_title": "Impetigo"
+   },
+   {
+    "disease": "intestinal cancer",
+    "best": 0.8046,
+    "top_title": "Intestinal Cancer"
+   },
+   {
+    "disease": "intestinal disease",
+    "best": 0.6971,
+    "top_title": "Colonic Diseases"
+   },
+   {
+    "disease": "intestinal malabsorption",
+    "best": 0.7568,
+    "top_title": "Malabsorption Syndromes"
+   },
+   {
+    "disease": "intestinal obstruction",
+    "best": 0.8748,
+    "top_title": "Intestinal Obstruction"
+   },
+   {
+    "disease": "intracerebral hemorrhage",
+    "best": 0.5577,
+    "top_title": "Hemorrhagic Stroke"
+   },
+   {
+    "disease": "intracranial abscess",
+    "best": 0.5864,
+    "top_title": "Abscess"
+   },
+   {
+    "disease": "intracranial hemorrhage",
+    "best": 0.6263,
+    "top_title": "Hemorrhagic Stroke"
+   },
+   {
+    "disease": "intussusception",
+    "best": 0.2979,
+    "top_title": "Intestinal Obstruction"
+   },
+   {
+    "disease": "iridocyclitis",
+    "best": 0.3968,
+    "top_title": "Sarcoidosis"
+   },
+   {
+    "disease": "iron deficiency anemia",
+    "best": 0.7476,
+    "top_title": "Anemia"
+   },
+   {
+    "disease": "irritable bowel syndrome",
+    "best": 0.7977,
+    "top_title": "Irritable Bowel Syndrome"
+   },
+   {
+    "disease": "ischemia of the bowel",
+    "best": 0.5199,
+    "top_title": "Gastrointestinal Bleeding"
+   },
+   {
+    "disease": "ischemic heart disease",
+    "best": 0.6181,
+    "top_title": "Ischemic Stroke"
+   },
+   {
+    "disease": "itching of unknown cause",
+    "best": 0.6665,
+    "top_title": "Itching"
+   },
+   {
+    "disease": "jaw disorder",
+    "best": 0.69,
+    "top_title": "Jaw Injuries and Disorders"
+   },
+   {
+    "disease": "joint effusion",
+    "best": 0.4355,
+    "top_title": "Joint Disorders"
+   },
+   {
+    "disease": "juvenile rheumatoid arthritis",
+    "best": 0.697,
+    "top_title": "Juvenile Arthritis"
+   },
+   {
+    "disease": "kaposi sarcoma",
+    "best": 0.6492,
+    "top_title": "Kaposi Sarcoma"
+   },
+   {
+    "disease": "kidney cancer",
+    "best": 0.7517,
+    "top_title": "Kidney Cancer"
+   },
+   {
+    "disease": "kidney disease due to longstanding hypertension",
+    "best": 0.619,
+    "top_title": "Chronic Kidney Disease"
+   },
+   {
+    "disease": "kidney failure",
+    "best": 0.7182,
+    "top_title": "Kidney Failure"
+   },
+   {
+    "disease": "kidney stone",
+    "best": 0.7082,
+    "top_title": "Kidney Stones"
+   },
+   {
+    "disease": "knee ligament or meniscus tear",
+    "best": 0.5769,
+    "top_title": "Knee Injuries and Disorders"
+   },
+   {
+    "disease": "labyrinthitis",
+    "best": 0.4292,
+    "top_title": "Meniere's Disease"
+   },
+   {
+    "disease": "lactose intolerance",
+    "best": 0.732,
+    "top_title": "Lactose Intolerance"
+   },
+   {
+    "disease": "laryngitis",
+    "best": 0.5723,
+    "top_title": "Throat Disorders"
+   },
+   {
+    "disease": "lateral epicondylitis (tennis elbow)",
+    "best": 0.5409,
+    "top_title": "Elbow Injuries and Disorders"
+   },
+   {
+    "disease": "leukemia",
+    "best": 0.6291,
+    "top_title": "Leukemia"
+   },
+   {
+    "disease": "lewy body dementia",
+    "best": 0.7487,
+    "top_title": "Lewy Body Dementia"
+   },
+   {
+    "disease": "lice",
+    "best": 0.5723,
+    "top_title": "Body Lice"
+   },
+   {
+    "disease": "lichen planus",
+    "best": 0.3363,
+    "top_title": "Body Lice"
+   },
+   {
+    "disease": "lichen simplex",
+    "best": 0.3817,
+    "top_title": "Latex Allergy"
+   },
+   {
+    "disease": "lipoma",
+    "best": 0.3378,
+    "top_title": "Cleft Lip and Palate"
+   },
+   {
+    "disease": "liver cancer",
+    "best": 0.7402,
+    "top_title": "Liver Cancer"
+   },
+   {
+    "disease": "liver disease",
+    "best": 0.7556,
+    "top_title": "Liver Diseases"
+   },
+   {
+    "disease": "lumbago",
+    "best": 0.3942,
+    "top_title": "Herniated Disk"
+   },
+   {
+    "disease": "lung cancer",
+    "best": 0.6498,
+    "top_title": "Lung Cancer"
+   },
+   {
+    "disease": "lung contusion",
+    "best": 0.5291,
+    "top_title": "Collapsed Lung"
+   },
+   {
+    "disease": "lyme disease",
+    "best": 0.6886,
+    "top_title": "Lyme Disease"
+   },
+   {
+    "disease": "lymphadenitis",
+    "best": 0.6217,
+    "top_title": "Lymphatic Diseases"
+   },
+   {
+    "disease": "lymphangitis",
+    "best": 0.6023,
+    "top_title": "Lymphatic Diseases"
+   },
+   {
+    "disease": "lymphedema",
+    "best": 0.7677,
+    "top_title": "Lymphedema"
+   },
+   {
+    "disease": "lymphogranuloma venereum",
+    "best": 0.5078,
+    "top_title": "Lymphedema"
+   },
+   {
+    "disease": "lymphoma",
+    "best": 0.6596,
+    "top_title": "Lymphoma"
+   },
+   {
+    "disease": "macular degeneration",
+    "best": 0.7452,
+    "top_title": "Macular Degeneration"
+   },
+   {
+    "disease": "magnesium deficiency",
+    "best": 0.4952,
+    "top_title": "G6PD Deficiency"
+   },
+   {
+    "disease": "malaria",
+    "best": 0.7662,
+    "top_title": "Malaria"
+   },
+   {
+    "disease": "male genitalia infection",
+    "best": 0.5858,
+    "top_title": "Sexually Transmitted Infections"
+   },
+   {
+    "disease": "malignant hypertension",
+    "best": 0.4914,
+    "top_title": "Pheochromocytoma"
+   },
+   {
+    "disease": "marijuana abuse",
+    "best": 0.6082,
+    "top_title": "Cannabis"
+   },
+   {
+    "disease": "mastectomy",
+    "best": 0.6593,
+    "top_title": "Mastectomy"
+   },
+   {
+    "disease": "mastoiditis",
+    "best": 0.4173,
+    "top_title": "Rubella"
+   },
+   {
+    "disease": "meckel diverticulum",
+    "best": 0.471,
+    "top_title": "Diverticulosis and Diverticulitis"
+   },
+   {
+    "disease": "melanoma",
+    "best": 0.6257,
+    "top_title": "Melanoma"
+   },
+   {
+    "disease": "meniere disease",
+    "best": 0.7088,
+    "top_title": "Meniere's Disease"
+   },
+   {
+    "disease": "meningioma",
+    "best": 0.3333,
+    "top_title": "Meningitis"
+   },
+   {
+    "disease": "meningitis",
+    "best": 0.71,
+    "top_title": "Meningitis"
+   },
+   {
+    "disease": "menopause",
+    "best": 0.7129,
+    "top_title": "Menopause"
+   },
+   {
+    "disease": "metabolic disorder",
+    "best": 0.7991,
+    "top_title": "Metabolic Disorders"
+   },
+   {
+    "disease": "metastatic cancer",
+    "best": 0.4967,
+    "top_title": "Cancer"
+   },
+   {
+    "disease": "migraine",
+    "best": 0.6383,
+    "top_title": "Migraine"
+   },
+   {
+    "disease": "missed abortion",
+    "best": 0.4805,
+    "top_title": "Abortion"
+   },
+   {
+    "disease": "mitral valve disease",
+    "best": 0.637,
+    "top_title": "Heart Valve Diseases"
+   },
+   {
+    "disease": "mittelschmerz",
+    "best": 0.173,
+    "top_title": "Chiari Malformation"
+   },
+   {
+    "disease": "molluscum contagiosum",
+    "best": 0.2879,
+    "top_title": "Listeria Infections"
+   },
+   {
+    "disease": "mononeuritis",
+    "best": 0.5577,
+    "top_title": "Infectious Mononucleosis"
+   },
+   {
+    "disease": "mononucleosis",
+    "best": 0.6108,
+    "top_title": "Infectious Mononucleosis"
+   },
+   {
+    "disease": "moyamoya disease",
+    "best": 0.4005,
+    "top_title": "Tay-Sachs Disease"
+   },
+   {
+    "disease": "mucositis",
+    "best": 0.5154,
+    "top_title": "Ulcerative Colitis"
+   },
+   {
+    "disease": "multiple myeloma",
+    "best": 0.7665,
+    "top_title": "Multiple Myeloma"
+   },
+   {
+    "disease": "multiple sclerosis",
+    "best": 0.7081,
+    "top_title": "Multiple Sclerosis"
+   },
+   {
+    "disease": "mumps",
+    "best": 0.5896,
+    "top_title": "Mumps"
+   },
+   {
+    "disease": "muscle spasm",
+    "best": 0.5714,
+    "top_title": "Neuromuscular Disorders"
+   },
+   {
+    "disease": "muscular dystrophy",
+    "best": 0.6853,
+    "top_title": "Muscular Dystrophy"
+   },
+   {
+    "disease": "myasthenia gravis",
+    "best": 0.6332,
+    "top_title": "Myasthenia Gravis"
+   },
+   {
+    "disease": "myelodysplastic syndrome",
+    "best": 0.7231,
+    "top_title": "Myelodysplastic Syndromes"
+   },
+   {
+    "disease": "myocarditis",
+    "best": 0.6552,
+    "top_title": "Pericardial Disorders"
+   },
+   {
+    "disease": "myoclonus",
+    "best": 0.2894,
+    "top_title": "Myositis"
+   },
+   {
+    "disease": "myopia",
+    "best": 0.5001,
+    "top_title": "Amblyopia"
+   },
+   {
+    "disease": "myositis",
+    "best": 0.6408,
+    "top_title": "Myositis"
+   },
+   {
+    "disease": "narcolepsy",
+    "best": 0.4144,
+    "top_title": "Restless Legs"
+   },
+   {
+    "disease": "nasal polyp",
+    "best": 0.4525,
+    "top_title": "Nose Injuries and Disorders"
+   },
+   {
+    "disease": "necrotizing fasciitis",
+    "best": 0.4701,
+    "top_title": "Abscess"
+   },
+   {
+    "disease": "neonatal jaundice",
+    "best": 0.6731,
+    "top_title": "Jaundice"
+   },
+   {
+    "disease": "nerve impingement near the shoulder",
+    "best": 0.6058,
+    "top_title": "Brachial Plexus Injuries"
+   },
+   {
+    "disease": "neuralgia",
+    "best": 0.6268,
+    "top_title": "Trigeminal Neuralgia"
+   },
+   {
+    "disease": "neurofibromatosis",
+    "best": 0.7275,
+    "top_title": "Neurofibromatosis"
+   },
+   {
+    "disease": "neuropathy due to drugs",
+    "best": 0.5205,
+    "top_title": "Diabetic Nerve Problems"
+   },
+   {
+    "disease": "neurosis",
+    "best": 0.4974,
+    "top_title": "Neurologic Diseases"
+   },
+   {
+    "disease": "nonalcoholic liver disease (nash)",
+    "best": 0.6167,
+    "top_title": "Steatotic Liver Disease"
+   },
+   {
+    "disease": "noninfectious gastroenteritis",
+    "best": 0.6434,
+    "top_title": "Rotavirus Infections"
+   },
+   {
+    "disease": "normal pressure hydrocephalus",
+    "best": 0.5799,
+    "top_title": "Hydrocephalus"
+   },
+   {
+    "disease": "nose disorder",
+    "best": 0.6846,
+    "top_title": "Nose Injuries and Disorders"
+   },
+   {
+    "disease": "obesity",
+    "best": 0.6284,
+    "top_title": "Obesity"
+   },
+   {
+    "disease": "obsessive compulsive disorder (ocd)",
+    "best": 0.7958,
+    "top_title": "Obsessive-Compulsive Disorder"
+   },
+   {
+    "disease": "obstructive sleep apnea (osa)",
+    "best": 0.619,
+    "top_title": "Sleep Apnea"
+   },
+   {
+    "disease": "omphalitis",
+    "best": 0.4605,
+    "top_title": "Encephalitis"
+   },
+   {
+    "disease": "onychomycosis",
+    "best": 0.4903,
+    "top_title": "Fungal Infections"
+   },
+   {
+    "disease": "open wound due to trauma",
+    "best": 0.6271,
+    "top_title": "Wounds and Injuries"
+   },
+   {
+    "disease": "open wound from surgical incision",
+    "best": 0.4828,
+    "top_title": "Surgery"
+   },
+   {
+    "disease": "open wound of the abdomen",
+    "best": 0.4978,
+    "top_title": "Appendicitis"
+   },
+   {
+    "disease": "open wound of the arm",
+    "best": 0.4967,
+    "top_title": "Arm Injuries and Disorders"
+   },
+   {
+    "disease": "open wound of the back",
+    "best": 0.4368,
+    "top_title": "Back Injuries"
+   },
+   {
+    "disease": "open wound of the cheek",
+    "best": 0.3851,
+    "top_title": "Wounds and Injuries"
+   },
+   {
+    "disease": "open wound of the chest",
+    "best": 0.4654,
+    "top_title": "Chest Injuries and Disorders"
+   },
+   {
+    "disease": "open wound of the ear",
+    "best": 0.4897,
+    "top_title": "Ear Infections"
+   },
+   {
+    "disease": "open wound of the eye",
+    "best": 0.5461,
+    "top_title": "Eye Injuries"
+   },
+   {
+    "disease": "open wound of the face",
+    "best": 0.3909,
+    "top_title": "Wounds and Injuries"
+   },
+   {
+    "disease": "open wound of the finger",
+    "best": 0.428,
+    "top_title": "Wounds and Injuries"
+   },
+   {
+    "disease": "open wound of the foot",
+    "best": 0.5251,
+    "top_title": "Athlete's Foot"
+   },
+   {
+    "disease": "open wound of the hand",
+    "best": 0.4159,
+    "top_title": "Hand Injuries and Disorders"
+   },
+   {
+    "disease": "open wound of the head",
+    "best": 0.4971,
+    "top_title": "Head Injuries"
+   },
+   {
+    "disease": "open wound of the jaw",
+    "best": 0.522,
+    "top_title": "Jaw Injuries and Disorders"
+   },
+   {
+    "disease": "open wound of the knee",
+    "best": 0.4727,
+    "top_title": "Bursitis"
+   },
+   {
+    "disease": "open wound of the lip",
+    "best": 0.4263,
+    "top_title": "Cold Sores"
+   },
+   {
+    "disease": "open wound of the mouth",
+    "best": 0.4814,
+    "top_title": "Tetanus"
+   },
+   {
+    "disease": "open wound of the neck",
+    "best": 0.4594,
+    "top_title": "Neck Injuries and Disorders"
+   },
+   {
+    "disease": "open wound of the nose",
+    "best": 0.5265,
+    "top_title": "Nose Injuries and Disorders"
+   },
+   {
+    "disease": "open wound of the shoulder",
+    "best": 0.5029,
+    "top_title": "Dislocated Shoulder"
+   },
+   {
+    "disease": "oppositional disorder",
+    "best": 0.4524,
+    "top_title": "Personality Disorders"
+   },
+   {
+    "disease": "optic neuritis",
+    "best": 0.5574,
+    "top_title": "Optic Nerve Disorders"
+   },
+   {
+    "disease": "oral leukoplakia",
+    "best": 0.4589,
+    "top_title": "Mouth Disorders"
+   },
+   {
+    "disease": "oral mucosal lesion",
+    "best": 0.5484,
+    "top_title": "Oral Cancer"
+   },
+   {
+    "disease": "oral thrush (yeast infection)",
+    "best": 0.7033,
+    "top_title": "Yeast Infections"
+   },
+   {
+    "disease": "orbital cellulitis",
+    "best": 0.597,
+    "top_title": "Cellulitis"
+   },
+   {
+    "disease": "orthostatic hypotension",
+    "best": 0.4321,
+    "top_title": "Fainting"
+   },
+   {
+    "disease": "osteoarthritis",
+    "best": 0.6805,
+    "top_title": "Osteoarthritis"
+   },
+   {
+    "disease": "osteochondroma",
+    "best": 0.5209,
+    "top_title": "Osteonecrosis"
+   },
+   {
+    "disease": "osteochondrosis",
+    "best": 0.6104,
+    "top_title": "Osteonecrosis"
+   },
+   {
+    "disease": "osteomyelitis",
+    "best": 0.556,
+    "top_title": "Osteonecrosis"
+   },
+   {
+    "disease": "osteoporosis",
+    "best": 0.659,
+    "top_title": "Osteoporosis"
+   },
+   {
+    "disease": "otitis externa (swimmer's ear)",
+    "best": 0.612,
+    "top_title": "Ear Infections"
+   },
+   {
+    "disease": "otitis media",
+    "best": 0.6249,
+    "top_title": "Ear Infections"
+   },
+   {
+    "disease": "otosclerosis",
+    "best": 0.4383,
+    "top_title": "Atherosclerosis"
+   },
+   {
+    "disease": "ovarian cancer",
+    "best": 0.7212,
+    "top_title": "Ovarian Cancer"
+   },
+   {
+    "disease": "ovarian cyst",
+    "best": 0.7226,
+    "top_title": "Ovarian Cysts"
+   },
+   {
+    "disease": "ovarian torsion",
+    "best": 0.4771,
+    "top_title": "Ovarian Disorders"
+   },
+   {
+    "disease": "overflow incontinence",
+    "best": 0.594,
+    "top_title": "Urinary Incontinence"
+   },
+   {
+    "disease": "pain after an operation",
+    "best": 0.6052,
+    "top_title": "After Surgery"
+   },
+   {
+    "disease": "pain disorder affecting the neck",
+    "best": 0.7655,
+    "top_title": "Neck Injuries and Disorders"
+   },
+   {
+    "disease": "pancreatic cancer",
+    "best": 0.7298,
+    "top_title": "Pancreatic Cancer"
+   },
+   {
+    "disease": "panic attack",
+    "best": 0.5978,
+    "top_title": "Panic Disorder"
+   },
+   {
+    "disease": "panic disorder",
+    "best": 0.6564,
+    "top_title": "Panic Disorder"
+   },
+   {
+    "disease": "parasitic disease",
+    "best": 0.6803,
+    "top_title": "Parasitic Diseases"
+   },
+   {
+    "disease": "parathyroid adenoma",
+    "best": 0.6142,
+    "top_title": "Parathyroid Disorders"
+   },
+   {
+    "disease": "parkinson disease",
+    "best": 0.7177,
+    "top_title": "Parkinson's Disease"
+   },
+   {
+    "disease": "paronychia",
+    "best": 0.2811,
+    "top_title": "Porphyria"
+   },
+   {
+    "disease": "paroxysmal supraventricular tachycardia",
+    "best": 0.4679,
+    "top_title": "Arrhythmia"
+   },
+   {
+    "disease": "paroxysmal ventricular tachycardia",
+    "best": 0.4772,
+    "top_title": "Arrhythmia"
+   },
+   {
+    "disease": "pelvic fistula",
+    "best": 0.5375,
+    "top_title": "Pelvic Floor Disorders"
+   },
+   {
+    "disease": "pelvic inflammatory disease",
+    "best": 0.6538,
+    "top_title": "Pelvic Inflammatory Disease"
+   },
+   {
+    "disease": "pelvic organ prolapse",
+    "best": 0.5666,
+    "top_title": "Pelvic Floor Disorders"
+   },
+   {
+    "disease": "pemphigus",
+    "best": 0.4211,
+    "top_title": "Pemphigus"
+   },
+   {
+    "disease": "pericarditis",
+    "best": 0.7214,
+    "top_title": "Pericardial Disorders"
+   },
+   {
+    "disease": "peripheral arterial disease",
+    "best": 0.6618,
+    "top_title": "Peripheral Arterial Disease"
+   },
+   {
+    "disease": "peripheral arterial embolism",
+    "best": 0.5939,
+    "top_title": "Pulmonary Embolism"
+   },
+   {
+    "disease": "peripheral nerve disorder",
+    "best": 0.67,
+    "top_title": "Peripheral Nerve Disorders"
+   },
+   {
+    "disease": "perirectal infection",
+    "best": 0.478,
+    "top_title": "Impetigo"
+   },
+   {
+    "disease": "peritonitis",
+    "best": 0.6001,
+    "top_title": "Peritoneal Disorders"
+   },
+   {
+    "disease": "peritonsillar abscess",
+    "best": 0.623,
+    "top_title": "Abscess"
+   },
+   {
+    "disease": "persistent vomiting of unknown cause",
+    "best": 0.6023,
+    "top_title": "Nausea and Vomiting"
+   },
+   {
+    "disease": "personality disorder",
+    "best": 0.6425,
+    "top_title": "Personality Disorders"
+   },
+   {
+    "disease": "peyronie disease",
+    "best": 0.4426,
+    "top_title": "Pemphigus"
+   },
+   {
+    "disease": "pharyngitis",
+    "best": 0.5683,
+    "top_title": "Sore Throat"
+   },
+   {
+    "disease": "phimosis",
+    "best": 0.4386,
+    "top_title": "Histoplasmosis"
+   },
+   {
+    "disease": "pilonidal cyst",
+    "best": 0.4849,
+    "top_title": "Ovarian Cysts"
+   },
+   {
+    "disease": "pinguecula",
+    "best": 0.207,
+    "top_title": "Valley Fever"
+   },
+   {
+    "disease": "pinworm infection",
+    "best": 0.7588,
+    "top_title": "Pinworms"
+   },
+   {
+    "disease": "pituitary adenoma",
+    "best": 0.5881,
+    "top_title": "Pituitary Tumors"
+   },
+   {
+    "disease": "pituitary disorder",
+    "best": 0.6412,
+    "top_title": "Pituitary Disorders"
+   },
+   {
+    "disease": "pityriasis rosea",
+    "best": 0.3779,
+    "top_title": "Plague"
+   },
+   {
+    "disease": "placenta previa",
+    "best": 0.407,
+    "top_title": "Pregnancy"
+   },
+   {
+    "disease": "placental abruption",
+    "best": 0.4427,
+    "top_title": "Childbirth Problems"
+   },
+   {
+    "disease": "plantar fasciitis",
+    "best": 0.4243,
+    "top_title": "Cellulitis"
+   },
+   {
+    "disease": "pleural effusion",
+    "best": 0.6669,
+    "top_title": "Pleural Disorders"
+   },
+   {
+    "disease": "pneumoconiosis",
+    "best": 0.5831,
+    "top_title": "Pneumococcal Infections"
+   },
+   {
+    "disease": "pneumonia",
+    "best": 0.69,
+    "top_title": "Pneumonia"
+   },
+   {
+    "disease": "pneumothorax",
+    "best": 0.663,
+    "top_title": "Pleural Disorders"
+   },
+   {
+    "disease": "poisoning due to analgesics",
+    "best": 0.5538,
+    "top_title": "Poisoning"
+   },
+   {
+    "disease": "poisoning due to anticonvulsants",
+    "best": 0.4882,
+    "top_title": "Poisoning"
+   },
+   {
+    "disease": "poisoning due to antidepressants",
+    "best": 0.5615,
+    "top_title": "Antidepressants"
+   },
+   {
+    "disease": "poisoning due to antihypertensives",
+    "best": 0.4769,
+    "top_title": "Poisoning"
+   },
+   {
+    "disease": "poisoning due to antimicrobial drugs",
+    "best": 0.569,
+    "top_title": "Poisoning"
+   },
+   {
+    "disease": "poisoning due to antipsychotics",
+    "best": 0.5186,
+    "top_title": "Poisoning"
+   },
+   {
+    "disease": "poisoning due to ethylene glycol",
+    "best": 0.5199,
+    "top_title": "Poisoning"
+   },
+   {
+    "disease": "poisoning due to gas",
+    "best": 0.5696,
+    "top_title": "Carbon Monoxide Poisoning"
+   },
+   {
+    "disease": "poisoning due to opioids",
+    "best": 0.6895,
+    "top_title": "Opioid Overdose"
+   },
+   {
+    "disease": "poisoning due to sedatives",
+    "best": 0.6314,
+    "top_title": "Poisoning"
+   },
+   {
+    "disease": "polycystic kidney disease",
+    "best": 0.6327,
+    "top_title": "Kidney Cysts"
+   },
+   {
+    "disease": "polycystic ovarian syndrome (pcos)",
+    "best": 0.8081,
+    "top_title": "Polycystic Ovary Syndrome"
+   },
+   {
+    "disease": "polycythemia vera",
+    "best": 0.4061,
+    "top_title": "Polycystic Ovary Syndrome"
+   },
+   {
+    "disease": "polymyalgia rheumatica",
+    "best": 0.7717,
+    "top_title": "Polymyalgia Rheumatica"
+   },
+   {
+    "disease": "post-traumatic stress disorder (ptsd)",
+    "best": 0.6148,
+    "top_title": "Post-Traumatic Stress Disorder"
+   },
+   {
+    "disease": "postoperative infection",
+    "best": 0.5174,
+    "top_title": "After Surgery"
+   },
+   {
+    "disease": "postpartum depression",
+    "best": 0.7908,
+    "top_title": "Postpartum Depression"
+   },
+   {
+    "disease": "preeclampsia",
+    "best": 0.6207,
+    "top_title": "High Blood Pressure in Pregnancy"
+   },
+   {
+    "disease": "pregnancy",
+    "best": 0.5253,
+    "top_title": "Tumors and Pregnancy"
+   },
+   {
+    "disease": "premature atrial contractions (pacs)",
+    "best": 0.4666,
+    "top_title": "Atrial Fibrillation"
+   },
+   {
+    "disease": "premature ovarian failure",
+    "best": 0.6274,
+    "top_title": "Primary Ovarian Insufficiency"
+   },
+   {
+    "disease": "premature rupture of amniotic membrane",
+    "best": 0.4748,
+    "top_title": "Childbirth Problems"
+   },
+   {
+    "disease": "premature ventricular contractions (pvcs)",
+    "best": 0.4196,
+    "top_title": "Mitral Valve Prolapse"
+   },
+   {
+    "disease": "premenstrual tension syndrome",
+    "best": 0.5665,
+    "top_title": "Premenstrual Syndrome"
+   },
+   {
+    "disease": "presbyacusis",
+    "best": 0.2916,
+    "top_title": "Diphtheria"
+   },
+   {
+    "disease": "presbyopia",
+    "best": 0.4048,
+    "top_title": "Amblyopia"
+   },
+   {
+    "disease": "priapism",
+    "best": 0.2955,
+    "top_title": "Progressive Supranuclear Palsy"
+   },
+   {
+    "disease": "primary immunodeficiency",
+    "best": 0.5563,
+    "top_title": "Immune System and Disorders"
+   },
+   {
+    "disease": "primary insomnia",
+    "best": 0.694,
+    "top_title": "Insomnia"
+   },
+   {
+    "disease": "primary kidney disease",
+    "best": 0.6169,
+    "top_title": "Kidney Diseases"
+   },
+   {
+    "disease": "primary thrombocythemia",
+    "best": 0.554,
+    "top_title": "Platelet Disorders"
+   },
+   {
+    "disease": "problem during pregnancy",
+    "best": 0.6588,
+    "top_title": "Health Problems in Pregnancy"
+   },
+   {
+    "disease": "prostate cancer",
+    "best": 0.6415,
+    "top_title": "Prostate Cancer"
+   },
+   {
+    "disease": "prostatitis",
+    "best": 0.4874,
+    "top_title": "Prostate Diseases"
+   },
+   {
+    "disease": "protein deficiency",
+    "best": 0.5398,
+    "top_title": "Amino Acid Metabolism Disorders"
+   },
+   {
+    "disease": "pseudohypoparathyroidism",
+    "best": 0.5077,
+    "top_title": "Parathyroid Disorders"
+   },
+   {
+    "disease": "pseudotumor cerebri",
+    "best": 0.3838,
+    "top_title": "Cervix Disorders"
+   },
+   {
+    "disease": "psoriasis",
+    "best": 0.6866,
+    "top_title": "Psoriasis"
+   },
+   {
+    "disease": "psychosexual disorder",
+    "best": 0.515,
+    "top_title": "Psychotic Disorders"
+   },
+   {
+    "disease": "psychotic disorder",
+    "best": 0.7451,
+    "top_title": "Psychotic Disorders"
+   },
+   {
+    "disease": "pterygium",
+    "best": 0.2297,
+    "top_title": "Penis Disorders"
+   },
+   {
+    "disease": "pulmonary congestion",
+    "best": 0.5005,
+    "top_title": "COPD"
+   },
+   {
+    "disease": "pulmonary embolism",
+    "best": 0.7312,
+    "top_title": "Pulmonary Embolism"
+   },
+   {
+    "disease": "pulmonary eosinophilia",
+    "best": 0.6237,
+    "top_title": "Eosinophilic Disorders"
+   },
+   {
+    "disease": "pulmonary fibrosis",
+    "best": 0.7499,
+    "top_title": "Pulmonary Fibrosis"
+   },
+   {
+    "disease": "pulmonary hypertension",
+    "best": 0.7506,
+    "top_title": "Pulmonary Hypertension"
+   },
+   {
+    "disease": "pulmonic valve disease",
+    "best": 0.5712,
+    "top_title": "Heart Valve Diseases"
+   },
+   {
+    "disease": "pyelonephritis",
+    "best": 0.5055,
+    "top_title": "Urinary Tract Infections"
+   },
+   {
+    "disease": "pyloric stenosis",
+    "best": 0.4542,
+    "top_title": "Peptic Ulcer"
+   },
+   {
+    "disease": "pyogenic skin infection",
+    "best": 0.5502,
+    "top_title": "Skin Infections"
+   },
+   {
+    "disease": "raynaud disease",
+    "best": 0.7034,
+    "top_title": "Raynaud Phenomenon"
+   },
+   {
+    "disease": "reactive arthritis",
+    "best": 0.631,
+    "top_title": "Infectious Arthritis"
+   },
+   {
+    "disease": "rectal disorder",
+    "best": 0.7014,
+    "top_title": "Rectal Disorders"
+   },
+   {
+    "disease": "restless leg syndrome",
+    "best": 0.7573,
+    "top_title": "Restless Legs"
+   },
+   {
+    "disease": "retinal detachment",
+    "best": 0.7888,
+    "top_title": "Retinal Detachment"
+   },
+   {
+    "disease": "retinopathy due to high blood pressure",
+    "best": 0.5526,
+    "top_title": "Retinal Disorders"
+   },
+   {
+    "disease": "rhabdomyolysis",
+    "best": 0.3556,
+    "top_title": "Rh Incompatibility"
+   },
+   {
+    "disease": "rheumatic fever",
+    "best": 0.5532,
+    "top_title": "Infectious Arthritis"
+   },
+   {
+    "disease": "rheumatoid arthritis",
+    "best": 0.6969,
+    "top_title": "Rheumatoid Arthritis"
+   },
+   {
+    "disease": "rocky mountain spotted fever",
+    "best": 0.4747,
+    "top_title": "Hemorrhagic Fevers"
+   },
+   {
+    "disease": "rosacea",
+    "best": 0.6863,
+    "top_title": "Rosacea"
+   },
+   {
+    "disease": "rotator cuff injury",
+    "best": 0.6885,
+    "top_title": "Rotator Cuff Injuries"
+   },
+   {
+    "disease": "salivary gland disorder",
+    "best": 0.7649,
+    "top_title": "Salivary Gland Disorders"
+   },
+   {
+    "disease": "sarcoidosis",
+    "best": 0.6842,
+    "top_title": "Sarcoidosis"
+   },
+   {
+    "disease": "scabies",
+    "best": 0.674,
+    "top_title": "Scabies"
+   },
+   {
+    "disease": "scar",
+    "best": 0.5571,
+    "top_title": "Scars"
+   },
+   {
+    "disease": "scarlet fever",
+    "best": 0.3667,
+    "top_title": "Valley Fever"
+   },
+   {
+    "disease": "schizophrenia",
+    "best": 0.6456,
+    "top_title": "Schizophrenia"
+   },
+   {
+    "disease": "sciatica",
+    "best": 0.6995,
+    "top_title": "Sciatica"
+   },
+   {
+    "disease": "scleritis",
+    "best": 0.5189,
+    "top_title": "Scleroderma"
+   },
+   {
+    "disease": "scleroderma",
+    "best": 0.6529,
+    "top_title": "Scleroderma"
+   },
+   {
+    "disease": "scoliosis",
+    "best": 0.6698,
+    "top_title": "Scoliosis"
+   },
+   {
+    "disease": "scurvy",
+    "best": 0.2232,
+    "top_title": "Scoliosis"
+   },
+   {
+    "disease": "seasonal allergies (hay fever)",
+    "best": 0.788,
+    "top_title": "Hay Fever"
+   },
+   {
+    "disease": "sebaceous cyst",
+    "best": 0.4805,
+    "top_title": "Ovarian Cysts"
+   },
+   {
+    "disease": "seborrheic dermatitis",
+    "best": 0.507,
+    "top_title": "Dandruff, Cradle Cap, and Other Scalp Conditions"
+   },
+   {
+    "disease": "seborrheic keratosis",
+    "best": 0.486,
+    "top_title": "Dandruff, Cradle Cap, and Other Scalp Conditions"
+   },
+   {
+    "disease": "sensorineural hearing loss",
+    "best": 0.6065,
+    "top_title": "Hearing Disorders and Deafness"
+   },
+   {
+    "disease": "sepsis",
+    "best": 0.6931,
+    "top_title": "Sepsis"
+   },
+   {
+    "disease": "septic arthritis",
+    "best": 0.5839,
+    "top_title": "Infectious Arthritis"
+   },
+   {
+    "disease": "shingles (herpes zoster)",
+    "best": 0.6694,
+    "top_title": "Shingles"
+   },
+   {
+    "disease": "sialoadenitis",
+    "best": 0.2973,
+    "top_title": "Esophagus Disorders"
+   },
+   {
+    "disease": "sick sinus syndrome",
+    "best": 0.6093,
+    "top_title": "Sinusitis"
+   },
+   {
+    "disease": "sickle cell anemia",
+    "best": 0.7395,
+    "top_title": "Sickle Cell Disease"
+   },
+   {
+    "disease": "sickle cell crisis",
+    "best": 0.6267,
+    "top_title": "Sickle Cell Disease"
+   },
+   {
+    "disease": "sinus bradycardia",
+    "best": 0.4748,
+    "top_title": "Arrhythmia"
+   },
+   {
+    "disease": "sjogren syndrome",
+    "best": 0.6557,
+    "top_title": "Sj\u00f6gren's Disease"
+   },
+   {
+    "disease": "skin cancer",
+    "best": 0.7194,
+    "top_title": "Skin Cancer"
+   },
+   {
+    "disease": "skin disorder",
+    "best": 0.6067,
+    "top_title": "Skin Conditions"
+   },
+   {
+    "disease": "skin pigmentation disorder",
+    "best": 0.7498,
+    "top_title": "Skin Pigmentation Disorders"
+   },
+   {
+    "disease": "skin polyp",
+    "best": 0.3388,
+    "top_title": "Skin Conditions"
+   },
+   {
+    "disease": "smoking or tobacco addiction",
+    "best": 0.5267,
+    "top_title": "Smoking"
+   },
+   {
+    "disease": "social phobia",
+    "best": 0.7077,
+    "top_title": "Phobias"
+   },
+   {
+    "disease": "soft tissue sarcoma",
+    "best": 0.7869,
+    "top_title": "Soft Tissue Sarcoma"
+   },
+   {
+    "disease": "somatization disorder",
+    "best": 0.4397,
+    "top_title": "Autism Spectrum Disorder"
+   },
+   {
+    "disease": "spermatocele",
+    "best": 0.4195,
+    "top_title": "Birth Control"
+   },
+   {
+    "disease": "spherocytosis",
+    "best": 0.396,
+    "top_title": "Tuberous Sclerosis"
+   },
+   {
+    "disease": "spina bifida",
+    "best": 0.5103,
+    "top_title": "Spina Bifida"
+   },
+   {
+    "disease": "spinal stenosis",
+    "best": 0.7595,
+    "top_title": "Spinal Stenosis"
+   },
+   {
+    "disease": "spinocerebellar ataxia",
+    "best": 0.5685,
+    "top_title": "Cerebellar Disorders"
+   },
+   {
+    "disease": "spondylitis",
+    "best": 0.6479,
+    "top_title": "Ankylosing Spondylitis"
+   },
+   {
+    "disease": "spondylolisthesis",
+    "best": 0.4475,
+    "top_title": "Ankylosing Spondylitis"
+   },
+   {
+    "disease": "spondylosis",
+    "best": 0.5863,
+    "top_title": "Ankylosing Spondylitis"
+   },
+   {
+    "disease": "spontaneous abortion",
+    "best": 0.6123,
+    "top_title": "Abortion"
+   },
+   {
+    "disease": "sporotrichosis",
+    "best": 0.3262,
+    "top_title": "Craniofacial Abnormalities"
+   },
+   {
+    "disease": "sprain or strain",
+    "best": 0.7352,
+    "top_title": "Sprains and Strains"
+   },
+   {
+    "disease": "stenosis of the tear duct",
+    "best": 0.5163,
+    "top_title": "Tears"
+   },
+   {
+    "disease": "stomach cancer",
+    "best": 0.793,
+    "top_title": "Stomach Cancer"
+   },
+   {
+    "disease": "strep throat",
+    "best": 0.6237,
+    "top_title": "Streptococcal Infections"
+   },
+   {
+    "disease": "stress incontinence",
+    "best": 0.6026,
+    "top_title": "Urinary Incontinence"
+   },
+   {
+    "disease": "stricture of the esophagus",
+    "best": 0.5827,
+    "top_title": "Reflux in Children"
+   },
+   {
+    "disease": "stroke",
+    "best": 0.5986,
+    "top_title": "Stroke"
+   },
+   {
+    "disease": "stye",
+    "best": 0.3688,
+    "top_title": "Staphylococcal Infections"
+   },
+   {
+    "disease": "subacute thyroiditis",
+    "best": 0.437,
+    "top_title": "Hyperthyroidism"
+   },
+   {
+    "disease": "subarachnoid hemorrhage",
+    "best": 0.5546,
+    "top_title": "Hemorrhagic Stroke"
+   },
+   {
+    "disease": "subconjunctival hemorrhage",
+    "best": 0.5004,
+    "top_title": "Hemophilia"
+   },
+   {
+    "disease": "subdural hemorrhage",
+    "best": 0.5536,
+    "top_title": "Hemorrhagic Stroke"
+   },
+   {
+    "disease": "substance-related mental disorder",
+    "best": 0.5734,
+    "top_title": "Dual Diagnosis"
+   },
+   {
+    "disease": "syndrome of inappropriate secretion of adh (siadh)",
+    "best": 0.5375,
+    "top_title": "Adrenal Gland Disorders"
+   },
+   {
+    "disease": "syphilis",
+    "best": 0.6912,
+    "top_title": "Syphilis"
+   },
+   {
+    "disease": "syringomyelia",
+    "best": 0.6482,
+    "top_title": "Syringomyelia"
+   },
+   {
+    "disease": "systemic lupus erythematosis (sle)",
+    "best": 0.6442,
+    "top_title": "Lupus"
+   },
+   {
+    "disease": "teething syndrome",
+    "best": 0.6155,
+    "top_title": "Tooth Disorders"
+   },
+   {
+    "disease": "temporary or benign blood in urine",
+    "best": 0.5223,
+    "top_title": "Urinalysis"
+   },
+   {
+    "disease": "temporomandibular joint disorder",
+    "best": 0.6741,
+    "top_title": "Temporomandibular Disorders"
+   },
+   {
+    "disease": "tendinitis",
+    "best": 0.6918,
+    "top_title": "Tendinitis"
+   },
+   {
+    "disease": "tension headache",
+    "best": 0.6764,
+    "top_title": "Headache"
+   },
+   {
+    "disease": "testicular cancer",
+    "best": 0.743,
+    "top_title": "Testicular Cancer"
+   },
+   {
+    "disease": "testicular disorder",
+    "best": 0.7269,
+    "top_title": "Testicular Disorders"
+   },
+   {
+    "disease": "testicular torsion",
+    "best": 0.5887,
+    "top_title": "Testicular Disorders"
+   },
+   {
+    "disease": "thalassemia",
+    "best": 0.7643,
+    "top_title": "Thalassemia"
+   },
+   {
+    "disease": "thoracic aortic aneurysm",
+    "best": 0.6132,
+    "top_title": "Aortic Aneurysm"
+   },
+   {
+    "disease": "thoracic outlet syndrome",
+    "best": 0.7183,
+    "top_title": "Thoracic Outlet Syndrome"
+   },
+   {
+    "disease": "threatened pregnancy",
+    "best": 0.5023,
+    "top_title": "Reproductive Hazards"
+   },
+   {
+    "disease": "thrombocytopenia",
+    "best": 0.6122,
+    "top_title": "Platelet Disorders"
+   },
+   {
+    "disease": "thrombophlebitis",
+    "best": 0.5283,
+    "top_title": "Platelet Disorders"
+   },
+   {
+    "disease": "thyroid cancer",
+    "best": 0.6844,
+    "top_title": "Thyroid Cancer"
+   },
+   {
+    "disease": "thyroid disease",
+    "best": 0.6148,
+    "top_title": "Hyperthyroidism"
+   },
+   {
+    "disease": "thyroid nodule",
+    "best": 0.5472,
+    "top_title": "Hyperthyroidism"
+   },
+   {
+    "disease": "tic (movement) disorder",
+    "best": 0.5786,
+    "top_title": "Movement Disorders"
+   },
+   {
+    "disease": "tietze syndrome",
+    "best": 0.4467,
+    "top_title": "Ehlers-Danlos Syndrome"
+   },
+   {
+    "disease": "tinnitus of unknown cause",
+    "best": 0.719,
+    "top_title": "Tinnitus"
+   },
+   {
+    "disease": "tonsillar hypertrophy",
+    "best": 0.3439,
+    "top_title": "Tonsillitis"
+   },
+   {
+    "disease": "tonsillitis",
+    "best": 0.643,
+    "top_title": "Tonsillitis"
+   },
+   {
+    "disease": "tooth abscess",
+    "best": 0.583,
+    "top_title": "Abscess"
+   },
+   {
+    "disease": "tooth disorder",
+    "best": 0.6681,
+    "top_title": "Tooth Disorders"
+   },
+   {
+    "disease": "torticollis",
+    "best": 0.3125,
+    "top_title": "Head Lice"
+   },
+   {
+    "disease": "tourette syndrome",
+    "best": 0.7491,
+    "top_title": "Tourette Syndrome"
+   },
+   {
+    "disease": "toxic multinodular goiter",
+    "best": 0.3707,
+    "top_title": "Poisoning"
+   },
+   {
+    "disease": "toxoplasmosis",
+    "best": 0.4953,
+    "top_title": "Histoplasmosis"
+   },
+   {
+    "disease": "tracheitis",
+    "best": 0.674,
+    "top_title": "Tracheal Disorders"
+   },
+   {
+    "disease": "transient ischemic attack",
+    "best": 0.5932,
+    "top_title": "Transient Ischemic Attack"
+   },
+   {
+    "disease": "trichiasis",
+    "best": 0.4657,
+    "top_title": "Trichomoniasis"
+   },
+   {
+    "disease": "trichinosis",
+    "best": 0.4379,
+    "top_title": "Trichomoniasis"
+   },
+   {
+    "disease": "trichomonas infection",
+    "best": 0.628,
+    "top_title": "Trichomoniasis"
+   },
+   {
+    "disease": "tricuspid valve disease",
+    "best": 0.5738,
+    "top_title": "Heart Valve Diseases"
+   },
+   {
+    "disease": "trigeminal neuralgia",
+    "best": 0.736,
+    "top_title": "Trigeminal Neuralgia"
+   },
+   {
+    "disease": "trigger finger (finger disorder)",
+    "best": 0.6498,
+    "top_title": "Finger Injuries and Disorders"
+   },
+   {
+    "disease": "tuberculosis",
+    "best": 0.6573,
+    "top_title": "Tuberculosis"
+   },
+   {
+    "disease": "tuberous sclerosis",
+    "best": 0.7909,
+    "top_title": "Tuberous Sclerosis"
+   },
+   {
+    "disease": "turner syndrome",
+    "best": 0.6842,
+    "top_title": "Turner Syndrome"
+   },
+   {
+    "disease": "typhoid fever",
+    "best": 0.5115,
+    "top_title": "Salmonella Infections"
+   },
+   {
+    "disease": "ulcerative colitis",
+    "best": 0.7764,
+    "top_title": "Ulcerative Colitis"
+   },
+   {
+    "disease": "urethral disorder",
+    "best": 0.6739,
+    "top_title": "Urethral Disorders"
+   },
+   {
+    "disease": "urethral stricture",
+    "best": 0.6096,
+    "top_title": "Urethral Disorders"
+   },
+   {
+    "disease": "urethral valves",
+    "best": 0.5188,
+    "top_title": "Urethral Disorders"
+   },
+   {
+    "disease": "urethritis",
+    "best": 0.6055,
+    "top_title": "Urethral Disorders"
+   },
+   {
+    "disease": "urge incontinence",
+    "best": 0.6132,
+    "top_title": "Bowel Incontinence"
+   },
+   {
+    "disease": "urinary tract infection",
+    "best": 0.7132,
+    "top_title": "Urinary Tract Infections"
+   },
+   {
+    "disease": "urinary tract obstruction",
+    "best": 0.6198,
+    "top_title": "Bladder Diseases"
+   },
+   {
+    "disease": "uterine atony",
+    "best": 0.417,
+    "top_title": "Endometriosis"
+   },
+   {
+    "disease": "uterine cancer",
+    "best": 0.7033,
+    "top_title": "Uterine Cancer"
+   },
+   {
+    "disease": "uterine fibroids",
+    "best": 0.7304,
+    "top_title": "Uterine Fibroids"
+   },
+   {
+    "disease": "uveitis",
+    "best": 0.4291,
+    "top_title": "Sun Exposure"
+   },
+   {
+    "disease": "vacterl syndrome",
+    "best": 0.5342,
+    "top_title": "Vaginitis"
+   },
+   {
+    "disease": "vaginal cyst",
+    "best": 0.6147,
+    "top_title": "Ovarian Cysts"
+   },
+   {
+    "disease": "vaginal yeast infection",
+    "best": 0.7185,
+    "top_title": "Vaginitis"
+   },
+   {
+    "disease": "vaginismus",
+    "best": 0.4137,
+    "top_title": "Vaginitis"
+   },
+   {
+    "disease": "vaginitis",
+    "best": 0.6605,
+    "top_title": "Vaginitis"
+   },
+   {
+    "disease": "valley fever",
+    "best": 0.6781,
+    "top_title": "Valley Fever"
+   },
+   {
+    "disease": "varicocele of the testicles",
+    "best": 0.543,
+    "top_title": "Testicular Disorders"
+   },
+   {
+    "disease": "varicose veins",
+    "best": 0.722,
+    "top_title": "Varicose Veins"
+   },
+   {
+    "disease": "vasculitis",
+    "best": 0.6108,
+    "top_title": "Vasculitis"
+   },
+   {
+    "disease": "venous insufficiency",
+    "best": 0.5168,
+    "top_title": "Varicose Veins"
+   },
+   {
+    "disease": "vertebrobasilar insufficiency",
+    "best": 0.4752,
+    "top_title": "Spinal Muscular Atrophy"
+   },
+   {
+    "disease": "vesicoureteral reflux",
+    "best": 0.5735,
+    "top_title": "Reflux in Infants"
+   },
+   {
+    "disease": "viral exanthem",
+    "best": 0.4005,
+    "top_title": "COVID-19 (Coronavirus Disease 2019)"
+   },
+   {
+    "disease": "viral hepatitis",
+    "best": 0.6456,
+    "top_title": "Hepatitis"
+   },
+   {
+    "disease": "viral warts",
+    "best": 0.6559,
+    "top_title": "Warts"
+   },
+   {
+    "disease": "vitamin a deficiency",
+    "best": 0.5918,
+    "top_title": "Vitamins"
+   },
+   {
+    "disease": "vitamin b12 deficiency",
+    "best": 0.6066,
+    "top_title": "B Vitamins"
+   },
+   {
+    "disease": "vitamin d deficiency",
+    "best": 0.6612,
+    "top_title": "Vitamin D Deficiency"
+   },
+   {
+    "disease": "vitreous degeneration",
+    "best": 0.4317,
+    "top_title": "Vitiligo"
+   },
+   {
+    "disease": "vitreous hemorrhage",
+    "best": 0.4926,
+    "top_title": "Hemophilia"
+   },
+   {
+    "disease": "vocal cord polyp",
+    "best": 0.3635,
+    "top_title": "Voice Disorders"
+   },
+   {
+    "disease": "volvulus",
+    "best": 0.2248,
+    "top_title": "Trichomoniasis"
+   },
+   {
+    "disease": "von willebrand disease",
+    "best": 0.6321,
+    "top_title": "Platelet Disorders"
+   },
+   {
+    "disease": "vulvar cancer",
+    "best": 0.7731,
+    "top_title": "Vulvar Cancer"
+   },
+   {
+    "disease": "vulvar disorder",
+    "best": 0.7015,
+    "top_title": "Vulvar Disorders"
+   },
+   {
+    "disease": "vulvodynia",
+    "best": 0.3685,
+    "top_title": "Von Hippel-Lindau Syndrome"
+   },
+   {
+    "disease": "wernicke korsakoff syndrome",
+    "best": 0.4782,
+    "top_title": "Progressive Supranuclear Palsy"
+   },
+   {
+    "disease": "white blood cell disease",
+    "best": 0.5696,
+    "top_title": "Blood Disorders"
+   },
+   {
+    "disease": "whooping cough",
+    "best": 0.6211,
+    "top_title": "Whooping Cough"
+   },
+   {
+    "disease": "wilson disease",
+    "best": 0.6665,
+    "top_title": "Wilson Disease"
+   },
+   {
+    "disease": "yeast infection",
+    "best": 0.7469,
+    "top_title": "Yeast Infections"
+   },
+   {
+    "disease": "zenker diverticulum",
+    "best": 0.429,
+    "top_title": "Diverticulosis and Diverticulitis"
+   }
+  ],
+  "sources": [
+   "MedlinePlus"
+  ]
+ },
+ "after": null
+}
