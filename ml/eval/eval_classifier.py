@@ -223,6 +223,25 @@ def write_md(a: dict | None, b: dict | None) -> None:
               "hyperparameters.",
               "- XGBoost metrics come from the exported `xgb_model.json`; early stopping used a 10 % "
               "validation slice cut from train, never the test split."]
+    for name, r in (("Route A", a), ("Route B", b)):
+        h = r["models"].get("xgb", {}).get("hyperparameters", {}) if r else {}
+        if "best_iteration" in h:
+            lines.append(f"- {name} XGBoost early stopping: best iteration {h['best_iteration']} "
+                         f"(validation mlogloss {h['best_val_mlogloss']:.5f}) of {h['rounds_run']} rounds "
+                         f"run; the exported model keeps rounds 0..{h['best_iteration']}.")
+    b_curve = None
+    if b:
+        tl = PROCESSED / "generated" / "train_log.json"
+        if tl.exists():
+            b_curve = json.loads(tl.read_text()).get("xgb", {}).get("val_mlogloss_curve")
+    if b_curve and max(b_curve) > 2 * min(b_curve):
+        lines.append("- **Route B XGBoost diverged**: validation mlogloss per round was "
+                     + ", ".join(f"{v:.3f}" for v in b_curve)
+                     + ". With the shared settings (eta 0.3, max_depth 6, no max_delta_step) the loss "
+                     "rose after round 1, so early stopping kept two rounds and the route-B XGBoost "
+                     "figures reflect a barely trained model. Nothing was changed for route B (no "
+                     "route-specific settings, run once); a variant with other settings would be a "
+                     "separate, labelled run.")
     gaps = []
     for name, r in (("Route A", a), ("Route B", b)):
         if not r:
@@ -326,8 +345,17 @@ def write_sensitivity() -> None:
     lines = ["# Route B sensitivity (P1.14)", "",
              "Every cell of the grid pre-registered in `ml/src/generator_config.yaml` → `sensitivity`. "
              "Each cell changes one setting from the headline run. The headline is the pre-registered "
-             "run, not the best cell. \"not run\" means the cell's models were not trained (time); its "
-             "corpus profile/ceiling is still reported where generated.", "",
+             "run, not the best cell. \"not run\" means that model was not trained for the cell: on this "
+             "machine (RAM cap 2.5 GB per job, shared by several agents) one route-B Random Forest peaks "
+             "at ~2.8 GB and one XGBoost run takes ~1 h at ~2.9 GB, so only the Decision Tree was run for "
+             "the variant cells. The corpus size and ceiling are reported for every cell.", "",
+             "How each cell was produced (corpus deleted afterwards; it is regenerable from the seed):",
+             "`generate_corpus.py --out-dir ml/data/processed/<cell> [--seed S | --noise P | --structure "
+             "<cell>/structure.npz]` (cut-point cells: `build_generator_structure.py --cut-points a b c "
+             "--out-npz <cell>/structure.npz`) → `prepare_data.py --corpus generated --corpus-dir <cell>` → "
+             "`train_classifiers.py --corpus generated --corpus-dir <cell> --models dt` → "
+             "`eval_classifier.py --corpus generated --corpus-dir <cell>`; then "
+             "`eval_classifier.py --sensitivity`.", "",
              "| Cell | Change | Rows after de-dup | Ceiling | DT acc | RF acc | XGB acc | XGB macro F1 | XGB top-5 |",
              "|---|---|---|---|---|---|---|---|---|"]
     for name, sub, change in cells:
