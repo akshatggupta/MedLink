@@ -31,7 +31,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "backend"))
 sys.path.insert(0, str(REPO / "ml/src"))
 
-from vocab import normalise  # noqa: E402
+from vocab import normalise
 
 DEFAULT_ARTIFACTS = REPO / "ml/artifacts"
 DEFAULT_ALIASES = REPO / "ml/data/tables/symptom_aliases.csv"
@@ -84,12 +84,16 @@ def build_index(artifacts: Path, aliases_csv: Path, backend: str = "onnx") -> di
         "symptoms_json_sha256": sha256(artifacts / "symptoms.json"),
     }
     index = {**meta, "aliases": [[j, a] for j, a in alias_rows]}
-    (artifacts / "alias_index.json").write_text(json.dumps(index, indent=0), encoding="utf-8")
+    (artifacts / "alias_index.json").write_text(
+        json.dumps(index, indent=0), encoding="utf-8"
+    )
     return meta
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawTextHelpFormatter
+    )
     ap.add_argument("--artifacts", type=Path, default=DEFAULT_ARTIFACTS)
     ap.add_argument("--aliases", type=Path, default=DEFAULT_ALIASES)
     ap.add_argument("--backend", default="onnx", choices=["onnx", "st"])
