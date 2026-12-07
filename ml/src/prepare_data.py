@@ -272,6 +272,8 @@ def main() -> None:
                     help="processed dir (generated: also holds corpus.parquet); for variants")
     ap.add_argument("--seed", type=int, default=SEED)
     args = ap.parse_args()
+    if getattr(args, "corpus_dir", None) is not None:
+        args.corpus_dir = args.corpus_dir.resolve()
     in_path, out_dir, psd_path, summary_path = corpus_paths(args.corpus, args.corpus_dir)
     prepare(in_path, out_dir, psd_path, summary_path, args.corpus, args.seed)
 

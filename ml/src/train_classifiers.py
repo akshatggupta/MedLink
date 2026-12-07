@@ -295,6 +295,8 @@ def main() -> None:
     ap.add_argument("--xgb-max-rounds", type=int, default=XGB_MAX_ROUNDS)
     ap.add_argument("--time-rounds", type=int, default=None)
     args = ap.parse_args()
+    if getattr(args, "corpus_dir", None) is not None:
+        args.corpus_dir = args.corpus_dir.resolve()
     np.random.seed(SEED)
 
     data_dir, out_dir = corpus_dirs(args.corpus, args.corpus_dir)

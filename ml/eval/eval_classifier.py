@@ -357,6 +357,8 @@ def main() -> None:
                     help="variant dir (sensitivity cells): writes eval.json there only")
     ap.add_argument("--sensitivity", action="store_true")
     args = ap.parse_args()
+    if getattr(args, "corpus_dir", None) is not None:
+        args.corpus_dir = args.corpus_dir.resolve()
     REPORTS.mkdir(parents=True, exist_ok=True)
     if args.sensitivity:
         write_sensitivity()
