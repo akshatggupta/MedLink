@@ -9,7 +9,7 @@
   .\scripts\dev.ps1 seed        # python -m seeds (in the api image; idempotent)
   .\scripts\dev.ps1 test        # backend + ml test suites with the local Python
   .\scripts\dev.ps1 build-kb    # python ml/src/build_kb.py (local Python)
-  .\scripts\dev.ps1 train       # prepare_data -> train_classifiers -> eval_classifier (local Python)
+  .\scripts\dev.ps1 train       # prepare_data -> train_classifiers -> build_symptom_index -> eval_classifier (local Python)
   .\scripts\dev.ps1 logs api    # follow logs
   .\scripts\dev.ps1 ps          # service status
   .\scripts\dev.ps1 validate    # static checks of deploy/ (no Docker needed)
@@ -54,7 +54,7 @@ function Invoke-Compose([string[]]$Arguments) {
 
 function Test-Artifacts {
     $missing = @()
-    foreach ($p in @('ml\artifacts\symptoms.json', 'ml\artifacts\diseases.json', 'ml\artifacts\chroma', 'ml\data\tables')) {
+    foreach ($p in @('ml\artifacts\symptoms.json', 'ml\artifacts\diseases.json', 'ml\artifacts\xgb_model.json', 'ml\artifacts\symptom_embeddings.npy', 'ml\artifacts\alias_embeddings.npy', 'ml\artifacts\alias_index.json', 'ml\artifacts\chroma', 'ml\data\tables')) {
         if (-not (Test-Path (Join-Path $Root $p))) { $missing += $p }
     }
     if ($missing.Count -gt 0) {
@@ -82,6 +82,7 @@ try {
         'train' {
             Invoke-Checked $Py @('ml/src/prepare_data.py')
             Invoke-Checked $Py @('ml/src/train_classifiers.py')
+            Invoke-Checked $Py @('ml/src/build_symptom_index.py')
             Invoke-Checked $Py @('ml/eval/eval_classifier.py')
         }
         'logs'     { Invoke-Compose (@('logs', '-f') + $Rest) }

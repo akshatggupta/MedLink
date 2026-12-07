@@ -7,7 +7,7 @@
 #   scripts/dev.sh seed       python -m seeds (in the api image; idempotent)
 #   scripts/dev.sh test       backend + ml test suites with the local Python
 #   scripts/dev.sh build-kb   python ml/src/build_kb.py            (local Python)
-#   scripts/dev.sh train      prepare_data -> train_classifiers -> eval_classifier (local Python)
+#   scripts/dev.sh train      prepare_data -> train_classifiers -> build_symptom_index -> eval_classifier (local Python)
 #   scripts/dev.sh logs [svc] follow logs
 #   scripts/dev.sh ps         service status
 #   scripts/dev.sh validate   static checks of deploy/ (no Docker needed)
@@ -42,7 +42,7 @@ compose() {
 
 preflight_artifacts() {
   local missing=0
-  for p in ml/artifacts/symptoms.json ml/artifacts/diseases.json ml/artifacts/chroma ml/data/tables; do
+  for p in ml/artifacts/symptoms.json ml/artifacts/diseases.json ml/artifacts/xgb_model.json ml/artifacts/symptom_embeddings.npy ml/artifacts/alias_embeddings.npy ml/artifacts/alias_index.json ml/artifacts/chroma ml/data/tables; do
     if [[ ! -e "$ROOT/$p" ]]; then
       echo "dev.sh: missing $p" >&2
       missing=1
@@ -79,7 +79,7 @@ case "$cmd" in
     (cd "$ROOT" && "$PY" ml/src/build_kb.py "$@")
     ;;
   train)
-    (cd "$ROOT" && "$PY" ml/src/prepare_data.py && "$PY" ml/src/train_classifiers.py && "$PY" ml/eval/eval_classifier.py)
+    (cd "$ROOT" && "$PY" ml/src/prepare_data.py && "$PY" ml/src/train_classifiers.py && "$PY" ml/src/build_symptom_index.py && "$PY" ml/eval/eval_classifier.py)
     ;;
   logs)
     compose logs -f "$@"

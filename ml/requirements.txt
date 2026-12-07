@@ -1,0 +1,15 @@
+# CPU-side ML tooling: data prep, classifier training/eval, KB build, symptom index, tests.
+# Lower bounds are the versions installed in the project venv on 2026-12-07.
+# torch is deliberately absent (CPU dev machine uses ONNX); GPU-only deps: requirements-gpu.txt.
+numpy>=2.4
+pandas>=3.1
+scipy>=1.17
+scikit-learn>=1.9
+xgboost>=3.2
+matplotlib>=3.11
+PyYAML>=6.0
+chromadb>=1.5
+tokenizers>=0.23
+huggingface_hub>=2.6
+onnxruntime>=1.32
+pytest>=9.2

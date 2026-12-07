@@ -76,7 +76,9 @@ class Settings(BaseSettings):
     pip_cache_dir: str = ""
 
     model_config = SettingsConfigDict(
-        env_file=".env", extra="ignore", case_sensitive=False, populate_by_name=True
+        # the repo-root .env (located from this file, not the working folder) is always read;
+        # a .env in the working folder is read last and wins
+        env_file=(Path(__file__).resolve().parents[2] / ".env", ".env"), extra="ignore", case_sensitive=False, populate_by_name=True
     )
 
     @model_validator(mode="after")
