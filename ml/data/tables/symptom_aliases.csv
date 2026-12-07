@@ -34,7 +34,7 @@ chest tightness,my chest feels tight
 chest tightness,tightness in my chest
 chest tightness,feels like a band around my chest
 chest tightness,heavy pressure on my chest
-palpitations,my heart is pounding
+palpitations,pounding heartbeat
 palpitations,I can feel my heart racing
 palpitations,fluttering in my chest
 palpitations,heart flutters
@@ -491,10 +491,10 @@ weakness,I feel weak
 weakness,general weakness
 weakness,I feel weak all over
 weakness,my body feels weak
-decreased heart rate,slow heartbeat
+decreased heart rate,heart beating too slowly
 decreased heart rate,my heart rate is low
 decreased heart rate,slow pulse
-increased heart rate,fast heartbeat
+increased heart rate,heart beating too fast
 increased heart rate,my pulse is high
 increased heart rate,my heart rate is high
 increased heart rate,my heart is beating fast
@@ -740,7 +740,7 @@ rectal bleeding,blood when I wipe after pooping
 constipation,I can't poop
 constipation,I'm constipated
 constipation,hard stools
-constipation,difficulty passing stools
+constipation,straining to pass hard stool
 temper problems,I have a short temper
 temper problems,I get irritated easily
 temper problems,anger outbursts
@@ -785,7 +785,7 @@ low back weakness,my lower back feels weak
 low back weakness,weak lower back
 sleepiness,I feel sleepy all day
 sleepiness,drowsy
-sleepiness,I can't stay awake
+sleepiness,struggling to stay awake during the day
 sleepiness,excessive sleepiness
 apnea,I stop breathing in my sleep
 apnea,pauses in my breathing
@@ -1193,7 +1193,7 @@ skin pain,my skin is sore to touch
 low back stiffness or tightness,stiff lower back
 low back stiffness or tightness,my lower back is stiff
 low urine output,passing very little urine
-low urine output,I hardly pee
+low urine output,very little urine comes out
 low urine output,small amounts of urine
 skin on head or neck looks infected,infected skin on my neck
 skin on head or neck looks infected,infected spot on my scalp
