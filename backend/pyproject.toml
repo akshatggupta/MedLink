@@ -19,6 +19,8 @@ include = ["app*", "seeds*"]
 
 [project.optional-dependencies]
 dev = ["pytest", "pytest-asyncio", "ruff", "fakeredis", "pgserver"]
+# scripts/run-local.sh: embedded Postgres + in-process store when no Redis server exists
+local = ["fakeredis", "pgserver"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

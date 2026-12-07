@@ -8,7 +8,7 @@
 #
 # Needs: the venv at $VENV (default /mnt/e/Medlink/.venv) with backend deps, `npm install`
 # done, and the artefacts in ml/artifacts (model, embeddings, chroma). Redis is optional:
-# without it the API runs with single-turn chat (fault isolation, P8.8).
+# without it the API uses an in-process store (REDIS_URL=memory://, single process only).
 # Replies use the template mode unless GROQ_API_KEY is set in .env (no model is downloaded).
 set -euo pipefail
 
@@ -77,7 +77,13 @@ cmd_up() {
   DBURL=$(start_pg | tail -1)
   set -a; . "$ENVF"; set +a
   export DATABASE_URL="$DBURL" OMP_NUM_THREADS="${OMP_NUM_THREADS:-2}"
-  export REDIS_URL="${REDIS_URL_LOCAL:-redis://127.0.0.1:6379/0}"
+  # Use a real Redis if one answers locally; otherwise an in-process store (single process only),
+  # so multi-turn chat and follow-up questions still work.
+  if (exec 3<>/dev/tcp/127.0.0.1/6379) 2>/dev/null; then
+    export REDIS_URL="${REDIS_URL_LOCAL:-redis://127.0.0.1:6379/0}"
+  else
+    export REDIS_URL="memory://"
+  fi
   # .env carries the Docker paths (/app/...); locally the API reads the repo's own folders.
   export ARTIFACTS_DIR="$REPO/ml/artifacts" CHROMA_DIR="$REPO/ml/artifacts/chroma" TABLES_DIR="$REPO/ml/data/tables"
   (cd "$REPO/backend" && nice -n 10 "$VENV/bin/alembic" upgrade head >/dev/null && nice -n 10 "$VENV/bin/python" -m seeds)

@@ -89,6 +89,15 @@ def create_app(
         app.state.sessionmaker = make_sessionmaker(app.state.engine)
         if redis is not None:
             app.state.redis = redis
+        elif settings.redis_url.startswith("memory://"):
+            # Single-process local mode (scripts/run-local.sh on a machine without Redis):
+            # an in-process store keeps session bits, follow-ups and rate limits working.
+            # Not for multi-replica deployments — each process would have its own memory.
+            if settings.environment == "prod":
+                raise RuntimeError("REDIS_URL=memory:// is for local single-process use only")
+            import fakeredis
+
+            app.state.redis = fakeredis.aioredis.FakeRedis()
         else:
             from redis.asyncio import from_url
 
