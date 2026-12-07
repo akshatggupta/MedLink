@@ -45,3 +45,6 @@ backend/chroma/
 # deployment secrets (P8)
 deploy/k8s/secrets.yaml
 *.pem
+
+# local no-docker runner state
+.run/
