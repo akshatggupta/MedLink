@@ -1,45 +1,40 @@
 "use client"
 
 import type React from "react"
-
-import { useAuth } from "@/lib/auth-context"
-import { useRouter } from "next/navigation"
 import { useEffect } from "react"
+import { usePathname, useRouter } from "next/navigation"
+import { homeForRole, useAuth } from "@/lib/auth-context"
+import type { Role } from "@/lib/api"
 
 interface ProtectedRouteProps {
   children: React.ReactNode
-  requiredRole?: "patient" | "doctor"
+  /** Omit to allow any logged-in user. */
+  requiredRole?: Role
 }
 
+/** B5 fix: uses the context's `loading` and `user.role`; returns to the page after login. */
 export function ProtectedRoute({ children, requiredRole }: ProtectedRouteProps) {
-  const { user, isLoading } = useAuth()
+  const { user, loading } = useAuth()
   const router = useRouter()
+  const pathname = usePathname()
+
+  const wrongRole = !!user && !!requiredRole && user.role !== requiredRole
 
   useEffect(() => {
-    if (!isLoading && !user) {
-      router.push("/login")
-    } else if (!isLoading && requiredRole && user?.role !== requiredRole) {
-      router.push("/")
-    }
-  }, [user, isLoading, requiredRole, router])
+    if (loading) return
+    if (!user) router.replace(`/login?next=${encodeURIComponent(pathname || "/")}`)
+    else if (wrongRole) router.replace(homeForRole(user.role))
+  }, [user, loading, wrongRole, router, pathname])
 
-  if (isLoading) {
+  if (loading || !user || wrongRole) {
     return (
-      <div className="flex items-center justify-center min-h-screen">
+      <div className="flex items-center justify-center min-h-[60vh] pt-24">
         <div className="text-center">
-          <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-muted-foreground">Loading...</p>
+          <div className="w-12 h-12 border-4 border-green-600 border-t-transparent rounded-full animate-spin mx-auto mb-4" />
+          <p className="text-slate-500">{loading ? "Loading..." : "Redirecting..."}</p>
         </div>
       </div>
     )
-  }
-
-  if (!user) {
-    return null
-  }
-
-  if (requiredRole && user.role !== requiredRole) {
-    return null
   }
 
   return <>{children}</>

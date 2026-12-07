@@ -33,6 +33,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
     if (stored) {
       try {
+        // Hydrate from browser storage after mount (pharmacy demo cart, D6; not health data).
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setCart(JSON.parse(stored));
       } catch {
         setCart([]);
