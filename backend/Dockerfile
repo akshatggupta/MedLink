@@ -41,16 +41,12 @@ COPY pyproject.toml ./
 # Install the runtime dependencies listed in pyproject.toml (not the project itself: the app is
 # copied as source in the runtime stage). Swap `xgboost` for ${XGBOOST_PKG}. Fail the build if
 # anything pulled in PyTorch.
-RUN python - <<'EOF' > requirements.txt
-import os, re, tomllib
-deps = tomllib.load(open("pyproject.toml", "rb"))["project"]["dependencies"]
-pkg = os.environ.get("XGBOOST_PKG", "xgboost-cpu")
-out = []
-for d in deps:
-    name = re.split(r"[\s\[<>=!~;]", d, maxsplit=1)[0].lower()
-    out.append(pkg if name == "xgboost" else d)
-print("\n".join(out))
-EOF
+RUN python -c "import os, re, tomllib; \
+deps = tomllib.load(open('pyproject.toml', 'rb'))['project']['dependencies']; \
+pkg = os.environ.get('XGBOOST_PKG', 'xgboost-cpu'); \
+name = lambda d: re.split(r'[\s\[<>=!~;]', d, maxsplit=1)[0].lower(); \
+print('\n'.join(pkg if name(d) == 'xgboost' else d for d in deps))" > requirements.txt \
+ && cat requirements.txt
 RUN pip install --upgrade pip \
  && pip install -r requirements.txt \
  && if pip show torch >/dev/null 2>&1; then echo "torch must not be in the API image" >&2; exit 1; fi
