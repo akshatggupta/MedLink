@@ -6,26 +6,26 @@ import { Calendar, Shield, Activity, Smartphone } from "lucide-react"
 const features = [
     {
         icon: Calendar,
-        title: "Instant Booking",
-        description: "Book appointments with top specialists in seconds. Real-time availability.",
+        title: "Real Slots",
+        description: "Book open slots from each doctor's weekly schedule; a slot can't be double-booked.",
         color: "bg-green-500",
     },
     {
         icon: Shield,
-        title: "Secure Records",
-        description: "Your health data is encrypted and protected with enterprise-grade security.",
+        title: "Privacy First",
+        description: "Chat messages are not stored on the server. You can export or delete your data at any time.",
         color: "bg-cyan-500",
     },
     {
         icon: Activity,
         title: "AI Health Assistant",
-        description: "Get 24/7 answers to your health questions from our advanced AI.",
+        description: "Possible conditions, urgency and sources from MedlinePlus — always with a consult-a-doctor reminder.",
         color: "bg-indigo-500",
     },
     {
         icon: Smartphone,
-        title: "Video Consultations",
-        description: "Connect with doctors from the comfort of your home via HD video.",
+        title: "Doctor Dashboard",
+        description: "Doctors see today's and upcoming appointments and manage their weekly hours.",
         color: "bg-violet-500",
     },
 ]

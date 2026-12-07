@@ -2,18 +2,19 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
 import { Menu, X } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { useAuth } from "@/lib/auth-context"   // ✅ AUTH ADDED
+import { homeForRole, useAuth } from "@/lib/auth-context"
 
-const navItems = [
+// P6.18: Home, AI Assistant, Symptom Checker, Doctors, Dashboard (role-aware).
+// Pharmacy and cart are kept as pages but are not in the main navigation (D6).
+const baseItems = [
   { name: "Home", href: "/" },
-  { name: "Doctors", href: "/doctors" },
-  { name: "Pharmacy", href: "/pharmacy" },
   { name: "AI Assistant", href: "/ai-assistant" },
-  { name: "Dashboard", href: "/dashboard" },
+  { name: "Symptom Checker", href: "/symptoms" },
+  { name: "Doctors", href: "/doctors" },
 ]
 
 export function Navbar() {
@@ -21,7 +22,19 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const pathname = usePathname()
 
-  const { user, logout } = useAuth()   // ✅ AUTH STATE
+  const { user, logout } = useAuth()
+  const router = useRouter()
+  const navItems = user
+    ? [
+        ...baseItems,
+        { name: "Dashboard", href: homeForRole(user.role) },
+        { name: "Account", href: "/account" },
+      ]
+    : baseItems
+  const doLogout = async () => {
+    await logout()
+    router.push("/")
+  }
 
   useEffect(() => {
     const handleScroll = () => {
@@ -49,7 +62,7 @@ export function Navbar() {
               href={item.href}
               className={cn(
                 "relative px-4 py-2 text-sm font-medium rounded-full transition-colors hover:text-slate-900",
-                pathname === item.href
+                (item.href === "/" ? pathname === "/" : pathname?.startsWith(item.href))
                   ? "text-slate-900 font-semibold bg-slate-100"
                   : "text-slate-500"
               )}
@@ -58,7 +71,7 @@ export function Navbar() {
             </Link>
           ))}
 
-          {/* ✅ AUTH BUTTON (DESKTOP) */}
+          {/* Auth button (desktop) */}
           {!user ? (
             <Link
               href="/login"
@@ -73,7 +86,7 @@ export function Navbar() {
             </Link>
           ) : (
             <button
-              onClick={logout}
+              onClick={doLogout}
               className="relative px-4 py-2 text-sm font-medium rounded-full text-slate-500  hover:text-slate-900 transition-colors"
             >
               Logout
@@ -116,7 +129,7 @@ export function Navbar() {
 
               <hr className="border-slate-100" />
 
-              {/* ✅ AUTH BUTTON (MOBILE) */}
+              {/* Auth button (mobile) */}
               {!user ? (
                 <Link
                   href="/login"
@@ -128,7 +141,7 @@ export function Navbar() {
               ) : (
                 <button
                   onClick={() => {
-                    logout()
+                    void doLogout()
                     setIsOpen(false)
                   }}
                   className="text-center text-lg font-medium text-white bg-red-600 py-3 rounded-xl shadow-lg"

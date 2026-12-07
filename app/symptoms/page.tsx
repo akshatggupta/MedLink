@@ -1,317 +1,206 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { Header } from "@/components/header"
-import { Footer } from "@/components/footer"
+import { Search, X } from "lucide-react"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { symptoms, doctors } from "@/lib/mock-data"
-import { symptomToSpecialties, symptomSeverity, severityAdvice } from "@/lib/symptom-mapping"
-import { X, AlertCircle, AlertTriangle, Info, CheckCircle2, ArrowRight } from "lucide-react"
+import { api, ApiError, type ChatResponse } from "@/lib/api"
+import { ResultCard } from "@/components/chat/ResultCard"
+import { PrototypeNotice } from "@/components/safety/Notices"
 
+/** P6.9 / D7: structured checker — autocomplete over the 377 canonical symptoms, then POST /predict. */
 export default function SymptomsPage() {
-  const [currentStep, setCurrentStep] = useState(1)
-  const [selectedSymptoms, setSelectedSymptoms] = useState<string[]>([])
-  const [showResults, setShowResults] = useState(false)
+  const [query, setQuery] = useState("")
+  const [found, setFound] = useState<{ q: string; list: string[] }>({ q: "", list: [] })
+  const [open, setOpen] = useState(false)
+  const [highlight, setHighlight] = useState(0)
+  const [selected, setSelected] = useState<string[]>([])
+  const [result, setResult] = useState<ChatResponse | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
 
-  const toggleSymptom = (symptom: string) => {
-    setSelectedSymptoms((prev) => (prev.includes(symptom) ? prev.filter((s) => s !== symptom) : [...prev, symptom]))
-  }
+  const trimmed = query.trim()
+  // Suggestions are shown only for the query they were fetched for (derived, not reset in an effect).
+  const suggestions =
+    trimmed.length >= 2 && found.q === trimmed ? found.list.filter((s) => !selected.includes(s)).slice(0, 10) : []
 
-  const getRecommendedSpecialties = () => {
-    const specialtyCount: Record<string, number> = {}
-    selectedSymptoms.forEach((symptom) => {
-      const specialties = symptomToSpecialties[symptom] || []
-      specialties.forEach((specialty) => {
-        specialtyCount[specialty] = (specialtyCount[specialty] || 0) + 1
-      })
-    })
-    return Object.entries(specialtyCount)
-      .sort(([, a], [, b]) => b - a)
-      .map(([specialty]) => specialty)
-  }
-
-  const getMaxSeverity = () => {
-    if (selectedSymptoms.length === 0) return "low"
-    const severities = selectedSymptoms.map((s) => symptomSeverity[s] || "low")
-    if (severities.includes("high")) return "high"
-    if (severities.includes("medium")) return "medium"
-    return "low"
-  }
-
-  const recommendedSpecialties = getRecommendedSpecialties()
-  const maxSeverity = getMaxSeverity()
-  const recommendedDoctors = doctors.filter((doctor) => recommendedSpecialties.includes(doctor.specialty))
-
-  const getSeverityIcon = (severity: string) => {
-    switch (severity) {
-      case "high":
-        return <AlertTriangle className="text-destructive" size={32} />
-      case "medium":
-        return <AlertCircle className="text-yellow-500" size={32} />
-      default:
-        return <Info className="text-green-500" size={32} />
+  useEffect(() => {
+    if (trimmed.length < 2) return
+    const ctrl = new AbortController()
+    const t = setTimeout(() => {
+      api
+        .symptoms(trimmed, ctrl.signal)
+        .then((list) => {
+          setFound({ q: trimmed, list })
+          setHighlight(0)
+          setOpen(true)
+        })
+        .catch((e) => {
+          if (!(e instanceof DOMException)) setFound({ q: trimmed, list: [] })
+        })
+    }, 200)
+    return () => {
+      clearTimeout(t)
+      ctrl.abort()
     }
+  }, [trimmed])
+
+  const add = (s: string) => {
+    if (!selected.includes(s)) setSelected((prev) => [...prev, s])
+    setQuery("")
+    setOpen(false)
+    inputRef.current?.focus()
   }
 
-  const getSeverityColor = (severity: string) => {
-    switch (severity) {
-      case "high":
-        return "bg-destructive/10 border-destructive/30"
-      case "medium":
-        return "bg-yellow-500/10 border-yellow-500/30"
-      default:
-        return "bg-green-500/10 border-green-500/30"
+  const remove = (s: string) => setSelected((prev) => prev.filter((x) => x !== s))
+
+  const analyse = async () => {
+    if (selected.length === 0) return
+    setLoading(true)
+    setError(null)
+    try {
+      setResult(await api.predict(selected))
+    } catch (e) {
+      setResult(null)
+      setError(e instanceof ApiError ? e.message : "Analysis failed. Please try again.")
+    } finally {
+      setLoading(false)
     }
-  }
-
-  const handleNextStep = () => {
-    if (selectedSymptoms.length > 0) {
-      setCurrentStep(2)
-    }
-  }
-
-  const handleSubmit = () => {
-    setShowResults(true)
-    setCurrentStep(3)
   }
 
   return (
-    <>
-      <Header />
-      <main className="min-h-screen bg-white">
-        {/* Header */}
-        <section className="py-12 md:py-16 px-4 sm:px-6 lg:px-8 border-b border-border">
-          <div className="max-w-5xl mx-auto">
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">Symptom Checker</h1>
-            <p className="text-lg text-muted-foreground">
-              Tell us about your symptoms and get personalized doctor recommendations
-            </p>
-          </div>
-        </section>
+    <main className="min-h-screen bg-slate-50 pt-24 pb-20">
+      <section className="px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mx-auto">
+          <h1 className="text-3xl md:text-4xl font-bold text-slate-900 mb-3">Symptom Checker</h1>
+          <p className="text-slate-600 mb-8">
+            Pick your symptoms from the list. MedLink ranks possible conditions and suggests the kind of doctor to see.
+            Prefer to describe it in your own words? Use the{" "}
+            <Link href="/ai-assistant" className="text-green-700 underline">
+              AI Assistant
+            </Link>
+            .
+          </p>
 
-        {/* Progress Bar */}
-        <section className="py-8 px-4 sm:px-6 lg:px-8 bg-timberwolf/5">
-          <div className="max-w-5xl mx-auto">
-            <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-bold text-foreground">Step {currentStep} of 3</span>
-              <span className="text-sm text-muted-foreground">
-                {currentStep === 1 && "Select Symptoms"}
-                {currentStep === 2 && "Review Selection"}
-                {currentStep === 3 && "Your Results"}
-              </span>
-            </div>
-            <div className="w-full h-2 bg-border rounded-full overflow-hidden">
-              <div className="h-full bg-accent smooth-transition" style={{ width: `${(currentStep / 3) * 100}%` }} />
-            </div>
-          </div>
-        </section>
-
-        {/* Content */}
-        <section className="py-16 md:py-20 px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto">
-            {/* Step 1: Select Symptoms */}
-            {currentStep === 1 && (
-              <Card className="p-8 md:p-10 rounded-2xl border-border animate-fade-in">
-                <h2 className="text-2xl font-bold mb-8 text-foreground">What symptoms are you experiencing?</h2>
-
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-8">
-                  {symptoms.map((symptom) => (
-                    <button
-                      key={symptom}
-                      onClick={() => toggleSymptom(symptom)}
-                      className={`px-4 py-4 rounded-xl font-medium smooth-transition border-2 ${
-                        selectedSymptoms.includes(symptom)
-                          ? "bg-accent text-accent-foreground border-accent"
-                          : "bg-white text-foreground border-border hover:border-accent"
-                      }`}
-                    >
-                      {symptom}
-                    </button>
-                  ))}
+          <Card className="overflow-hidden rounded-2xl">
+            <PrototypeNotice />
+            <div className="p-6 md:p-8 space-y-6">
+              <div className="relative">
+                <label htmlFor="symptom-search" className="block text-sm font-semibold mb-2">
+                  Add a symptom
+                </label>
+                <div className="relative">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5" />
+                  <input
+                    id="symptom-search"
+                    ref={inputRef}
+                    value={query}
+                    autoComplete="off"
+                    role="combobox"
+                    aria-expanded={open && suggestions.length > 0}
+                    aria-controls="symptom-options"
+                    onChange={(e) => setQuery(e.target.value)}
+                    onFocus={() => suggestions.length && setOpen(true)}
+                    onBlur={() => setTimeout(() => setOpen(false), 150)}
+                    onKeyDown={(e) => {
+                      if (!suggestions.length) return
+                      if (e.key === "ArrowDown") {
+                        e.preventDefault()
+                        setHighlight((h) => Math.min(h + 1, suggestions.length - 1))
+                      } else if (e.key === "ArrowUp") {
+                        e.preventDefault()
+                        setHighlight((h) => Math.max(h - 1, 0))
+                      } else if (e.key === "Enter") {
+                        e.preventDefault()
+                        add(suggestions[highlight])
+                      } else if (e.key === "Escape") setOpen(false)
+                    }}
+                    placeholder="Type at least 2 letters, e.g. head, fever, cough"
+                    className="w-full pl-10 pr-4 py-3 border border-input rounded-xl focus:outline-none focus:ring-2 focus:ring-green-500"
+                  />
                 </div>
-
-                {selectedSymptoms.length > 0 && (
-                  <div className="mb-8 p-6 rounded-xl bg-accent/10 border border-accent/30">
-                    <p className="text-sm font-bold text-foreground mb-3">Selected ({selectedSymptoms.length}):</p>
-                    <div className="flex flex-wrap gap-2">
-                      {selectedSymptoms.map((symptom) => (
-                        <div
-                          key={symptom}
-                          className="flex items-center gap-2 bg-accent text-accent-foreground px-3 py-1.5 rounded-full"
-                        >
-                          <span className="text-sm font-medium">{symptom}</span>
-                          <button onClick={() => toggleSymptom(symptom)} className="hover:opacity-70">
-                            <X size={16} />
-                          </button>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                <Button
-                  onClick={handleNextStep}
-                  disabled={selectedSymptoms.length === 0}
-                  className="w-full bg-accent hover:bg-accent/90 rounded-xl py-6 text-base font-bold smooth-transition"
-                >
-                  Continue
-                  <ArrowRight size={20} />
-                </Button>
-              </Card>
-            )}
-
-            {/* Step 2: Review */}
-            {currentStep === 2 && (
-              <Card className="p-8 md:p-10 rounded-2xl border-border animate-slide-in-up">
-                <h2 className="text-2xl font-bold mb-8 text-foreground">Review Your Symptoms</h2>
-
-                <div className="space-y-6 mb-8">
-                  {selectedSymptoms.map((symptom, idx) => (
-                    <div
-                      key={symptom}
-                      className="flex items-center gap-4 p-4 rounded-xl bg-timberwolf/10 border border-border"
-                    >
-                      <CheckCircle2 size={24} className="text-accent flex-shrink-0" />
-                      <span className="text-foreground font-medium flex-1">{symptom}</span>
-                      <button onClick={() => toggleSymptom(symptom)} className="text-destructive hover:opacity-70">
-                        <X size={20} />
-                      </button>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="flex gap-3">
-                  <Button
-                    onClick={() => setCurrentStep(1)}
-                    variant="outline"
-                    className="flex-1 border-border hover:bg-muted rounded-xl py-6 font-bold"
+                {open && suggestions.length > 0 && (
+                  <ul
+                    id="symptom-options"
+                    role="listbox"
+                    className="absolute z-20 mt-1 w-full bg-white border border-slate-200 rounded-xl shadow-lg max-h-64 overflow-y-auto"
                   >
-                    Back
-                  </Button>
-                  <Button
-                    onClick={handleSubmit}
-                    className="flex-1 bg-accent hover:bg-accent/90 rounded-xl py-6 font-bold smooth-transition"
-                  >
-                    Get Results
-                    <ArrowRight size={20} />
-                  </Button>
-                </div>
-              </Card>
-            )}
-
-            {/* Step 3: Results */}
-            {currentStep === 3 && showResults && (
-              <div className="space-y-6 animate-slide-in-up">
-                {/* Severity Assessment */}
-                <Card className={`p-8 rounded-2xl border-2 ${getSeverityColor(maxSeverity)}`}>
-                  <div className="flex items-start gap-6">
-                    <div className="flex-shrink-0">{getSeverityIcon(maxSeverity)}</div>
-                    <div className="flex-1">
-                      <h3 className="text-2xl font-bold mb-2 text-foreground capitalize">
-                        {maxSeverity === "high"
-                          ? "Urgent Attention Required"
-                          : maxSeverity === "medium"
-                            ? "Moderate Symptoms"
-                            : "Mild Symptoms"}
-                      </h3>
-                      <p className="text-muted-foreground leading-relaxed">{severityAdvice[maxSeverity]}</p>
-                    </div>
-                  </div>
-                </Card>
-
-                {/* Recommended Specialties */}
-                {recommendedSpecialties.length > 0 && (
-                  <Card className="p-8 rounded-2xl border-border">
-                    <h3 className="text-xl font-bold mb-6 text-foreground">Recommended Specialties</h3>
-                    <div className="flex flex-wrap gap-3">
-                      {recommendedSpecialties.map((specialty) => (
-                        <span
-                          key={specialty}
-                          className="px-6 py-3 bg-accent/20 text-foreground rounded-full font-bold text-sm"
-                        >
-                          {specialty}
-                        </span>
-                      ))}
-                    </div>
-                  </Card>
-                )}
-
-                {/* Recommended Doctors */}
-                {recommendedDoctors.length > 0 && (
-                  <Card className="p-8 rounded-2xl border-border">
-                    <h3 className="text-xl font-bold mb-6 text-foreground">Recommended Doctors</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {recommendedDoctors.map((doctor) => (
-                        <div
-                          key={doctor.id}
-                          className="border border-border rounded-xl p-6 hover-shadow smooth-transition"
-                        >
-                          <div className="flex items-start justify-between mb-3">
-                            <div>
-                              <h4 className="font-bold text-foreground">{doctor.name}</h4>
-                              <p className="text-sm text-muted-foreground">{doctor.specialty}</p>
-                            </div>
-                            <div className="text-right">
-                              <div className="flex items-center gap-1">
-                                <span className="text-lg">★</span>
-                                <span className="font-bold text-foreground">{doctor.rating}</span>
-                              </div>
-                            </div>
-                          </div>
-                          <p className="text-sm text-muted-foreground mb-1">{doctor.location}</p>
-                          <p className="text-sm font-bold text-foreground mb-4">${doctor.fee}/consultation</p>
-                          <Button asChild className="w-full bg-accent hover:bg-accent/90 rounded-xl" size="sm">
-                            <Link href={`/doctor/${doctor.id}`}>View Profile & Book</Link>
-                          </Button>
-                        </div>
-                      ))}
-                    </div>
-                  </Card>
-                )}
-
-                {/* Health Tips */}
-                <Card className="p-8 rounded-2xl border-border bg-timberwolf/5">
-                  <h3 className="text-xl font-bold mb-6 text-foreground">Health Tips</h3>
-                  <ul className="space-y-3">
-                    <li className="flex gap-3 text-muted-foreground">
-                      <span className="font-bold text-accent flex-shrink-0 mt-1">•</span>
-                      <span>Stay hydrated and get adequate rest</span>
-                    </li>
-                    <li className="flex gap-3 text-muted-foreground">
-                      <span className="font-bold text-accent flex-shrink-0 mt-1">•</span>
-                      <span>Avoid self-medication without professional advice</span>
-                    </li>
-                    <li className="flex gap-3 text-muted-foreground">
-                      <span className="font-bold text-accent flex-shrink-0 mt-1">•</span>
-                      <span>Monitor your symptoms and seek immediate help if they worsen</span>
-                    </li>
-                    <li className="flex gap-3 text-muted-foreground">
-                      <span className="font-bold text-accent flex-shrink-0 mt-1">•</span>
-                      <span>Maintain good hygiene to prevent spreading infections</span>
-                    </li>
+                    {suggestions.map((s, i) => (
+                      <li
+                        key={s}
+                        role="option"
+                        aria-selected={i === highlight}
+                        onMouseDown={(e) => {
+                          e.preventDefault()
+                          add(s)
+                        }}
+                        className={`px-4 py-2 cursor-pointer text-sm ${i === highlight ? "bg-green-50 text-green-900" : ""}`}
+                      >
+                        {s}
+                      </li>
+                    ))}
                   </ul>
-                </Card>
-
-                {/* Start Over Button */}
-                <Button
-                  onClick={() => {
-                    setCurrentStep(1)
-                    setSelectedSymptoms([])
-                    setShowResults(false)
-                  }}
-                  variant="outline"
-                  className="w-full border-border hover:bg-muted rounded-xl py-6 font-bold"
-                >
-                  Start Over
-                </Button>
+                )}
               </div>
-            )}
-          </div>
-        </section>
-      </main>
-      <Footer />
-    </>
+
+              <div>
+                <p className="text-sm font-semibold mb-2">Selected ({selected.length})</p>
+                {selected.length === 0 ? (
+                  <p className="text-sm text-slate-500">No symptoms selected yet.</p>
+                ) : (
+                  <div className="flex flex-wrap gap-2">
+                    {selected.map((s) => (
+                      <span key={s} className="flex items-center gap-2 bg-green-600 text-white px-3 py-1.5 rounded-full text-sm">
+                        {s}
+                        <button onClick={() => remove(s)} aria-label={`Remove ${s}`} className="hover:opacity-70">
+                          <X size={14} />
+                        </button>
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="flex gap-2">
+                <Button
+                  onClick={analyse}
+                  disabled={selected.length === 0 || loading}
+                  className="flex-1 bg-green-600 hover:bg-green-700 rounded-xl py-6 text-base font-bold"
+                >
+                  {loading ? "Analysing…" : "Analyse"}
+                </Button>
+                {(selected.length > 0 || result) && (
+                  <Button
+                    variant="outline"
+                    className="rounded-xl py-6"
+                    onClick={() => {
+                      setSelected([])
+                      setResult(null)
+                      setError(null)
+                    }}
+                  >
+                    Start over
+                  </Button>
+                )}
+              </div>
+
+              {error && (
+                <p className="text-sm text-red-600" role="alert">
+                  {error}
+                </p>
+              )}
+            </div>
+          </Card>
+
+          {result && (
+            <Card className="mt-6 p-6 rounded-2xl">
+              <ResultCard data={result} />
+            </Card>
+          )}
+        </div>
+      </section>
+    </main>
   )
 }

@@ -7,7 +7,8 @@ export default function AIAssistantPage() {
                 <div className="text-center mb-10">
                     <h1 className="text-3xl font-bold text-slate-900 mb-4">AI Health Assistant</h1>
                     <p className="text-slate-600 max-w-2xl mx-auto">
-                        Get instant answers to your health queries, check symptoms, and receive personalized wellness recommendations.
+                        Describe your symptoms in everyday language. The assistant may ask a follow-up question, then shows
+                        possible conditions, how urgent it looks, and doctors of the right specialty you can book.
                     </p>
                 </div>
 
@@ -16,16 +17,16 @@ export default function AIAssistantPage() {
                 <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
                     {[
                         {
-                            title: "Symptom Checker",
-                            description: "Describe your symptoms to get a preliminary analysis.",
+                            title: "1. Symptoms",
+                            description: "Your words are matched to a fixed list of 377 medical symptoms.",
                         },
                         {
-                            title: "Medication Info",
-                            description: "Ask about side effects, dosage, and interactions.",
+                            title: "2. Possible conditions",
+                            description: "A trained classifier ranks the five most likely conditions. It is not a diagnosis.",
                         },
                         {
-                            title: "Wellness Tips",
-                            description: "Get advice on diet, exercise, and mental health.",
+                            title: "3. Explanation and doctors",
+                            description: "A short explanation is built from MedlinePlus passages (by a language model when one is configured), then a specialty is suggested.",
                         },
                     ].map((item, i) => (
                         <div key={i} className="bg-white p-6 rounded-xl border border-slate-100 shadow-sm text-center">
