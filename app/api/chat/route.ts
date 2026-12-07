@@ -52,7 +52,7 @@ export async function POST(req: Request) {
                     "Content-Type": "application/json",
                 },
                 body: JSON.stringify({
-                    model: "llama-3.1-8b-instant",
+                    model: process.env.GROQ_MODEL || "openai/gpt-oss-20b",
                     messages: [
                         {
                             role: "system",
@@ -87,7 +87,6 @@ If the question is not about health, symptoms, conditions, treatments, or medica
             return NextResponse.json(
                 {
                     error: "Groq API error",
-                    details: errText,
                     statusCode: groqRes.status
                 },
                 { status: 500 }

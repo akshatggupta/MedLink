@@ -6,10 +6,6 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  // Explicitly load environment variables
-  env: {
-    GROQ_API_KEY: process.env.GROQ_API_KEY,
-  },
 }
 
 export default nextConfig

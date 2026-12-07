@@ -1,0 +1,8 @@
+{
+  "file": "diseases_symptoms.csv",
+  "url": "https://huggingface.co/datasets/dhivyeshrk/Disease-Symptom-Extensive-Clean/resolve/main/Final_Augmented_dataset_Diseases_and_Symptoms.csv",
+  "downloaded": "2026-12-07",
+  "bytes": 190786867,
+  "sha256": "8de90603ebada467fc2703db2ee4292856e52d64e94982ef926df22fa0c21320",
+  "licence": "MIT"
+}

@@ -25,3 +25,19 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+!.env.example
+
+# python / ml (P0.4)
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+ml/data/raw/*
+!ml/data/raw/MANIFEST.json
+ml/data/processed/
+ml/artifacts/*
+!ml/artifacts/symptoms.json
+!ml/artifacts/diseases.json
+backend/chroma/
+.pgdata/

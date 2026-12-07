@@ -15,9 +15,8 @@ const _geist = Geist({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "HealthCare - Find & Book Doctors",
+  title: "MedLink",
   description: "Find and book appointments with qualified healthcare professionals",
-  generator: "v0.app",
 }
 
 export default function RootLayout({
