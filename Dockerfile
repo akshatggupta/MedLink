@@ -28,8 +28,9 @@ ENV BACKEND_URL=${BACKEND_URL} \
     NODE_ENV=production
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
-RUN npm run build \
- && test -f .next/standalone/server.js || { echo 'next.config.mjs must set output: "standalone"' >&2; exit 1; }
+RUN npm run build
+RUN test -f .next/standalone/server.js \
+ || { echo 'next.config.mjs must set output: "standalone"' >&2; exit 1; }
 
 # ---------------------------------------------------------------------------------------------
 FROM ${NODE_IMAGE} AS runner
