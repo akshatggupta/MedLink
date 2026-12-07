@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Backend tests (mock LLM)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LLM_PROVIDER: mock
+      ENVIRONMENT: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+      - name: "Install backend (with dev extras: pytest, fakeredis, pgserver)"
+        working-directory: backend
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: "Lint (ruff)"
+        working-directory: backend
+        run: ruff check .
+        continue-on-error: true
+      - name: "Tests (embedded Postgres via pgserver, fakeredis; integration tests skipped)"
+        working-directory: backend
+        run: pytest -q
+
+  ml:
+    name: ML unit tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      LLM_PROVIDER: mock
+      PYTHONPATH: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            backend/pyproject.toml
+      - name: "Install deps (backend app imports + ML test deps; CPU only)"
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e "backend[dev]"
+          pip install pandas scipy scikit-learn matplotlib huggingface_hub
+      - name: "Tests (artefact/dataset-dependent tests skip themselves on a clean clone)"
+        run: python -m pytest ml/tests -q -m "not integration" -p no:cacheprovider
+
+  frontend:
+    name: Frontend lint, type-check, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
