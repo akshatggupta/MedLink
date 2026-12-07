@@ -21,7 +21,7 @@ import pytest
 
 from app.pipeline.contracts import MatchResult
 from app.pipeline.embedding import get_embedder
-from app.pipeline.matcher import SymptomMatcher
+from app.pipeline.matcher import DEFAULT_MARGIN, SymptomMatcher
 
 REPO = Path(__file__).resolve().parents[3]
 ART = REPO / "ml/artifacts"
@@ -31,8 +31,11 @@ SYMPTOMS = json.loads((ART / "symptoms.json").read_text(encoding="utf-8"))
 
 def _index_is_fresh(art: Path) -> bool:
     idx = art / "alias_index.json"
-    if not (idx.exists() and (art / "symptom_embeddings.npy").exists()
-            and (art / "alias_embeddings.npy").exists()):
+    if not (
+        idx.exists()
+        and (art / "symptom_embeddings.npy").exists()
+        and (art / "alias_embeddings.npy").exists()
+    ):
         return False
     meta = json.loads(idx.read_text(encoding="utf-8"))
     return meta.get("aliases_csv_sha256") == hashlib.sha256(ALIASES.read_bytes()).hexdigest()
@@ -43,7 +46,8 @@ def artifacts_dir() -> Path:
     if _index_is_fresh(ART):
         return ART
     spec = importlib.util.spec_from_file_location(
-        "build_symptom_index", REPO / "ml/src/build_symptom_index.py")
+        "build_symptom_index", REPO / "ml/src/build_symptom_index.py"
+    )
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     tmp = Path(tempfile.mkdtemp(prefix="symidx_"))
@@ -79,8 +83,9 @@ def test_matcher_cases_file_is_valid():
     for r in rows:
         exp = r["expected_symptom_or_none"]
         assert exp == "none" or exp in known, exp
-    assert any(r["phrase"] == "my head hurts" and r["expected_symptom_or_none"] == "headache"
-               for r in rows)
+    assert any(
+        r["phrase"] == "my head hurts" and r["expected_symptom_or_none"] == "headache" for r in rows
+    )
 
 
 # ---------- index artefacts ----------
@@ -116,8 +121,9 @@ def test_negation_keeps_the_positive_part():
     assert res.x[SYMPTOMS.index("fever")] == 0
 
 
-@pytest.mark.parametrize("text", ["how do I learn guitar", "draw a heart-shaped box",
-                                  "what is the capital of France"])
+@pytest.mark.parametrize(
+    "text", ["how do I learn guitar", "draw a heart-shaped box", "what is the capital of France"]
+)
 def test_off_topic_matches_nothing(text):
     res = get_matcher().match([text])
     assert res.x.sum() == 0 and res.evidence == []
@@ -132,7 +138,39 @@ def test_empty_and_negated_only_input():
 
 def test_tau_default_is_paper_value():
     import inspect
+
     assert inspect.signature(SymptomMatcher.__init__).parameters["tau"].default == 0.70
+
+
+# ---------- per-phrase competition margin (refinement of Eq. 1) ----------
+def test_sore_throat_does_not_set_throat_swelling():
+    res = get_matcher().match(["a sore throat"])
+    assert res.x[SYMPTOMS.index("sore throat")] == 1
+    assert res.x[SYMPTOMS.index("throat swelling")] == 0
+
+
+def test_margin_only_removes_bits():
+    m = get_matcher()
+    for phrases in (
+        ["my stomach hurts"],
+        ["a sore throat", "dry cough", "fever"],
+        ["my legs are swollen"],
+        ["my head hurts"],
+    ):
+        clean, per = m.scores(phrases)
+        literal = m.decide(clean, per, margin=None).x
+        refined = m.decide(clean, per).x
+        assert np.all(refined <= literal) and refined.sum() >= 1
+    clean, per = m.scores(["my stomach hurts"])
+    assert m.decide(clean, per, margin=None).x.sum() > m.decide(clean, per).x.sum()
+
+
+def test_default_margin_matches_report():
+    report = REPO / "ml/reports/matcher.json"
+    if not report.exists():
+        pytest.skip("ml/reports/matcher.json not generated")
+    sel = json.loads(report.read_text(encoding="utf-8"))["margin_selection"]
+    assert sel["chosen_margin"] == DEFAULT_MARGIN
 
 
 # ---------- Eq. 1 logic with a fake embedder (no model) ----------
@@ -162,3 +200,19 @@ def test_eq1_threshold_and_single_batch(tmp_path):
     assert fake.calls == 1
     assert res.x.tolist() == [1, 0, 1]
     assert {(ev.phrase, ev.symptom) for ev in res.evidence} == {("p1", "a"), ("p2", "c")}
+
+
+def test_margin_rule_with_fake_embedder(tmp_path):
+    e = np.eye(3, dtype=np.float32)
+    (tmp_path / "symptoms.json").write_text(json.dumps(["a", "b", "c"]))
+    np.save(tmp_path / "symptom_embeddings.npy", e)
+    np.save(tmp_path / "alias_embeddings.npy", np.zeros((0, 3), dtype=np.float32))
+    (tmp_path / "alias_index.json").write_text(json.dumps({"aliases": []}))
+    v = np.array([0.80, 0.74, 0.0], dtype=np.float32)  # a best, b within 0.06, both >= tau
+    p2 = np.array([0.0, 0.75, 0.66], dtype=np.float32)  # b is p2's own best
+    fake = _FakeEmbedder({"p1": v, "p2": p2})
+    assert SymptomMatcher(tmp_path, fake, margin=None).match(["p1"]).x.tolist() == [1, 1, 0]
+    assert SymptomMatcher(tmp_path, fake, margin=0.02).match(["p1"]).x.tolist() == [1, 0, 0]
+    assert SymptomMatcher(tmp_path, fake, margin=0.08).match(["p1"]).x.tolist() == [1, 1, 0]
+    # b loses on p1 but wins p2 outright -> kept
+    assert SymptomMatcher(tmp_path, fake, margin=0.02).match(["p1", "p2"]).x.tolist() == [1, 1, 0]

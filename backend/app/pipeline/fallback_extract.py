@@ -17,6 +17,11 @@ from __future__ import annotations
 
 import re
 
+
+def _words(text: str) -> frozenset[str]:
+    return frozenset(text.split())
+
+
 # Single- and multi-word cues, lower case, apostrophes normalised to "'".
 NEGATION_CUES: tuple[str, ...] = (
     "no",
@@ -39,14 +44,14 @@ NEGATION_CUES: tuple[str, ...] = (
 NEGATION_WINDOW = 5  # tokens after the cue that the cue negates (rest of clause, capped)
 
 # Words that, right after a cue, mean the negation *is* the complaint ("no appetite").
-_NORMAL_FUNCTION = frozenset(
+_NORMAL_FUNCTION = _words(
     """appetite energy strength sleep sleeping slept rest rested period periods menses urine
     urinating peeing pee passing feeling feel sensation taste smell sex libido interest desire
     able hungry hunger well eating eat feeding growing gaining hearing breathing breathe getting
-    moving""".split()
+    moving"""
 )
 # Fillers allowed between the cue and the function word ("no real appetite", "not any energy").
-_FILLERS = frozenset("a an any much the real enough my been really very".split())
+_FILLERS = _words("a an any much the real enough my been really very")
 
 _CONJUNCTIONS = ("but", "and", "however", "although", "though", "except", "yet", "also", "plus")
 _CLAUSE_SPLIT = re.compile(
@@ -60,7 +65,7 @@ _CUE_TOKENS: tuple[tuple[str, ...], ...] = tuple(
 
 # Stop words for n-gram filtering: an n-gram may not start or end with one, and must contain
 # at least one non-stop word. Deliberately small; body parts and verbs like "hurts" stay in.
-STOPWORDS = frozenset(
+STOPWORDS = _words(
     """a an the i i'm im i've ive i'd me my mine myself we our you your he she it it's its they
     them their is am are was were be been being have has had having do does did doing will would
     can could should shall may might must of in on at to for from by with about as into onto over
@@ -68,10 +73,39 @@ STOPWORDS = frozenset(
     some any so very really just too also since ago for still even quite lot lots bit little
     since day days week weeks month months year years yesterday today morning night last past
     feel feeling felt get getting got keep keeps kept like or if while because now currently
-    pretty kind sort since around always often sometimes hi hello please doctor help thanks""".split()
+    pretty kind sort since around always often sometimes hi hello please doctor help thanks"""
 )
 MAX_PHRASES = 60
 MAX_NGRAM = 4
+
+# N-gram rule against garbage matches (measured in ml/reports/matcher.json): an n-gram made
+# only of location words ("ear", "lower back", "urine") or only of quality words ("swollen",
+# "red itchy") names no particular symptom, yet it reaches τ against every alias that shares
+# the word ("swollen" ~ "swollen ankles", "swollen glands", ...). Such n-grams are not emitted;
+# the full clause still is, and mixed n-grams ("knee aches", "ear pain") are kept.
+LOCATION_WORDS = _words(
+    """head forehead face cheek cheeks eye eyes eyelid eyelids ear ears nose nostril nostrils
+    mouth lip lips tongue tooth teeth gum gums jaw throat neck shoulder shoulders arm arms elbow
+    elbows wrist wrists hand hands finger fingers thumb chest breast breasts nipple nipples heart
+    lung lungs rib ribs back spine stomach tummy belly abdomen waist side sides hip hips groin
+    pelvis bladder kidney kidneys penis scrotum testicle testicles balls vagina vulva anus bottom
+    rectum leg legs thigh thighs knee knees calf calves ankle ankles foot feet toe toes heel heels
+    skin scalp hair nails nail body muscle muscles joint joints bone bones gland glands lower upper
+    left right whole front urine pee peeing urinate urinating poop pooping stool stools motion
+    motions period periods mucus phlegm blood sweat vision voice"""
+)
+QUALITY_WORDS = _words(
+    """swollen swelling puffy sore pain pains painful ache aches aching achy hurt hurts hurting
+    itchy itching itch itches stiff stiffness tight tightness dry dryness red redness weak
+    weakness numb lump lumps bump bumps mass bleeding bleed bleeds burning burns burn cramp cramps
+    cramping spasm spasms killing pounding throbbing sharp dull severe bad terrible constant
+    constantly frequent frequently heavy light lot discharge strange different up"""
+)
+
+
+def is_vague(tokens: list[str]) -> bool:
+    """True for an n-gram that is purely location or purely quality (see above)."""
+    return all(t in LOCATION_WORDS for t in tokens) or all(t in QUALITY_WORDS for t in tokens)
 
 
 def _normalise(text: str) -> str:
@@ -131,8 +165,10 @@ def surviving_segments(clause_tokens: list[str]) -> list[list[str]]:
 
 def has_negation(text: str) -> bool:
     toks = tokenize(text)
-    return any(_cue_at(toks, i) and not _is_functional(toks, i + _cue_at(toks, i))
-               for i in range(len(toks)))
+    return any(
+        _cue_at(toks, i) and not _is_functional(toks, i + _cue_at(toks, i))
+        for i in range(len(toks))
+    )
 
 
 def strip_negated(text: str) -> str:
@@ -155,8 +191,9 @@ def fallback_phrases(text: str, max_phrases: int = MAX_PHRASES) -> list[str]:
     """Clauses (negated parts removed) followed by their 1..4-word n-grams.
 
     N-grams must not start or end with a stop word, so "my head hurts" yields the clause itself
-    and "head hurts", "head", "hurts" but not "my head". Order: all clauses, then n-grams by
-    length 1, 2, 3, 4 in text order; deduplicated; at most ``max_phrases``.
+    and "head hurts" but not "my head"; purely-location or purely-quality n-grams ("head",
+    "hurts") are dropped (``is_vague``). Order: all clauses, then n-grams by length 1, 2, 3, 4
+    in text order; deduplicated; at most ``max_phrases``.
     """
     units: list[list[str]] = []
     for clause in split_clauses(text):
@@ -181,7 +218,7 @@ def fallback_phrases(text: str, max_phrases: int = MAX_PHRASES) -> list[str]:
                 gram = seg[i : i + n]
                 if gram[0] in STOPWORDS or gram[-1] in STOPWORDS:
                     continue
-                if n == 1 and len(gram[0]) < 3:
+                if (n == 1 and len(gram[0]) < 3) or is_vague(gram):
                     continue
                 add(gram)
     return out[:max_phrases]

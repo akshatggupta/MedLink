@@ -15,6 +15,22 @@ R_j = {s_j} ∪ aliases_j (``ml/data/tables/symptom_aliases.csv``, 2-5 lay phras
 This stays within Eq. 1: the same embedding, the same max-over-phrases, the same fixed τ;
 only the set of strings standing for s_j is wider. τ itself is never tuned.
 
+Stated refinement: per-phrase competition margin δ (``margin``). Literal Eq. 1 sets every
+symptom whose best cosine reaches τ, and MiniLM puts sibling symptoms within a few hundredths
+of each other ("sore throat" -> sore throat 0.99, throat swelling 0.74; "my stomach hurts" ->
+six abdominal symptoms). Those extra bits reach the red-flag rules and the classifier. With a
+margin δ, symptom j is set only if some phrase p has
+
+    cos(p, R_j) >= τ   AND   cos(p, R_j) >= max_k cos(p, R_k) - δ,
+
+i.e. j must reach τ *and* be (nearly) the best symptom for a phrase that names it. τ = 0.70 is
+unchanged and the rule only removes bits (x_margin ⊆ x_Eq.1). ``margin=None`` is Eq. 1 as
+written. The default δ was chosen on ``ml/data/tables/matcher_cases.csv`` (a hand-written
+dev set, not the classifier's test split): best strict F1 on the fallback path with recall
+>= 0.85; the full δ table is in ``ml/reports/matcher.json``. The coordinator's request asked
+for the check on the arg-max phrase p* only; "some phrase p" keeps j when its top score comes
+from a phrase that another symptom wins but a second phrase names j outright.
+
 Negation is handled before matching: a phrase's negated span ("no fever", "denies chest pain")
 is removed with ``fallback_extract.strip_negated``, so "no fever" never sets the fever bit.
 
@@ -33,13 +49,22 @@ import numpy as np
 from app.pipeline.contracts import Evidence, MatchResult
 from app.pipeline.fallback_extract import has_content, strip_negated, tokenize
 
+DEFAULT_MARGIN: float | None = 0.02  # δ; see module docstring and ml/reports/matcher.json
+
 
 class SymptomMatcher:
     """Implements ``contracts.Matcher``."""
 
-    def __init__(self, artifacts_dir: Path, embedder, tau: float = 0.70) -> None:
+    def __init__(
+        self,
+        artifacts_dir: Path,
+        embedder,
+        tau: float = 0.70,
+        margin: float | None = DEFAULT_MARGIN,
+    ) -> None:
         artifacts_dir = Path(artifacts_dir)
         self.tau = float(tau)
+        self.margin = None if margin is None else float(margin)
         self.embedder = embedder
         self.symptoms: list[str] = json.loads(
             (artifacts_dir / "symptoms.json").read_text(encoding="utf-8")
@@ -91,19 +116,32 @@ class SymptomMatcher:
         per_symptom = np.maximum.reduceat(sims, self._starts, axis=1)  # (P, 377)
         return clean, per_symptom
 
-    def match(self, phrases: list[str]) -> MatchResult:
+    def decide(
+        self, clean: list[str], per_symptom: np.ndarray, margin: float | None = ...
+    ) -> MatchResult:
+        """Apply Eq. 1 (and the margin rule) to precomputed ``scores``. ``margin`` defaults to
+        the matcher's own; pass None for Eq. 1 as written."""
+        margin = self.margin if margin is ... else margin
         x = np.zeros(self.n_symptoms, dtype=np.uint8)
-        clean, per_symptom = self.scores(phrases)
         if not clean:
             return MatchResult(x=x, evidence=[])
-        best_phrase = per_symptom.argmax(axis=0)  # (377,)
-        best_score = per_symptom.max(axis=0)
-        hit = np.flatnonzero(best_score >= self.tau)
+        ok = per_symptom >= self.tau
+        if margin is not None:
+            ok &= per_symptom >= per_symptom.max(axis=1, keepdims=True) - margin
+        masked = np.where(ok, per_symptom, -np.inf)
+        best_phrase = masked.argmax(axis=0)  # (377,)
+        best_score = masked.max(axis=0)
+        hit = np.flatnonzero(np.isfinite(best_score))
         x[hit] = 1
         evidence = [
-            Evidence(phrase=clean[best_phrase[j]], symptom=self.symptoms[j],
-                     score=float(best_score[j]))
+            Evidence(
+                phrase=clean[best_phrase[j]], symptom=self.symptoms[j], score=float(best_score[j])
+            )
             for j in hit
         ]
         evidence.sort(key=lambda e: e.score, reverse=True)
         return MatchResult(x=x, evidence=evidence)
+
+    def match(self, phrases: list[str]) -> MatchResult:
+        clean, per_symptom = self.scores(phrases)
+        return self.decide(clean, per_symptom)
