@@ -1,0 +1,51 @@
+# Helper pod to fill the artefact PVCs once (not in kustomization.yaml):
+#   kubectl apply -f deploy/k8s/artifacts-loader.yaml
+#   kubectl -n medlink wait --for=condition=Ready pod/artifacts-loader
+#   kubectl -n medlink cp ml/artifacts/.        artifacts-loader:/data/artifacts/artifacts
+#   kubectl -n medlink cp ml/data/tables/.      artifacts-loader:/data/artifacts/tables
+#   kubectl -n medlink cp ml/artifacts/chroma/. artifacts-loader:/data/chroma
+#   kubectl -n medlink delete pod artifacts-loader
+apiVersion: v1
+kind: Pod
+metadata:
+  name: artifacts-loader
+  namespace: medlink
+  labels:
+    app.kubernetes.io/name: artifacts-loader
+    app.kubernetes.io/part-of: medlink
+spec:
+  restartPolicy: Never
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 1000
+    runAsGroup: 1000
+    fsGroup: 1000
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+    - name: loader
+      image: busybox:1.36
+      command: ["sh", "-c", "mkdir -p /data/artifacts/artifacts /data/artifacts/tables && sleep 3600"]
+      volumeMounts:
+        - name: artifacts
+          mountPath: /data/artifacts
+        - name: chroma
+          mountPath: /data/chroma
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop: ["ALL"]
+      resources:
+        requests:
+          cpu: 10m
+          memory: 16Mi
+        limits:
+          cpu: 200m
+          memory: 64Mi
+  volumes:
+    - name: artifacts
+      persistentVolumeClaim:
+        claimName: medlink-artifacts
+    - name: chroma
+      persistentVolumeClaim:
+        claimName: medlink-chroma
