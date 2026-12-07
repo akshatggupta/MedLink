@@ -1,0 +1,70 @@
+{
+ "config": "ml/src/generator_config.yaml",
+ "source_csv_sha256": "8de90603ebada467fc2703db2ee4292856e52d64e94982ef926df22fa0c21320",
+ "cut_points": [
+  0.6,
+  0.25,
+  0.05
+ ],
+ "theta_levels": [
+  0.8,
+  0.4,
+  0.1
+ ],
+ "symptoms_per_disease": {
+  "strong_0.80": {
+   "min": 1,
+   "median": 2.0,
+   "max": 6,
+   "diseases_with_none": 0
+  },
+  "moderate_0.40": {
+   "min": 0,
+   "median": 4.0,
+   "max": 11,
+   "diseases_with_none": 130
+  },
+  "weak_0.10": {
+   "min": 0,
+   "median": 0.0,
+   "max": 0,
+   "diseases_with_none": 773
+  }
+ },
+ "diseases_with_promoted_strong_symptom": 39,
+ "prevalence_tiers": {
+  "sizes": [
+   258,
+   258,
+   257
+  ],
+  "weights": {
+   "common": 3,
+   "occasional": 2,
+   "rare": 1
+  },
+  "pi_min": 0.0006464124111182935,
+  "pi_max": 0.0019392372333548805
+ },
+ "correlated_groups": {
+  "count": 1,
+  "sizes": {
+   "2": 1,
+   "3": 0,
+   "4": 0
+  },
+  "symptoms_in_groups": 2,
+  "groups": [
+   [
+    "regurgitation",
+    "regurgitation.1"
+   ]
+  ]
+ },
+ "symptoms_never_active_in_raw_file": 49,
+ "single_symptom_eligible": {
+  "pairs": 98,
+  "diseases": 98
+ },
+ "expected_symptoms_per_record_before_noise": 4.112217194570136
+}

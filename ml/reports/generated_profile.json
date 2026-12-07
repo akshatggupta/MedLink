@@ -1,0 +1,61 @@
+{
+ "source": "ml/data/processed/generated/corpus.parquet",
+ "rows": 246000,
+ "malformed": 0,
+ "header_fields": 378,
+ "features": 377,
+ "unique_header_names": 377,
+ "diseases": 773,
+ "unique_xy_pairs": 235390,
+ "exact_duplicate_rows": 10610,
+ "dup_share": 0.0431,
+ "unique_x": 232795,
+ "x_with_conflicting_labels": 1609,
+ "dedup_rows_in_conflict": 4204,
+ "accuracy_ceiling_raw": 0.9878,
+ "accuracy_ceiling_after_dedup": 0.989,
+ "accuracy_ceiling_raw_exact": {
+  "value": 0.9878495934959349,
+  "numerator": 243011,
+  "denominator": 246000
+ },
+ "accuracy_ceiling_after_dedup_exact": {
+  "value": 0.9889757423849781,
+  "numerator": 232795,
+  "denominator": 235390
+ },
+ "class_sizes_after_dedup": {
+  "min": 109,
+  "median": 298,
+  "max": 543,
+  "lt2": 0,
+  "lt5": 0,
+  "lt10": 0,
+  "lt50": 0
+ },
+ "class_sizes_raw": {
+  "min": 125,
+  "max": 544,
+  "lt2": 0,
+  "lt5": 0
+ },
+ "symptoms_per_row": {
+  "min": 1,
+  "max": 19,
+  "mean": 5.95,
+  "zero_rows": 0,
+  "one_symptom_rows": 1624
+ },
+ "never_active_features_in_20pct_sample": 0,
+ "never_active_features_all_rows": 0,
+ "header_sample": [
+  "diseases",
+  "anxiety and nervousness",
+  "depression",
+  "shortness of breath"
+ ],
+ "header_with_comma": [
+  "muscle cramps, contractures, or spasms",
+  "skin dryness, peeling, scaliness, or roughness"
+ ]
+}
