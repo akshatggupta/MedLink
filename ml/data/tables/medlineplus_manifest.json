@@ -1,0 +1,14 @@
+{
+  "source": "MedlinePlus Health Topics (compressed XML)",
+  "page": "https://medlineplus.gov/xml.html",
+  "file": "mplus_topics_compressed_2026-12-05.zip",
+  "url": "https://medlineplus.gov/xml/mplus_topics_compressed_2026-12-05.zip",
+  "file_date": "2026-12-05",
+  "downloaded": "2026-12-07",
+  "bytes": 4797081,
+  "sha256": "c1ddb16ff00d766692471ba71ae05ab9c41c363cdb1e5e5afff3386f8a51f959",
+  "local_path": "ml/data/raw/medlineplus/mplus_topics_compressed_2026-12-05.zip",
+  "licence": "Health topic summaries are U.S. government works (public domain). Encyclopedia, drug monographs and images are licensed third-party content and are NOT used.",
+  "terms": "https://medlineplus.gov/about/using/usingcontent/",
+  "attribution": "Courtesy of MedlinePlus from the National Library of Medicine (MedlinePlus.gov)."
+}
