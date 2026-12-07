@@ -10,8 +10,15 @@ case through ``backend/app/pipeline/matcher.SymptomMatcher`` in two ways:
 Metrics per path (micro-averaged over symptom bits, strict: every extra bit is a false positive):
 precision, recall, F1; plus case accuracy (expected bit set and nothing else / nothing set for
 "none" cases), top-1 accuracy on positive cases, and the clean rate on negation and off-topic
-cases. A second "merged" view treats the dataset's duplicated columns as one symptom
-("regurgitation" = "regurgitation.1", "gum pain" = "pain in gums"); strict is the headline.
+cases.
+
+Rows: "Eq. 1 as written" (margin None, the headline) and the per-phrase competition margin
+δ ∈ {0.02, 0.05, 0.08, 0.10} of ``matcher.py`` (j must also be within δ of the phrase's best
+symptom; τ unchanged). δ = 0.0 is reported as a diagnostic row only. The default δ is chosen
+here by best strict F1 on the fallback path with recall >= 0.85 — on matcher_cases.csv, a
+hand-written dev set, not the classifier's test split. A "merged" view treats the dataset's
+duplicated columns as one symptom ("regurgitation" = "regurgitation.1", "gum pain" =
+"pain in gums"); strict is the headline.
 
 τ is NOT a parameter: the paper fixes it at 0.70. If recall is poor, improve the aliases.
 
@@ -33,6 +40,8 @@ sys.path.insert(0, str(REPO / "backend"))
 
 TAU = 0.70  # Eq. 1, fixed by the paper
 SEED = 0
+MARGINS = (0.02, 0.05, 0.08, 0.10)  # per-phrase competition margins evaluated (δ)
+MIN_RECALL = 0.85
 DUPLICATES = {"regurgitation.1": "regurgitation", "pain in gums": "gum pain"}
 NEGATION_HINTS = ("no ", "not ", "don't", "do not", "denies", "without", "never")
 
@@ -84,16 +93,23 @@ def score_path(cases, predict, merge: bool) -> dict:
             clean[k][0] += ok
             clean[k][1] += 1
         if not ok:
-            failures.append({
-                "text": text, "expected": expected,
-                "predicted": [[e.symptom, round(e.score, 4)] for e in ev[:6]],
-            })
+            failures.append(
+                {
+                    "text": text,
+                    "expected": expected,
+                    "predicted": [[e.symptom, round(e.score, 4)] for e in ev[:6]],
+                }
+            )
     precision = tp / (tp + fp) if tp + fp else 0.0
     recall = tp / (tp + fn) if tp + fn else 0.0
     f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
     return {
-        "precision": round(precision, 4), "recall": round(recall, 4), "f1": round(f1, 4),
-        "tp": tp, "fp": fp, "fn": fn,
+        "precision": round(precision, 4),
+        "recall": round(recall, 4),
+        "f1": round(f1, 4),
+        "tp": tp,
+        "fp": fp,
+        "fn": fn,
         "case_accuracy": round(exact / len(cases), 4),
         "top1_accuracy_positive": round(top1_hits / n_pos, 4) if n_pos else None,
         "negation_clean": f"{clean['negation'][0]}/{clean['negation'][1]}",
@@ -111,61 +127,134 @@ def st_agreement(artifacts: Path, aliases_csv: Path) -> dict:
     from build_symptom_index import embed_text_for, load_aliases
 
     symptoms = json.loads((artifacts / "symptoms.json").read_text(encoding="utf-8"))
-    texts = [embed_text_for(s) for s in symptoms] + [a for _, a in load_aliases(aliases_csv, symptoms)]
+    texts = [embed_text_for(s) for s in symptoms] + [
+        a for _, a in load_aliases(aliases_csv, symptoms)
+    ]
     a = get_embedder("onnx").encode(texts)
     b = get_embedder("st").encode(texts)
     cos = np.sum(a * b, axis=1)
-    return {"n_strings": len(texts), "min_cosine": round(float(cos.min()), 6),
-            "mean_cosine": round(float(cos.mean()), 6)}
+    return {
+        "n_strings": len(texts),
+        "min_cosine": round(float(cos.min()), 6),
+        "mean_cosine": round(float(cos.mean()), 6),
+    }
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
-    ap.add_argument("--cases", type=Path, default=REPO / "ml/data/tables/matcher_cases.csv")
-    ap.add_argument("--aliases", type=Path, default=REPO / "ml/data/tables/symptom_aliases.csv")
+    ap = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawTextHelpFormatter
+    )
+    ap.add_argument(
+        "--cases", type=Path, default=REPO / "ml/data/tables/matcher_cases.csv"
+    )
+    ap.add_argument(
+        "--aliases", type=Path, default=REPO / "ml/data/tables/symptom_aliases.csv"
+    )
     ap.add_argument("--artifacts", type=Path, default=REPO / "ml/artifacts")
     ap.add_argument("--out", type=Path, default=REPO / "ml/reports/matcher.json")
-    ap.add_argument("--check-st", action="store_true",
-                    help="also compare ONNX vs sentence-transformers embeddings (loads torch)")
+    ap.add_argument(
+        "--check-st",
+        action="store_true",
+        help="also compare ONNX vs sentence-transformers embeddings (loads torch)",
+    )
     args = ap.parse_args()
     np.random.seed(SEED)
 
     from app.pipeline.embedding import get_embedder
     from app.pipeline.fallback_extract import fallback_phrases
-    from app.pipeline.matcher import SymptomMatcher
+    from app.pipeline.matcher import DEFAULT_MARGIN, SymptomMatcher
 
     matcher = SymptomMatcher(args.artifacts, get_embedder("onnx"), tau=TAU)
     cases = load_cases(args.cases)
-    paths = {
-        "phrase": lambda t: matcher.match([t]).evidence,
-        "fallback": lambda t: matcher.match(fallback_phrases(t)).evidence,
+    # Embed once per case and path; every margin is then applied to the same scores.
+    cached = {
+        "phrase": {t: matcher.scores([t]) for t, _ in cases},
+        "fallback": {t: matcher.scores(fallback_phrases(t)) for t, _ in cases},
     }
+
+    def predictor(path: str, margin):
+        return lambda t: matcher.decide(*cached[path][t], margin=margin).evidence
+
+    def summary(r: dict) -> dict:
+        return {k: v for k, v in r.items() if k != "failures"}
+
+    grid = []
+    for margin in (None, *MARGINS, 0.0):
+        for path in cached:
+            r = score_path(cases, predictor(path, margin), merge=False)
+            grid.append(
+                {
+                    "margin": margin,
+                    "path": path,
+                    **summary(r),
+                    "n_failures": len(r["failures"]),
+                }
+            )
+    eligible = [
+        g
+        for g in grid
+        if g["path"] == "fallback"
+        and g["margin"] in (None, *MARGINS)
+        and g["recall"] >= MIN_RECALL
+    ]
+    chosen = (
+        max(eligible, key=lambda g: (g["f1"], g["recall"]))["margin"]
+        if eligible
+        else None
+    )
     kinds = [kind_of(t, e) for t, e in cases]
     report = {
         "tau": TAU,
         "embedder": "onnx all-MiniLM-L6-v2 (backend/app/pipeline/embedding.py)",
         "index": matcher.index_meta,
-        "cases_file": str(args.cases.relative_to(REPO)) if args.cases.is_relative_to(REPO)
+        "cases_file": str(args.cases.relative_to(REPO))
+        if args.cases.is_relative_to(REPO)
         else str(args.cases),
         "n_cases": len(cases),
         "n_by_kind": {k: kinds.count(k) for k in ("positive", "negation", "off_topic")},
         "metric_definition": "micro P/R/F1 over symptom bits; strict = every extra bit is a FP",
-        "strict": {name: score_path(cases, fn, merge=False) for name, fn in paths.items()},
+        "eq1_as_written": {
+            path: score_path(cases, predictor(path, None), merge=False)
+            for path in cached
+        },
+        "margin_rule": "x_j = 1 iff some phrase p has s(p,j) >= tau and "
+        "s(p,j) >= max_k s(p,k) - margin; margin None = Eq. 1 as written; tau unchanged",
+        "margin_grid": grid,
+        "margin_selection": {
+            "rule": f"best strict F1 on the fallback path with recall >= {MIN_RECALL}, "
+            f"over margins {[None, *MARGINS]} (0.0 is a diagnostic row only)",
+            "selected_on": "ml/data/tables/matcher_cases.csv (hand-written dev set; not the "
+            "classifier test split)",
+            "chosen_margin": chosen,
+            "matcher_default_margin": DEFAULT_MARGIN,
+            "default_matches_choice": DEFAULT_MARGIN == chosen,
+        },
+        "chosen_margin_detail": {
+            path: score_path(cases, predictor(path, chosen), merge=False)
+            for path in cached
+        },
         "merged_duplicate_columns": {
-            name: {k: v for k, v in score_path(cases, fn, merge=True).items() if k != "failures"}
-            for name, fn in paths.items()
+            f"{path}@{m}": summary(score_path(cases, predictor(path, m), merge=True))
+            for path in cached
+            for m in (None, chosen)
         },
     }
     if args.check_st:
-        report["onnx_vs_sentence_transformers"] = st_agreement(args.artifacts, args.aliases)
+        report["onnx_vs_sentence_transformers"] = st_agreement(
+            args.artifacts, args.aliases
+        )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(report, indent=1), encoding="utf-8")
-    for name in paths:
-        r = report["strict"][name]
-        print(f"{name:9s} P={r['precision']:.4f} R={r['recall']:.4f} F1={r['f1']:.4f} "
-              f"case_acc={r['case_accuracy']:.4f} neg={r['negation_clean']} "
-              f"off={r['off_topic_clean']} failures={len(r['failures'])}")
-    print(f"wrote {args.out}")
+    for g in grid:
+        print(
+            f"margin={g['margin']!s:5s} {g['path']:9s} P={g['precision']:.4f} "
+            f"R={g['recall']:.4f} F1={g['f1']:.4f} case_acc={g['case_accuracy']:.4f} "
+            f"top1={g['top1_accuracy_positive']:.4f} neg={g['negation_clean']} "
+            f"off={g['off_topic_clean']}"
+        )
+    print(
+        f"chosen margin {chosen} (matcher default {DEFAULT_MARGIN}); wrote {args.out}"
+    )
 
 
 if __name__ == "__main__":
