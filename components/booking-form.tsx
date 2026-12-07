@@ -1,153 +1,129 @@
 "use client"
 
 import type React from "react"
-
 import { useState } from "react"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
-import type { Doctor } from "@/lib/mock-data"
+import type { Doctor } from "@/lib/api"
+import { formatDateTime, formatINR, istDateKey } from "@/lib/format"
+import { useAuth } from "@/lib/auth-context"
+import { useSlots } from "@/hooks/use-slots"
+import { useBook } from "@/hooks/use-book"
+import { SlotPicker } from "@/components/doctors/SlotPicker"
 
 interface BookingFormProps {
   doctor: Doctor
+  /** Pre-selected slot, e.g. the chat's `next_slot` deep link. */
+  initialSlot?: string | null
   onSuccess?: () => void
 }
 
-export function BookingForm({ doctor, onSuccess }: BookingFormProps) {
-  const [selectedDate, setSelectedDate] = useState("")
-  const [selectedTime, setSelectedTime] = useState("")
+export function BookingForm({ doctor, initialSlot, onSuccess }: BookingFormProps) {
+  const { user } = useAuth()
+  const pathname = usePathname()
+  // Ignore a deep-linked slot that is already in the past (checked once, at mount).
+  const [validInitial] = useState(() =>
+    initialSlot && new Date(initialSlot).getTime() > Date.now() ? initialSlot : null,
+  )
+  const [day, setDay] = useState(() => istDateKey(validInitial ?? new Date()))
+  const [selected, setSelected] = useState<string | null>(validInitial)
   const [notes, setNotes] = useState("")
-  const [isLoading, setIsLoading] = useState(false)
-  const [success, setSuccess] = useState(false)
-
-  // Generate available dates (next 30 days)
-  const availableDates = Array.from({ length: 30 }, (_, i) => {
-    const date = new Date()
-    date.setDate(date.getDate() + i + 1)
-    return date
-  }).filter((date) => {
-    const dayName = date.toLocaleDateString("en-US", { weekday: "long" })
-    return doctor.availability.includes(dayName)
+  const { slots, loading, error: slotError, reload } = useSlots(doctor.id, day)
+  const { book, submitting, error, booked, reset } = useBook(() => {
+    setSelected(null)
+    reload()
   })
-
-  // Generate time slots
-  const timeSlots = ["09:00 AM", "10:00 AM", "11:00 AM", "02:00 PM", "03:00 PM", "04:00 PM"]
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    setIsLoading(true)
-
-    try {
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1000))
-
-      // Store appointment in localStorage
-      const appointments = JSON.parse(localStorage.getItem("appointments") || "[]")
-      appointments.push({
-        id: "apt-" + Date.now(),
-        doctorId: doctor.id,
-        date: selectedDate,
-        time: selectedTime,
-        notes,
-        status: "scheduled",
-        createdAt: new Date().toISOString(),
-      })
-      localStorage.setItem("appointments", JSON.stringify(appointments))
-
-      setSuccess(true)
+    if (!selected) return
+    const appt = await book(doctor.id, selected, notes)
+    if (appt) {
+      setSelected(null)
+      setNotes("")
+      reload()
       onSuccess?.()
-
-      // Reset form
-      setTimeout(() => {
-        setSelectedDate("")
-        setSelectedTime("")
-        setNotes("")
-        setSuccess(false)
-      }, 2000)
-    } finally {
-      setIsLoading(false)
     }
   }
 
-  if (success) {
+  if (booked) {
     return (
-      <Card className="p-6 text-center">
+      <Card className="p-6 text-center" data-testid="booking-success">
         <div className="text-4xl mb-4">✓</div>
-        <h3 className="text-xl font-bold mb-2">Appointment Booked!</h3>
-        <p className="text-muted-foreground">
-          Your appointment with {doctor.name} has been confirmed. Check your dashboard for details.
+        <h3 className="text-xl font-bold mb-2">Appointment booked</h3>
+        <p className="text-muted-foreground mb-4">
+          {doctor.name} — {formatDateTime(booked.slot_start)}
         </p>
+        <div className="flex flex-col gap-2">
+          <Button asChild>
+            <Link href="/dashboard">View in my dashboard</Link>
+          </Button>
+          <Button variant="outline" onClick={reset}>
+            Book another slot
+          </Button>
+        </div>
       </Card>
     )
   }
 
+  const loginHref = `/login?next=${encodeURIComponent(pathname || "/doctors")}`
+
   return (
-    <Card className="p-6">
+    <Card className="p-6" id="book">
       <h3 className="text-xl font-bold mb-6">Book an Appointment</h3>
 
       <form onSubmit={handleSubmit} className="space-y-6">
-        {/* Date Selection */}
-        <div>
-          <label className="block text-sm font-medium mb-3">Select Date</label>
-          <select
-            value={selectedDate}
-            onChange={(e) => setSelectedDate(e.target.value)}
-            required
-            className="w-full px-4 py-2 border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
-          >
-            <option value="">Choose a date...</option>
-            {availableDates.map((date) => (
-              <option key={date.toISOString()} value={date.toISOString().split("T")[0]}>
-                {date.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}
-              </option>
-            ))}
-          </select>
-        </div>
+        <SlotPicker
+          day={day}
+          onDayChange={(d) => {
+            setDay(d)
+            setSelected(null)
+          }}
+          slots={slots}
+          loading={loading}
+          error={slotError}
+          selected={selected}
+          onSelect={setSelected}
+        />
 
-        {/* Time Selection */}
         <div>
-          <label className="block text-sm font-medium mb-3">Select Time</label>
-          <div className="grid grid-cols-3 gap-2">
-            {timeSlots.map((time) => (
-              <button
-                key={time}
-                type="button"
-                onClick={() => setSelectedTime(time)}
-                className={`px-3 py-2 rounded-lg text-sm font-medium transition ${
-                  selectedTime === time
-                    ? "bg-primary text-primary-foreground"
-                    : "bg-muted hover:bg-muted/80 border border-input"
-                }`}
-              >
-                {time}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        {/* Notes */}
-        <div>
-          <label className="block text-sm font-medium mb-2">Additional Notes (Optional)</label>
+          <label className="block text-sm font-medium mb-2">Note for the doctor (optional)</label>
           <textarea
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            placeholder="Describe your symptoms or reason for visit..."
+            maxLength={500}
+            placeholder="Reason for the visit (stored encrypted, visible to this doctor)"
             className="w-full px-4 py-2 border border-input rounded-lg focus:outline-none focus:ring-2 focus:ring-primary resize-none"
-            rows={4}
+            rows={3}
           />
         </div>
 
-        {/* Price Info */}
         <div className="bg-muted p-4 rounded-lg">
           <div className="flex justify-between items-center">
-            <span className="font-medium">Consultation Fee</span>
-            <span className="text-lg font-bold text-primary">${doctor.fee}</span>
+            <span className="font-medium">Consultation fee</span>
+            <span className="text-lg font-bold text-primary">{formatINR(doctor.fee_inr)}</span>
           </div>
         </div>
 
-        {/* Submit Button */}
-        <Button type="submit" className="w-full" disabled={isLoading || !selectedDate || !selectedTime}>
-          {isLoading ? "Booking..." : "Confirm Booking"}
-        </Button>
+        {error && (
+          <p className="text-sm text-red-600" role="alert">
+            {error}
+          </p>
+        )}
+
+        {!user ? (
+          <Button asChild className="w-full">
+            <Link href={loginHref}>Log in to book</Link>
+          </Button>
+        ) : user.role !== "patient" ? (
+          <p className="text-sm text-slate-500">Only patient accounts can book appointments.</p>
+        ) : (
+          <Button type="submit" className="w-full" disabled={submitting || !selected} data-testid="confirm-booking">
+            {submitting ? "Booking..." : "Confirm Booking"}
+          </Button>
+        )}
       </form>
     </Card>
   )

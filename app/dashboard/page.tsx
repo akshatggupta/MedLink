@@ -1,164 +1,249 @@
 "use client"
 
+import { useCallback, useEffect, useState } from "react"
+import Link from "next/link"
 import { motion } from "framer-motion"
-import { Calendar, Activity, Pill, Clock, TrendingUp } from "lucide-react"
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area } from "recharts"
+import { ArrowRight, Calendar, Clock, Stethoscope } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { useAuth } from "@/lib/auth-context";
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
+import { ProtectedRoute } from "@/components/protected-route"
+import { RescheduleDialog } from "@/components/dashboard/RescheduleDialog"
+import { useAuth } from "@/lib/auth-context"
+import { api, ApiError, type Appointment } from "@/lib/api"
+import { formatDate, formatDateTime } from "@/lib/format"
+import { cn } from "@/lib/utils"
 
-const healthData = [
-  { name: "Mon", heartRate: 72, steps: 4000 },
-  { name: "Tue", heartRate: 75, steps: 7000 },
-  { name: "Wed", heartRate: 71, steps: 5500 },
-  { name: "Thu", heartRate: 78, steps: 8000 },
-  { name: "Fri", heartRate: 74, steps: 6000 },
-  { name: "Sat", heartRate: 70, steps: 9000 },
-  { name: "Sun", heartRate: 69, steps: 4500 },
-]
+const STATUS_STYLE: Record<string, string> = {
+  scheduled: "bg-green-50 text-green-700",
+  completed: "bg-slate-100 text-slate-700",
+  cancelled: "bg-red-50 text-red-700",
+  no_show: "bg-amber-50 text-amber-700",
+}
 
-const appointments = [
-  { id: 1, doctor: "Dr. Sarah Johnson", specialty: "Cardiology", date: "Today, 2:00 PM", status: "Upcoming" },
-  { id: 2, doctor: "Dr. Michael Chen", specialty: "Dermatology", date: "Nov 15, 10:00 AM", status: "Completed" },
-]
+const STATUS_LABEL: Record<string, string> = {
+  scheduled: "Upcoming",
+  completed: "Completed",
+  cancelled: "Cancelled",
+  no_show: "Missed",
+}
 
 export default function DashboardPage() {
-  const { user } = useAuth();
+  return (
+    <ProtectedRoute requiredRole="patient">
+      <PatientDashboard />
+    </ProtectedRoute>
+  )
+}
 
-  const roleData =
-    typeof window !== "undefined"
-      ? localStorage.getItem("medlink_user_role")
-      : null;
+/** P6.15: personal details + upcoming / past appointments (the paper's dashboard), no health tiles. */
+function PatientDashboard() {
+  const { user } = useAuth()
+  // `at` is when the list was fetched; upcoming vs past is judged against it (no Date.now() in render).
+  const [data, setData] = useState<{ items: Appointment[]; at: number }>({ items: [], at: 0 })
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+  const [version, setVersion] = useState(0)
+  const [rescheduling, setRescheduling] = useState<Appointment | null>(null)
+  const [busyId, setBusyId] = useState<string | null>(null)
 
-  const role = roleData ? JSON.parse(roleData).role : "Not assigned";
+  const load = useCallback(() => {
+    setLoading(true)
+    setVersion((v) => v + 1)
+  }, [])
+
+  useEffect(() => {
+    let alive = true
+    api
+      .appointments()
+      .then((items) => {
+        if (!alive) return
+        setData({ items, at: Date.now() })
+        setError(null)
+      })
+      .catch((e) => alive && setError(e instanceof ApiError ? e.message : "Could not load appointments."))
+      .finally(() => alive && setLoading(false))
+    return () => {
+      alive = false
+    }
+  }, [version])
+
+  const cancel = async (a: Appointment) => {
+    if (!window.confirm(`Cancel your appointment on ${formatDateTime(a.slot_start)}?`)) return
+    setBusyId(a.id)
+    try {
+      await api.cancelAppointment(a.id)
+      load()
+    } catch (e) {
+      setError(e instanceof ApiError ? e.message : "Could not cancel.")
+    } finally {
+      setBusyId(null)
+    }
+  }
+
+  const appointments = data.items
+  const upcoming = appointments
+    .filter((a) => a.status === "scheduled" && new Date(a.slot_start).getTime() >= data.at)
+    .sort((a, b) => +new Date(a.slot_start) - +new Date(b.slot_start))
+  const past = appointments
+    .filter((a) => !upcoming.includes(a))
+    .sort((a, b) => +new Date(b.slot_start) - +new Date(a.slot_start))
 
   return (
     <div className="min-h-screen bg-slate-50 pt-24 pb-20 px-4 sm:px-6 lg:px-8">
       <div className="container mx-auto max-w-6xl">
-        <div className="flex justify-between items-center mb-8">
+        <div className="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-slate-900">Welcome back, {user?.displayName}</h1>
-            <p className="text-slate-500">Here's your health overview for today.</p>
+            <h1 className="text-3xl font-bold text-slate-900">Welcome back, {user?.name}</h1>
+            <p className="text-slate-500">Your details and appointments.</p>
           </div>
           <Link
             href="/doctors"
-            className="px-8 py-4 rounded-full bg-[#22C55E] hover:bg-[#16A34A]
-text-white shadow-lg shadow-green-500/30
- transition-all hover:scale-105 shadow-lg shadow-green-500/30 flex items-center gap-2"
+            className="px-8 py-4 rounded-full bg-[#22C55E] hover:bg-[#16A34A] text-white shadow-lg shadow-green-500/30 transition-all hover:scale-105 flex items-center gap-2 self-start"
           >
             Book Appointment
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
-        {/* ✅ USER DETAILS GRID */}
+
+        {/* Personal details */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
-          <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
-            <p className="text-xs text-slate-500 mb-1">Full Name</p>
-            <p className="text-lg font-bold text-slate-900">
-              {user?.displayName || "Not provided"}
-            </p>
-          </div>
-
-          <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
-            <p className="text-xs text-slate-500 mb-1">Email</p>
-            <p className="text-sm font-medium text-slate-900 break-all">
-              {user?.email}
-            </p>
-          </div>
-
-          <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
-            <p className="text-xs text-slate-500 mb-1">User ID</p>
-            <p className="text-xs font-mono text-slate-700 break-all">
-              {user?.uid}
-            </p>
-          </div>
-
-          <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
-            <p className="text-xs text-slate-500 mb-1">Account Type</p>
-            <p className="text-lg font-bold text-green-600 capitalize">
-              {role}
-            </p>
-          </div>
+          <Detail label="Full Name">{user?.name || "Not provided"}</Detail>
+          <Detail label="Email" small>
+            {user?.email}
+          </Detail>
+          <Detail label="Account Type">
+            <span className="text-green-600 capitalize">{user?.role}</span>
+          </Detail>
+          <Detail label="Member since" small>
+            {user?.created_at ? formatDate(user.created_at) : "—"}
+            <Link href="/account" className="block text-xs text-green-700 underline mt-1">
+              Account &amp; privacy
+            </Link>
+          </Detail>
         </div>
 
-
-        {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          {[
-            { label: "Heart Rate", value: "72 bpm", icon: Activity, color: "text-red-500", bg: "bg-red-50" },
-            { label: "Steps", value: "8,432", icon: TrendingUp, color: "text-green-500", bg: "bg-green-50" },
-            { label: "Sleep", value: "7h 20m", icon: Clock, color: "text-purple-500", bg: "bg-purple-50" },
-            { label: "Medications", value: "2 Pending", icon: Pill, color: "text-green-500", bg: "bg-green-50" },
-          ].map((stat, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
-              className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm"
-            >
-              <div className="flex justify-between items-start mb-4">
-                <div className={`p-3 rounded-xl ${stat.bg}`}>
-                  <stat.icon className={`w-6 h-6 ${stat.color}`} />
-                </div>
-                <span className="text-xs font-medium text-green-600 bg-green-50 px-2 py-1 rounded-full">+2.5%</span>
-              </div>
-              <h3 className="text-2xl font-bold text-slate-900">{stat.value}</h3>
-              <p className="text-sm text-slate-500">{stat.label}</p>
-            </motion.div>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Health Chart */}
-          <div className="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
-            <h3 className="text-lg font-bold text-slate-900 mb-6">Activity Trends</h3>
-            <div className="h-[300px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={healthData}>
-                  <defs>
-                    <linearGradient id="colorSteps" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#3b82f6" stopOpacity={0.8} />
-                      <stop offset="95%" stopColor="#3b82f6" stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
-                  <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fill: '#64748b' }} />
-                  <YAxis axisLine={false} tickLine={false} tick={{ fill: '#64748b' }} />
-                  <Tooltip
-                    contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
-                  />
-                  <Area type="monotone" dataKey="steps" stroke="#3b82f6" fillOpacity={1} fill="url(#colorSteps)" strokeWidth={3} />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
+        {error && (
+          <div className="mb-6 rounded-xl border border-red-200 bg-red-50 text-red-800 p-4 text-sm" role="alert">
+            {error}
           </div>
+        )}
 
-          {/* Upcoming Appointments */}
-          <div className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+          <section className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm" data-testid="upcoming-appointments">
             <h3 className="text-lg font-bold text-slate-900 mb-6">Upcoming Appointments</h3>
-            <div className="space-y-4">
-              {appointments.map((apt) => (
-                <div key={apt.id} className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100">
-                  <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center shrink-0">
-                    <Calendar className="w-5 h-5 text-green-600" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-slate-900">{apt.doctor}</h4>
-                    <p className="text-sm text-slate-500">{apt.specialty}</p>
-                    <div className="flex items-center gap-2 mt-2 text-xs text-slate-600">
-                      <Clock className="w-3 h-3" />
-                      {apt.date}
+            {loading ? (
+              <p className="text-sm text-slate-500">Loading…</p>
+            ) : upcoming.length === 0 ? (
+              <p className="text-sm text-slate-500">
+                No upcoming appointments.{" "}
+                <Link href="/ai-assistant" className="text-green-700 underline">
+                  Describe your symptoms
+                </Link>{" "}
+                or{" "}
+                <Link href="/doctors" className="text-green-700 underline">
+                  find a doctor
+                </Link>
+                .
+              </p>
+            ) : (
+              <div className="space-y-4">
+                {upcoming.map((a, i) => (
+                  <AppointmentRow key={a.id} a={a} index={i}>
+                    <div className="flex gap-2 mt-3">
+                      <Button size="sm" variant="outline" onClick={() => setRescheduling(a)} disabled={busyId === a.id}>
+                        Reschedule
+                      </Button>
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        className="text-red-600 hover:text-red-700"
+                        onClick={() => cancel(a)}
+                        disabled={busyId === a.id}
+                      >
+                        Cancel
+                      </Button>
                     </div>
-                  </div>
-                </div>
-              ))}
-              <Button variant="outline" className="w-full mt-4">View All History</Button>
-            </div>
-          </div>
+                  </AppointmentRow>
+                ))}
+              </div>
+            )}
+          </section>
+
+          <section className="bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+            <h3 className="text-lg font-bold text-slate-900 mb-6">Past Appointments</h3>
+            {loading ? (
+              <p className="text-sm text-slate-500">Loading…</p>
+            ) : past.length === 0 ? (
+              <p className="text-sm text-slate-500">No past appointments.</p>
+            ) : (
+              <div className="space-y-4">
+                {past.map((a, i) => (
+                  <AppointmentRow key={a.id} a={a} index={i} />
+                ))}
+              </div>
+            )}
+          </section>
         </div>
       </div>
+
+      <RescheduleDialog
+        appointment={rescheduling}
+        onClose={() => setRescheduling(null)}
+        onDone={() => {
+          setRescheduling(null)
+          load()
+        }}
+      />
     </div>
+  )
+}
+
+function Detail({ label, children, small }: { label: string; children: React.ReactNode; small?: boolean }) {
+  return (
+    <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm">
+      <p className="text-xs text-slate-500 mb-1">{label}</p>
+      <div className={cn(small ? "text-sm font-medium break-all" : "text-lg font-bold", "text-slate-900")}>{children}</div>
+    </div>
+  )
+}
+
+function AppointmentRow({ a, index, children }: { a: Appointment; index: number; children?: React.ReactNode }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: Math.min(index, 6) * 0.05 }}
+      className="flex items-start gap-4 p-4 rounded-xl bg-slate-50 border border-slate-100"
+      data-testid="appointment"
+    >
+      <div className="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center shrink-0">
+        {a.status === "scheduled" ? (
+          <Calendar className="w-5 h-5 text-green-600" />
+        ) : (
+          <Stethoscope className="w-5 h-5 text-slate-500" />
+        )}
+      </div>
+      <div className="flex-grow">
+        <div className="flex flex-wrap items-center gap-2">
+          <h4 className="font-semibold text-slate-900">
+            {a.doctor ? (
+              <Link href={`/doctor/${encodeURIComponent(a.doctor.id)}`} className="hover:underline">
+                {a.doctor.name}
+              </Link>
+            ) : (
+              "Doctor"
+            )}
+          </h4>
+          <span className={cn("text-xs px-2 py-0.5 rounded-full", STATUS_STYLE[a.status])}>
+            {STATUS_LABEL[a.status] ?? a.status}
+          </span>
+        </div>
+        {a.doctor?.specialty && <p className="text-sm text-slate-500">{a.doctor.specialty}</p>}
+        <div className="flex items-center gap-2 mt-2 text-xs text-slate-600">
+          <Clock className="w-3 h-3" />
+          {formatDateTime(a.slot_start)}
+        </div>
+        {children}
+      </div>
+    </motion.div>
   )
 }
