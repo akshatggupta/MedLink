@@ -24,10 +24,14 @@ DEFAULT_OUT = REPO / "ml/data/raw/medlineplus"
 DEFAULT_MANIFEST = REPO / "ml/data/tables/medlineplus_manifest.json"
 USER_AGENT = "medlink-kb-builder/0.1"
 
-ATTRIBUTION = "Courtesy of MedlinePlus from the National Library of Medicine (MedlinePlus.gov)."
+ATTRIBUTION = (
+    "Courtesy of MedlinePlus from the National Library of Medicine (MedlinePlus.gov)."
+)
 TERMS_URL = "https://medlineplus.gov/about/using/usingcontent/"
 
-_ZIP_RE = re.compile(r'href="(https://medlineplus\.gov/xml/mplus_topics_compressed_(\d{4}-\d{2}-\d{2})\.zip)"')
+_ZIP_RE = re.compile(
+    r'href="(https://medlineplus\.gov/xml/mplus_topics_compressed_(\d{4}-\d{2}-\d{2})\.zip)"'
+)
 
 
 def latest_zip_link(page_html: str) -> tuple[str, str]:
@@ -40,7 +44,7 @@ def latest_zip_link(page_html: str) -> tuple[str, str]:
 
 def _get(url: str) -> bytes:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req, timeout=120) as r:  # noqa: S310 (fixed https URLs)
+    with urllib.request.urlopen(req, timeout=120) as r:
         return r.read()
 
 
@@ -52,7 +56,9 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def fetch(out_dir: Path = DEFAULT_OUT, manifest: Path = DEFAULT_MANIFEST, force: bool = False) -> dict:
+def fetch(
+    out_dir: Path = DEFAULT_OUT, manifest: Path = DEFAULT_MANIFEST, force: bool = False
+) -> dict:
     """Download the newest zip (unless already present) and (re)write the manifest."""
     url, date = latest_zip_link(_get(XML_PAGE).decode("utf-8", "replace"))
     name = url.rsplit("/", 1)[1]
@@ -64,7 +70,9 @@ def fetch(out_dir: Path = DEFAULT_OUT, manifest: Path = DEFAULT_MANIFEST, force:
     return write_manifest(path, url, date, manifest)
 
 
-def write_manifest(path: Path, url: str, date: str, manifest: Path = DEFAULT_MANIFEST) -> dict:
+def write_manifest(
+    path: Path, url: str, date: str, manifest: Path = DEFAULT_MANIFEST
+) -> dict:
     doc = {
         "source": "MedlinePlus Health Topics (compressed XML)",
         "page": XML_PAGE,
@@ -74,7 +82,9 @@ def write_manifest(path: Path, url: str, date: str, manifest: Path = DEFAULT_MAN
         "downloaded": dt.date.today().isoformat(),
         "bytes": path.stat().st_size,
         "sha256": sha256_file(path),
-        "local_path": str(path.relative_to(REPO)) if path.is_relative_to(REPO) else str(path),
+        "local_path": str(path.relative_to(REPO))
+        if path.is_relative_to(REPO)
+        else str(path),
         "licence": (
             "Health topic summaries are U.S. government works (public domain). Encyclopedia, "
             "drug monographs and images are licensed third-party content and are NOT used."
@@ -91,7 +101,9 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
-    ap.add_argument("--force", action="store_true", help="re-download even if the file exists")
+    ap.add_argument(
+        "--force", action="store_true", help="re-download even if the file exists"
+    )
     args = ap.parse_args()
     print(json.dumps(fetch(args.out, args.manifest, args.force), indent=2))
 
