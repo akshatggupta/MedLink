@@ -96,7 +96,27 @@ phrasings per symptom in `ml/data/tables/symptom_aliases.csv`:
 
 The embedding, the max over phrases and τ = 0.70 are unchanged. Only the set of strings standing
 for s_j is wider (`matcher.py` docstring). An AI agent drafted the aliases; no clinician has
-reviewed them. Matcher quality: TBD — filled from `ml/reports/matcher.json`.
+reviewed them. Matcher quality: see the next section and `ml/reports/matcher.json`.
+
+### Per-phrase margin on Eq. 1
+
+Eq. 1 as written sets every symptom whose similarity to any phrase reaches τ. With MiniLM, one
+phrase reaches 0.70 against several related symptoms ("sore throat" → "throat swelling" 0.74),
+which in testing set a false allergic-reaction red flag for a common cold and made the classifier
+over-confident. The shipped matcher keeps τ = 0.70 and adds a margin δ = 0.02: symptom j is kept
+only if some phrase scores it ≥ τ **and** within δ of that phrase's own best score. The result is
+always a subset of Eq. 1's (`SymptomMatcher(..., margin=None)` restores Eq. 1 exactly). δ was
+chosen on the matcher dev set, not on the classifier test split. Effect (`ml/reports/ablation.json`,
+1,000 synthetic complaints): extraction precision 0.33 → 0.77 at unchanged recall 0.998;
+disease top-1 from text 0.32 → 0.66, top-5 0.68 → 0.93.
+
+### Red flags override the specialty (Eq. 3)
+
+Eq. 3 gives s* = h(argmax_d P(d | x)). When a red-flag rule fires, the recommended specialty is
+**Emergency Medicine** instead (self-harm: Psychiatry), and the doctor list follows it. Without
+this, "crushing chest pain and I can't breathe" showed the hospital-now banner but recommended
+Rheumatology, because the classifier's top-1 was Tietze syndrome. Pinned by
+`backend/tests/test_orchestrator_invariants.py` and `test_safety.py`.
 
 ### Token-budget deviation (R4)
 
@@ -108,7 +128,8 @@ stays 3, and each passage keeps at least its first sentence. Only pathological i
 cuts. The index itself is still built at 256/32. The inference server runs this same function
 with BioMedLM's real tokenizer. Each trim increments `medlink_prompt_trimmed_total`.
 Trim rate: TBD — measured from `medlink_prompt_trimmed_total` on a BioMedLM run (none yet).
-Chunk lengths in BioMedLM tokens: TBD — filled from `ml/reports/kb_summary.json`.
+Chunk lengths in BioMedLM tokens (`ml/reports/kb_summary.json`): median 254, mean 228, p95 293,
+max 329 over 2,452 chunks — three full passages alone can exceed 914 tokens, so trimming will occur.
 
 ### Adapter merge (P4b.11)
 

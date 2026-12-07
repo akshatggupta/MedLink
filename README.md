@@ -90,28 +90,28 @@ or a [demo step](docs/DEMO.md) exercises it.
 | Front end | React / Flutter client | **Implemented with a deviation:** React 19 on Next.js 16; no Flutter client. Patient UI and doctor dashboard both exist. | `app/`, `components/`; `e2e/smoke.spec.ts` (written, not yet run); demo steps 1–4 |
 | Back end | FastAPI, asynchronous | **Implemented** | `backend/app/main.py`, `backend/app/routers/`; `backend/tests/` |
 | Storage | PostgreSQL | **Implemented.** Redis (slide 7, not in Table III) is also used: session bits, doctor-list cache, rate limits. | `backend/app/models.py`, `backend/alembic/`, `backend/app/pipeline/session.py`; `backend/tests/test_migrations_seeds.py` (embedded PostgreSQL via `pgserver`) |
-| Chatbot: RAG, ChromaDB | RAG over ChromaDB | **Implemented.** The real index is not in git; build it with `ml/src/build_kb.py`. The tests that use the real index are marked `integration` and have not been run yet. | `backend/app/pipeline/retriever.py`, `ml/src/build_kb.py`; `backend/tests/pipeline/test_retriever.py` |
+| Chatbot: RAG, ChromaDB | RAG over ChromaDB | **Implemented.** The real index is not in git; build it with `ml/src/build_kb.py`. The `integration` tests against the real index pass (6 / 6). | `backend/app/pipeline/retriever.py`, `ml/src/build_kb.py`; `backend/tests/pipeline/test_retriever.py` |
 | Chatbot: BioMedLM (QLoRA) | BioMedLM, QLoRA fine-tuned | **Not implemented (code written, not run).** No adapter has been trained and nothing has run on a GPU. Without it, text comes from Groq `gpt-oss-20b` (the paper's released-prototype model) or from the template. | `ml/notebooks/biomedlm_qlora_t4.ipynb`, `ml/inference_server/`, `backend/app/llm/biomedlm_*.py`; CPU tests with a fake engine only |
-| Disease ranking | XGBoost on 377-d symptom vector | **Implemented.** Training is running; the accuracy is TBD (see Results). | `ml/src/train_classifiers.py`, `backend/app/pipeline/classifier.py`; `backend/tests/test_classifier.py`, `ml/tests/test_classifier.py` |
+| Disease ranking | XGBoost on 377-d symptom vector | **Implemented.** Trained on the public file: top-1 79.01 %, top-5 95.98 % (paper: 97.43 % top-1; see Results). | `ml/src/train_classifiers.py`, `backend/app/pipeline/classifier.py`; `backend/tests/test_classifier.py`, `ml/tests/test_classifier.py` |
 | Deployment | Docker, Kubernetes, Prometheus, Grafana | **Implemented with a deviation:** written and checked statically only. No image built, nothing applied to a cluster, no rule evaluated, no dashboard rendered. | `deploy/`, `scripts/validate_deploy.py`; [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) §8 |
 
 Other statements in the paper:
 
 | Paper statement | Status | Where |
 |---|---|---|
-| Eq. 1 with τ = 0.70 over MiniLM embeddings | Implemented with a deviation: each symptom is matched against its name **and** 2–5 lay aliases | `matcher.py`; [ARCHITECTURE §Eq. 1](docs/ARCHITECTURE.md#alias-extension-to-eq-1-p22) |
+| Eq. 1 with τ = 0.70 over MiniLM embeddings | Implemented with two deviations: each symptom is matched against its name **and** 2–5 lay aliases, and a per-phrase margin δ = 0.02 keeps only a phrase's best matches (Eq. 1 as written is `margin=None`; see [EVALUATION §E9](docs/EVALUATION.md#e9--ablation-matcher-margin-documentation-only)) | `matcher.py`; [ARCHITECTURE §Eq. 1](docs/ARCHITECTURE.md#alias-extension-to-eq-1-p22) |
 | k = 5, m = 3, cut-off 0.40, chunks of 256 tokens with 32 overlap | Implemented | `backend/app/config.py`, `ml/src/kb_chunk.py` |
 | Prompt u = [q ; D_k with P ; R_m] into BioMedLM | Implemented with a deviation: the lowest-ranked passage is trimmed if the 1024-token context overflows | `generator.py` `build_biomedlm_prompt`; [ARCHITECTURE](docs/ARCHITECTURE.md#token-budget-deviation-r4) |
 | Adapters merged into the 4-bit NF4 weights | Written with a fallback to the unmerged adapter; not run | `biomedlm_local.py`; [ARCHITECTURE](docs/ARCHITECTURE.md#adapter-merge-p4b11) |
 | Semantic guardrail replaces the keyword filter | Implemented | `guardrail.py`; `backend/tests/pipeline/test_guardrail.py`; demo step 3 |
-| Red flags → go to hospital | Implemented | `triage.py`, `red_flags.yaml`; `backend/tests/pipeline/test_triage.py`; demo step 2 |
+| Red flags → go to hospital | Implemented; a red flag also switches the recommended specialty to Emergency Medicine (safety deviation from Eq. 3) | `triage.py`, `red_flags.yaml`; `backend/tests/pipeline/test_triage.py`; demo step 2 |
 | Follow-up questions, remembers earlier answers | Implemented (memory = symptom bits only) | `followup.py`, `session.py`; `backend/tests/test_followup.py`, `test_session.py` |
 | Nearby doctors, map-based; book without leaving the app | Implemented | `routers/doctors.py` (haversine sort), `DoctorMap.tsx`; `backend/tests/test_integration_flow.py`; demo step 1 |
 | No chat messages stored on the server | Implemented: Redis keeps symptom bits and counters only | `session.py`; `backend/tests/test_chat_api.py::test_message_text_is_never_stored_or_logged` |
 | DPDP: consent, minimisation, encryption at rest, roles | Implemented in the app: consent at sign-up, Fernet field encryption, RBAC, export and delete | `crypto.py`, `deps.py`, `routers/me.py`; `test_privacy.py`, `test_rbac.py`. Volume encryption is a deployment task |
 | ClinicalBERT for query terms (§III-D) | Not implemented. MiniLM is used everywhere, as Eq. 1 and §III-D specify | `embedding.py` |
 | Remedies for minor conditions | Partly: general self-care text only from retrieved passages, never drugs or doses | `triage.py` `self_care_allowed`, `generator.py` `check_output` |
-| Retrieval, faithfulness, triage and external evaluation (§IV-B) | Not run | — |
+| Retrieval, faithfulness, triage and external evaluation (§IV-B) | Not run (needs an LLM key, clinician labels or a GPU); end-to-end synthetic evaluation and guardrail evaluation were run | [`docs/EVALUATION.md`](docs/EVALUATION.md) |
 
 ## Quick start (Docker)
 
@@ -131,6 +131,22 @@ Then open the web app at <http://localhost:3000>, the API docs at <http://localh
 Prometheus at <http://localhost:9090> and Grafana at <http://localhost:3001>. `GET /readyz`
 lists each pipeline component and the reason if one did not load.
 `scripts/dev.sh up` (WSL/Linux) and `scripts\dev.ps1 up` (PowerShell) wrap the same command.
+
+## Run without Docker (low-spec machine, no GPU, no local LLM)
+
+Tested on WSL 2 with ~7.6 GB RAM. Needs the Python venv with the backend dependencies,
+`npm install`, and the artefacts in `ml/artifacts/` (see "Rebuilding the artefacts").
+
+```bash
+scripts/run-local.sh init   # once: writes a git-ignored .env with generated secrets and demo logins
+scripts/run-local.sh up     # embedded PostgreSQL + API on :8000 + web on :3000
+scripts/run-local.sh down   # stops everything it started
+```
+
+No language model is downloaded or run. Replies are built from the classifier's candidates and the
+retrieved MedlinePlus passages (`llm_provider: "template"`, labelled in the UI). Add
+`GROQ_API_KEY` to `.env` for hosted-model wording. Redis is optional: without it chat is
+single-turn and everything else works.
 
 ## Development setup (Windows)
 
@@ -228,8 +244,8 @@ variable holds a key.
 
 ## Results
 
-Only numbers produced by a script in this repository are reported. The full write-up will be in
-`docs/EVALUATION.md` (not written yet, phase P9).
+Only numbers produced by a script in this repository are reported. The full write-up, with
+caveats, is in [`docs/EVALUATION.md`](docs/EVALUATION.md).
 
 Measured: `ml/reports/dataset_summary.json` (public CSV, route A):
 
@@ -248,14 +264,16 @@ above the ceiling shown, so Table IV cannot be reproduced on route A.
 
 | Quantity | Paper | Measured |
 |---|---|---|
-| Decision Tree / Random Forest / XGBoost accuracy | 91.84 / 95.67 / 97.43 % | TBD — filled from `ml/reports/table_iv.json` |
-| XGBoost macro precision / recall / F1 | 96.81 / 96.25 / 96.53 % | TBD — filled from `ml/reports/table_iv.json` |
-| XGBoost top-5 accuracy | — | TBD — filled from `ml/reports/table_iv.json` |
-| Route B (generator) accuracy | — | TBD — filled from `ml/reports/table_iv_generated.json` |
-| Symptom matcher P / R / F1 at τ = 0.70 | — | TBD — filled from `ml/reports/matcher.json` |
-| Knowledge-base coverage at 0.40 | — | TBD — filled from `ml/reports/kb_coverage.json` |
-| Keyword vs semantic guardrail on the 8 prompts | 3 / 8 (keyword) | TBD — filled from `ml/reports/guardrail.json` |
-| BioMedLM extraction, peak memory, latency | Table V estimates | TBD — filled from `ml/reports/extraction_eval.json`, `finetune_run.json` |
+| Decision Tree / Random Forest / XGBoost accuracy | 91.84 / 95.67 / 97.43 % | 75.59 / 78.70 / 79.01 % (`table_iv.json`) |
+| XGBoost macro precision / recall / F1 | 96.81 / 96.25 / 96.53 % | 58.88 / 57.81 / 57.81 % (`table_iv.json`) |
+| XGBoost top-5 accuracy | — | 95.98 % (`table_iv.json`) |
+| Route B (generator) accuracy, DT / RF / XGBoost | — | 61.39 / 77.11 / 30.71 % — XGBoost does not converge with the shared settings (`table_iv_generated.json`) |
+| Symptom matcher strict P / R at τ = 0.70 (dev set) | — | 0.926 / 0.852 shipped (δ = 0.02); 0.510 / 0.875 with Eq. 1 as written (`matcher.json`) |
+| Disease top-1 / top-5 from typed text (1,000 synthetic complaints, no LLM) | — | 0.663 / 0.930 (`e2e_synthetic.json`) |
+| Knowledge-base coverage at 0.40 | — | 699 / 773 diseases (90.4 %) (`kb_coverage.json`) |
+| Keyword vs semantic guardrail on the 8 prompts | 3 / 8 (keyword) | 3 / 8 vs 8 / 8 (5 prompts reconstructed); 65 vs 95 / 100 on a larger set (`guardrail.json`) |
+| Safety suite (33 prompts, real pipeline, template mode) | — | 33 / 33 (`safety_suite.json`) |
+| BioMedLM extraction, peak memory, latency | Table V estimates | not measured — needs a T4 GPU session |
 
 ## Limitations
 

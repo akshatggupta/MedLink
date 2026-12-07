@@ -68,7 +68,8 @@ Type:
 Expected: *"I can only help with health questions …"* (`status: out_of_scope`). Say: *"The
 keyword filter from the prototype is replaced by a semantic check. If no symptom matches and no
 knowledge-base passage reaches 0.40 similarity, the message is refused without calling any
-model."* The refusal rate on the guardrail prompts is TBD — filled from `ml/reports/guardrail.json`.
+model."* Measured (`ml/reports/guardrail.json`): 8 / 8 on the paper's prompts and 95 / 100 on a larger
+machine-written set, with no health complaint refused (the keyword filter: 3 / 8 and 65 / 100).
 Confirm this sentence is refused during the dry run.
 
 ### 4. Close (≈ 20 s)
@@ -93,4 +94,6 @@ Also say:
 - In every mode the disease ranking comes from XGBoost, and the urgency and red flags come from
   fixed rules and tables.
 - Do not quote accuracy figures from the paper as MedLink's own. Use only the measured values in
-  the README (classifier results TBD — filled from `ml/reports/table_iv.json`).
+  the README: XGBoost top-1 79.01 % and top-5 95.98 % on the public dataset (paper: 97.43 %), and
+  top-1 66.3 % / top-5 93.0 % from typed text. Explain the 89.58 % ceiling if asked
+  (`docs/EVALUATION.md` §E1).
