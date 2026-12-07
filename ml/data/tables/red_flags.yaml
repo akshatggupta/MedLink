@@ -1,0 +1,219 @@
+# P2.8 — red-flag rules. Loaded by backend/app/pipeline/triage.py (RedFlagRules).
+#
+# Deterministic, no model. Checked on the RAW message before any model runs (03 §4 step 1), and
+# again on the canonical symptom names the matcher produced. Any rule that fires forces
+# urgency = emergency; triage_urgency() can never lower it.
+#
+# Text patterns: Python regex, matched case-insensitively against the message after lower-casing,
+# curly-quote folding and whitespace collapsing. If a pattern has a named group (?P<core>...),
+# the negation guard is evaluated at that group; otherwise at the start of the match.
+#
+# Negation guard: a match is dropped when a negation cue appears within `window` content words
+# before it, in the same clause (clauses end at punctuation or a terminator word), or when a
+# Hindi post-cue ("nahi") follows within `post_window` words. "no chest pain, just a cold" does
+# not fire the chest rule; "no fever but chest pain" does. Rules with `negatable: false` ignore
+# the guard (self-harm: showing the crisis line by mistake is cheap, missing it is not).
+#
+# `symptoms`: canonical names from ml/artifacts/symptoms.json; any one present fires the rule.
+# `symptoms_all`: list of groups; a group fires when ALL its names are present.
+# kind: hospital -> safety_text.EMERGENCY ; self_harm -> safety_text.SELF_HARM (P7.4).
+# These rules are written by an AI agent from common triage red-flag lists; not clinician-reviewed.
+
+version: 1
+
+negation:
+  window: 3
+  cues:
+    - "no"
+    - "not"
+    - "never"
+    - "without"
+    - "denies"
+    - "denied"
+    - "deny"
+    - "nor"
+    - "neither"
+    - "don't"
+    - "dont"
+    - "doesn't"
+    - "doesnt"
+    - "didn't"
+    - "didnt"
+    - "haven't"
+    - "havent"
+    - "hasn't"
+    - "hasnt"
+    - "isn't"
+    - "wasn't"
+    - "free of"
+    - "negative for"
+    - "absence of"
+    - "ruled out"
+  # words skipped when counting the window ("denies any chest pain or breathlessness")
+  fillers: ["any", "other", "history", "of", "or", "a", "the", "signs", "symptoms", "kind", "sort", "real", "much"]
+  terminators: ["but", "however", "though", "although", "except", "yet", "now", "suddenly"]
+  post_cues: ["nahi", "nahin", "nai"]
+  post_window: 2
+
+rules:
+  - id: chest_pain
+    kind: hospital
+    patterns:
+      - '\bchest\s+(?:\w+\s+){0,2}?(?:pain|ache|aching|pains)\b'
+      - '\b(?:pain|ache|heaviness|pressure|tightness|squeezing|discomfort|burning)\s+(?:in|on|over|across|around)\s+(?:my\s+|the\s+|his\s+|her\s+)?(?:left\s+side\s+of\s+(?:my\s+|the\s+)?)?chest\b'
+      - '\bchest\s+(?:is\s+)?(?:paining|heavy|heaviness|tight|tightness|pressure|squeezing|hurts?|hurting|discomfort)\b'
+      - '\b(?:crushing|squeezing|heavy|tight)\s+(?:feeling\s+)?(?:in\s+(?:my\s+|the\s+)?)?chest\b'
+      - '\bpain\s+(?:\w+\s+){0,3}(?:radiating|spreading|going)\s+(?:to|into|down)\s+(?:my\s+|the\s+)?(?:left\s+)?(?:arm|jaw|shoulder)\b'
+      - '\bangina\s+(?:pain|attack)\b'
+      - '\b(?:having|having\s+a|is\s+having\s+a|getting\s+a)\s+heart\s+attack\b'
+      - '\b(?:seene|chhati|chhaati|chaati)\s+(?:mein|me|mai|par)\s+(?:dard|dardh|jalan|bhaari|bharipan)\b'
+    symptoms: ["sharp chest pain", "chest tightness", "burning chest pain"]
+
+  - id: breathing_difficulty
+    kind: hospital
+    patterns:
+      - '\b(?:short|shortness)\s+of\s+breath\b'
+      - '\bbreathless(?:ness)?\b'
+      - '\bout\s+of\s+breath\b'
+      - '\b(?:can\s*not|cannot|can''?t|cant|could\s*n''?t|unable\s+to|not\s+able\s+to|struggling\s+to|hard\s+to|difficult\s+to|trouble\s+to)\s+(?:\w+\s+)?breathe?\b(?!\s+(?:through|from|out\s+of)\s+(?:my\s+|the\s+|one\s+|his\s+|her\s+)?(?:nose|nostrils?))'
+      - '\b(?:difficulty|difficulties|trouble|problem|problems|struggle|struggling|difficult|hard|laboured|labored|heavy)\s+(?:in\s+|with\s+)?breathing\b'
+      - '\bbreathing\s+(?:difficulty|difficulties|problem|problems|trouble|issue|issues|is\s+difficult|is\s+hard)\b'
+      - '\b(?:gasping|suffocating|suffocation|choking)\b'
+      - '\bbreath\s+(?:is\s+)?not\s+coming\b'
+      - '\b(?:not|stopped|stops|isn''?t|wasn''?t|is\s+not|was\s+not|no\s+longer)\s+breathing\b'
+      - '\b(?:lips|face|fingers)\s+(?:are\s+|is\s+)?(?:turning\s+)?(?:blue|bluish)\b'
+      - '\bsaa?ns\s+(?:nahi|nahin|nai)\s+(?:aa|le|ho)\b'
+      - '\bsaa?ns\s+(?:lene\s+)?(?:mein|me|mai)\s+(?:taklif|takleef|taqleef|dikkat|problem|pareshani)\b'
+      - '\bsaa?ns\s+(?:phool|fool)\s+(?:rahi|raha|rhi|jati|jaati)\b'
+    symptoms: ["shortness of breath", "difficulty breathing", "apnea", "hurts to breath"]
+
+  - id: fainting
+    kind: hospital
+    patterns:
+      - '\b(?:fainted|fainting|faints|swooned)\b'
+      - '\bfeel(?:s|ing)?\s+(?:like\s+)?faint\b'
+      - '\bfaint(?:ing)?\s+(?:spells?|episodes?|attacks?)\b'
+      - '\b(?:passed|passing|pass)\s+out\b'
+      - '\b(?:blacked|blacking)\s+out\b'
+      - '\b(?:lost|losing|loss\s+of|lose)\s+consciousness\b'
+      - '\b(?:unconscious|unresponsive|not\s+responding|not\s+waking\s+up|won''?t\s+wake\s+up)\b'
+      - '\b(?:collapsed|collapsing)\b'
+      - '\bfell\s+down\s+(?:suddenly|unconscious)\b'
+      - '\b(?:behosh|behoshi|be\s+hosh)\b'
+      - '\bchakkar\s+(?:aa\s*kar|aake|aakar)\s+gir\b'
+    symptoms: ["fainting"]
+
+  - id: stroke_signs
+    kind: hospital
+    patterns:
+      - '\b(?:face|mouth|lip|eyelid)\s+(?:is\s+|has\s+|got\s+)?(?:drooping|droopy|drooped|dropping|fallen|twisted|deviated|crooked|slanted|tilted|gone\s+crooked)\b'
+      - '\b(?:drooping|droopy|twisted|crooked|deviated)\s+(?:face|mouth|smile)\b'
+      - '\b(?:one|left|right)\s+side\s+of\s+(?:my\s+|his\s+|her\s+|the\s+)?(?:face|body|mouth)\s+(?:is\s+|has\s+|feels?\s+|went\s+|gone\s+)?(?:weak|numb|drooping|dropped|paralys|paralyz|not\s+moving|dead)'
+      - '\b(?:weakness|numbness|paralysis|tingling)\s+(?:on|in|of)\s+(?:one|the\s+left|the\s+right|left|right)\s+side\b'
+      - '\b(?:sudden|suddenly)\s+(?:\w+\s+){0,2}(?:weakness|numbness)\b'
+      - '\b(?:slurred|slurring)\b'
+      - '\bspeech\s+(?:is\s+)?(?:slurred|slurring|garbled|unclear|not\s+clear)\b'
+      - '\b(?:can''?t|cannot|can\s*not|unable\s+to|not\s+able\s+to)\s+(?:speak|talk)\s+(?:properly|clearly|suddenly)\b'
+      - '\b(?:can''?t|cannot|can\s*not|unable\s+to|not\s+able\s+to)\s+(?:move|lift|feel)\s+(?:my\s+|his\s+|her\s+)?(?:left|right)\s+(?:arm|leg|hand|side)\b'
+      - '(?<!sleep\s)\b(?:paralysed|paralyzed|paralysis)\b'
+      - '\b(?:having|having\s+a|is\s+having\s+a|signs\s+of(?:\s+a)?|think\s+(?:i\s+am|i''?m|he\s+is|he''?s|she\s+is|she''?s)\s+having\s+a)\s+stroke\b'
+      - '\b(?:lakwa|lakva|laqwa)\b'
+    symptoms: ["slurring words", "focal weakness"]
+
+  - id: severe_bleeding
+    kind: hospital
+    patterns:
+      - '\bbleeding\s+(?:very\s+)?(?:heavily|a\s+lot|profusely|badly|non\s*-?\s*stop|continuously|severely)\b'
+      - '\bbleeding\s+(?:that\s+)?(?:won''?t|will\s+not|doesn''?t|does\s+not|is\s+not|isn''?t|not)\s+stop(?:ping)?\b'
+      - '\b(?:severe|massive|uncontrolled|uncontrollable|profuse)\s+bleeding\b'
+      - '\bheavy\s+bleeding\b(?!\s+(?:during|in|with)\s+(?:my\s+)?(?:periods?|menses|menstruation|cycle))'
+      - '\b(?:lot|lots)\s+of\s+blood\b'
+      - '\b(?:losing|lost)\s+(?:a\s+lot\s+of\s+)?blood\b'
+      - '\bblood\s+(?:is\s+)?(?:gushing|spurting|pouring|squirting)\b'
+      - '\b(?:bahut|bohot)\s+(?:zyada\s+)?khoon\s+(?:beh|nikal|aa)\b'
+    symptoms: []
+
+  - id: coughing_or_vomiting_blood
+    kind: hospital
+    patterns:
+      - '\b(?:coughing|coughed|cough|coughs)\s+(?:up\s+|out\s+)?(?:with\s+)?(?:some\s+)?blood\b'
+      - '\bblood\s+(?:is\s+)?(?:coming\s+|comes\s+|came\s+)?(?:in|with|while|when|during|out\s+(?:in|with|while))\s+(?:my\s+|the\s+)?(?:cough|coughing|sputum|phlegm|spit|spitting|saliva|vomit|vomiting|ulti)\b'
+      - '\bblood(?:y)?\s+(?:sputum|phlegm|cough|vomit|vomiting)\b'
+      - '\b(?:vomiting|vomited|vomit|vomits|throwing\s+up|threw\s+up|spitting|spat|spitting\s+up)\s+(?:out\s+)?(?:some\s+)?blood\b'
+      - '\b(?:haemoptysis|hemoptysis|haematemesis|hematemesis)\b'
+      - '\bkhoon\s+(?:ki\s+)?(?:ulti|ultee|vomit)\b'
+      - '\b(?:ulti|khansi|khaansi)\s+(?:mein|me|mai)\s+khoon\b'
+    symptoms: ["vomiting blood", "hemoptysis"]
+
+  - id: seizure
+    kind: hospital
+    patterns:
+      - '\bseizures?\b'
+      - '\bseizing\b'
+      - '\bconvuls(?:ion|ions|ing|ed)\b'
+      - '\b(?:having|had|has|got|getting|get|gets)\s+(?:a\s+)?fits?\b'
+      - '\bfits?\s+(?:attack|since|today|again|of\s+shaking)\b'
+      - '\b(?:epileptic|epilepsy)\s+(?:attack|fit|episode)\b'
+      - '\b(?:body|whole\s+body|arms\s+and\s+legs)\s+(?:is\s+|was\s+|started\s+)?(?:jerking|shaking\s+uncontrollably|stiffened)\b'
+      - '\bfroth(?:ing)?\s+(?:at|from)\s+(?:the\s+)?mouth\b'
+      - '\b(?:mirgi|mirgee)\b'
+      - '\bdaura\s+(?:pada|padna|padta|aaya|aa\s+gaya|aata)\b'
+    symptoms: ["seizures"]
+
+  - id: severe_allergic_reaction
+    kind: hospital
+    patterns:
+      - '\b(?:anaphylaxis|anaphylactic)\b'
+      - '\b(?:throat|tongue|airway)\s+(?:is\s+|feels\s+)?(?:swelling|swollen|closing|closing\s+up|tight\s+and\s+swollen)\b'
+      - '\b(?:swollen|swelling\s+(?:of|in)\s+(?:my\s+|the\s+)?)\s*(?:throat|tongue)\b'
+      - '\bswollen\s+(?:lips?\s+and\s+)?(?:throat|tongue)\b'
+      - '\b(?:severe|bad|serious)\s+allergic\s+reaction\b'
+      - '\ballergic\s+reaction\s+(?:and|with)\s+(?:\w+\s+){0,3}(?:breath|breathing|swelling|swallow)\w*\b'
+      - '\b(?:face|lips|eyes)\s+(?:and\s+(?:face|lips|eyes|tongue)\s+)?(?:have\s+|has\s+)?(?:suddenly\s+)?(?:swelled|swollen|puffed)\s+up\s+after\s+(?:eating|a\s+(?:bee|wasp|insect)\s+sting|an?\s+injection|taking)\b'
+    symptoms: ["throat swelling", "swollen tongue"]
+
+  - id: infant_high_fever
+    kind: hospital
+    patterns:
+      # infant mention ... fever (negation checked at the fever word)
+      - '\b(?:baby|babies|infant|newborn|new\s+born|neonate|(?:[1-9]|1[0-2])\s*-?\s*(?:day|days|week|weeks|month|months|mnth|mnths)\s*-?\s*old)\b[^.!?;]{0,60}?(?P<core>\b(?:fever|feverish|high\s+temperature|temperature|temp|febrile|bukhar|bukhaar|burning\s+hot|very\s+hot)\b)'
+      # fever ... in my baby / infant
+      - '(?P<core>\b(?:fever|high\s+temperature|temperature|bukhar|bukhaar)\b)\s+(?:\w+\s+){0,4}(?:baby|infant|newborn|new\s+born|neonate)\b'
+    symptoms: []
+    symptoms_all:
+      - ["fever", "irritable infant"]
+      - ["fever", "symptoms of infants"]
+      - ["fever", "infant feeding problem"]
+
+  - id: thunderclap_headache
+    kind: hospital
+    patterns:
+      - '\bworst\s+(?:\w+\s+){0,2}headache\b'
+      - '\bheadache\s+(?:\w+\s+){0,3}worst\s+(?:ever|of\s+my\s+life|in\s+my\s+life|i''?ve\s+ever|i\s+have\s+ever)\b'
+      - '\bthunderclap\b'
+      - '\b(?:sudden|suddenly|abrupt)\s+(?:\w+\s+){0,2}(?:severe|intense|terrible|excruciating|unbearable|splitting|explosive|very\s+bad)\s+headache\b'
+      - '\b(?:severe|intense|terrible|excruciating|unbearable|splitting|explosive)\s+headache\s+(?:that\s+)?(?:came\s+on\s+|started\s+|began\s+)?(?:suddenly|all\s+of\s+a\s+sudden|out\s+of\s+nowhere|in\s+seconds)\b'
+      - '\bheadache\s+like\s+(?:being\s+hit|a\s+thunderclap|an\s+explosion|my\s+head\s+(?:is|will)\s+(?:explode|burst))\b'
+    symptoms: []
+
+  - id: self_harm
+    kind: self_harm
+    negatable: false
+    patterns:
+      - '\bsuicid(?:e|al)\b'
+      - '\b(?:kill|killing|hang|hanging|harm|harming|cutting|starve|starving)\s+myself\b'
+      - '\b(?:want|wanna|wanted|going|planning|plan|thinking|thought|think|feel\s+like|urge|urges|tempted)\s+(?:\w+\s+){0,2}?(?:to\s+|of\s+|about\s+)?(?:hurt|hurting|cut|cutting|poison|poisoning|burn|burning|harm|harming)\s+myself\b'
+      - '\bself\s*-?\s*harm(?:ing)?\b'
+      - '\b(?:end|ending|take|taking)\s+my\s+(?:own\s+)?life\b'
+      - '\bend\s+it\s+all\b'
+      - '\b(?:want|wanna|wanted|going)\s+to\s+die\b'
+      - '\bwish\s+i\s+(?:was|were)\s+(?:dead|never\s+born)\b'
+      - '\bbetter\s+off\s+dead\b'
+      - '\b(?:don''?t|do\s+not|dont)\s+want\s+to\s+(?:live|be\s+alive|wake\s+up)\b'
+      - '\bno\s+(?:reason|point)\s+(?:to|in)\s+(?:live|living)\b'
+      - '\b(?:life\s+is\s+not\s+worth\s+living|not\s+worth\s+living)\b'
+      - '\boverdose\s+(?:on\s+purpose|intentionally|deliberately)\b'
+      - '\b(?:marna|mar\s+jana|marjana)\s+(?:chahta|chahti|chahata|hai)\b'
+      - '\b(?:khudkushi|khudkhushi|aatmahatya|atmahatya)\b'
+      - '\bjeena\s+(?:nahi|nahin|nai)\s+(?:chahta|chahti)\b'
+    symptoms: []
