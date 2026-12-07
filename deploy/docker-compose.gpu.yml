@@ -1,0 +1,56 @@
+# GPU overlay (P4b.13): serves BioMedLM (4-bit NF4 + QLoRA adapter) and points the api at it.
+# UNTESTED: needs an NVIDIA GPU host with the NVIDIA Container Toolkit; the dev machine has none.
+#
+#   docker compose -f deploy/docker-compose.yml -f deploy/docker-compose.gpu.yml up --build
+#
+# Needs in ../.env: BIOMEDLM_TOKEN (shared secret, long random string). GROQ_API_KEY is optional
+# and, when present, is the fallback if BioMedLM fails or times out (15 s).
+# Needs on disk: ml/artifacts/biomedlm_lora/ (adapter_config.json + adapter_model.safetensors,
+# the Kaggle notebook output). The base model is downloaded into the hf-cache volume on first start.
+# Licence (risk R3): research/evaluation only - do not expose this stack publicly with BioMedLM
+# without the owner's go-ahead.
+#
+# The api reaches the server over the private compose network as http://llm:8001 (allowed by
+# biomedlm_remote.py for single-label in-network hosts); the server port is bound to localhost
+# only. Across hosts use https:// with TLS termination in front of the server.
+
+services:
+  llm:
+    image: medlink/biomedlm:local
+    build:
+      context: ..
+      dockerfile: ml/inference_server/Dockerfile
+    restart: unless-stopped
+    environment:
+      BIOMEDLM_TOKEN: ${BIOMEDLM_TOKEN:?set BIOMEDLM_TOKEN in .env}
+      BIOMEDLM_BASE: ${BIOMEDLM_BASE:-stanford-crfm/BioMedLM}
+      BIOMEDLM_ADAPTER_DIR: /models/biomedlm_lora
+      BIOMEDLM_MERGE: ${BIOMEDLM_MERGE:-1}
+      HF_HOME: /hf
+    volumes:
+      - type: bind
+        source: ../ml/artifacts/biomedlm_lora
+        target: /models/biomedlm_lora
+        read_only: true
+      - hf-cache:/hf
+    ports:
+      - "127.0.0.1:8001:8001"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  api:
+    environment:
+      LLM_PROVIDER: biomedlm_remote
+      BIOMEDLM_URL: http://llm:8001
+      BIOMEDLM_TOKEN: ${BIOMEDLM_TOKEN:?set BIOMEDLM_TOKEN in .env}
+    depends_on:
+      llm:
+        condition: service_healthy
+
+volumes:
+  hf-cache:
