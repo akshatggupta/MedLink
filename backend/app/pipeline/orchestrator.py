@@ -542,8 +542,13 @@ class Orchestrator:
             row = self._specialty_row(preds[0].disease)
             specialty = row.specialty if row else DEFAULT_SPECIALTY
             urgency = self._urgency(red, row)
+            # Safety deviation from Eq. 3 (documented in docs/ARCHITECTURE.md): when a red flag
+            # fired, the recommendation follows the red flag, not h(top1). Crushing chest pain
+            # must point to emergency care even if the classifier's top-1 is a rib condition.
             if red.level is not None and red.kind == "self_harm":
                 specialty = SELF_HARM_SPECIALTY
+            elif red.level is not None:
+                specialty = EMERGENCY_SPECIALTY
 
         # 9 — follow-up question
         follow = None

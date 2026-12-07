@@ -90,6 +90,8 @@ async def test_red_flag_forces_emergency_whatever_the_model_says(settings, model
     assert res.urgency == "emergency"
     assert res.reply.startswith(EMERGENCY)
     assert res.reply.rstrip().endswith(DISCLAIMER)
+    # the recommendation follows the red flag, not h(top1) (a rib/cold specialty would be unsafe)
+    assert res.specialty == "Emergency Medicine"
 
 
 async def test_red_flag_survives_out_of_scope_path(settings, model_path):
