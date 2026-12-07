@@ -196,7 +196,7 @@ Prometheus scrapes `api:8000/metrics` every 15 s as `job="medlink-api"`.
 `http_request_duration_seconds` are `(0.1, 0.5, 1)`. With them the computed p95 can never go above 1 s,
 so the 11 s alert can never fire and the latency panels saturate at 1 s. The api must call
 `Instrumentator(...).instrument(app, latency_lowr_buckets=(0.1, 0.25, 0.5, 1, 2, 3, 5, 8, 11, 15, 20, 30, 60))`.
-At the time of writing `backend/app/main.py` uses the default (reported to the backend owner).
+`backend/app/main.py` now passes these buckets (`_instrument`).
 
 ### 4.2 Alerts (`deploy/prometheus/alerts.yml`)
 

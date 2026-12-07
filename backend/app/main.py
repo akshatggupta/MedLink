@@ -53,7 +53,8 @@ def _instrument(app: FastAPI) -> None:
             excluded_handlers=["/metrics", "/api/v1/metrics", "/healthz", "/api/v1/healthz"],
         )
         before = list(app.user_middleware)
-        _INSTRUMENTATOR.instrument(app)
+        # bucket edges around 11 s so the HighChatLatency alert (deploy/prometheus/alerts.yml) can fire
+        _INSTRUMENTATOR.instrument(app, latency_lowr_buckets=(0.1, 0.25, 0.5, 1, 2, 3, 5, 8, 11, 15, 20, 30, 60))
         # Remember the middleware entry instrument() added so later apps (tests build many)
         # reuse it instead of registering the same Prometheus metrics twice.
         _INSTRUMENTATOR_MIDDLEWARE[:] = [m for m in app.user_middleware if m not in before]
