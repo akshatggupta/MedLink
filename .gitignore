@@ -41,3 +41,7 @@ ml/artifacts/*
 !ml/artifacts/diseases.json
 backend/chroma/
 .pgdata/
+
+# deployment secrets (P8)
+deploy/k8s/secrets.yaml
+*.pem
