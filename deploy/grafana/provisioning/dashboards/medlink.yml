@@ -1,0 +1,13 @@
+# Dashboard provider (P8.10): loads every JSON in /var/lib/grafana/dashboards
+# (bind-mounted from deploy/grafana/dashboards by docker-compose).
+apiVersion: 1
+providers:
+  - name: medlink
+    folder: MedLink
+    type: file
+    disableDeletion: true
+    allowUiUpdates: false
+    updateIntervalSeconds: 30
+    options:
+      path: /var/lib/grafana/dashboards
+      foldersFromFilesStructure: false
