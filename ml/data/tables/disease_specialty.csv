@@ -1,0 +1,774 @@
+disease,specialty,urgency,self_care_ok,reviewed
+abdominal aortic aneurysm,General Surgery,emergency,false,agent_second_pass
+abdominal hernia,General Surgery,routine,false,draft
+abscess of nose,ENT,urgent,false,draft
+abscess of the lung,Pulmonology,urgent,false,draft
+abscess of the pharynx,ENT,urgent,false,draft
+acanthosis nigricans,Dermatology,routine,false,draft
+acariasis,Dermatology,routine,false,draft
+achalasia,Gastroenterology,routine,false,draft
+acne,Dermatology,routine,false,draft
+actinic keratosis,Dermatology,routine,false,draft
+acute bronchiolitis,Pediatrics,urgent,false,draft
+acute bronchitis,General Physician,routine,false,draft
+acute bronchospasm,Pulmonology,emergency,false,agent_second_pass
+acute fatty liver of pregnancy (aflp),Gynecology & Obstetrics,emergency,false,agent_second_pass
+acute glaucoma,Ophthalmology,emergency,false,agent_second_pass
+acute kidney injury,Nephrology,urgent,false,agent_second_pass
+acute otitis media,ENT,routine,false,agent_second_pass
+acute pancreatitis,Gastroenterology,emergency,false,agent_second_pass
+acute respiratory distress syndrome (ards),Pulmonology,emergency,false,agent_second_pass
+acute sinusitis,ENT,self_care,true,draft
+acute stress reaction,Psychiatry,routine,false,draft
+adhesive capsulitis of the shoulder,Orthopedics,routine,false,draft
+adjustment reaction,Psychiatry,routine,false,draft
+adrenal adenoma,Endocrinology,routine,false,draft
+adrenal cancer,Oncology,urgent,false,draft
+alcohol abuse,Psychiatry,routine,false,draft
+alcohol intoxication,Emergency Medicine,urgent,false,draft
+alcohol withdrawal,General Physician,urgent,false,draft
+alcoholic liver disease,Gastroenterology,routine,false,draft
+allergy,Allergy & Immunology,routine,false,draft
+allergy to animals,Allergy & Immunology,routine,false,draft
+alopecia,Dermatology,routine,false,agent_second_pass
+alzheimer disease,Neurology,routine,false,draft
+amblyopia,Ophthalmology,routine,false,draft
+amyloidosis,Hematology,routine,false,draft
+amyotrophic lateral sclerosis (als),Neurology,routine,false,agent_second_pass
+anal fissure,General Surgery,routine,false,draft
+anal fistula,General Surgery,routine,false,draft
+anemia,Hematology,routine,false,draft
+anemia due to chronic kidney disease,Nephrology,routine,false,draft
+anemia due to malignancy,Oncology,routine,false,draft
+anemia of chronic disease,Hematology,routine,false,draft
+angina,Cardiology,urgent,false,draft
+ankylosing spondylitis,Rheumatology,routine,false,draft
+anxiety,Psychiatry,routine,false,draft
+aortic valve disease,Cardiology,routine,false,draft
+aphakia,Ophthalmology,routine,false,draft
+aphthous ulcer,Dentistry,self_care,true,draft
+aplastic anemia,Hematology,urgent,false,draft
+appendicitis,General Surgery,emergency,false,agent_second_pass
+arrhythmia,Cardiology,urgent,false,draft
+arthritis of the hip,Orthopedics,routine,false,draft
+ascending cholangitis,Gastroenterology,emergency,false,agent_second_pass
+asperger syndrome,Psychiatry,routine,false,draft
+aspergillosis,Pulmonology,routine,false,draft
+asthma,Pulmonology,routine,false,draft
+astigmatism,Ophthalmology,routine,false,draft
+atelectasis,Pulmonology,urgent,false,draft
+athlete's foot,Dermatology,routine,false,draft
+atonic bladder,Urology,routine,false,draft
+atrial fibrillation,Cardiology,urgent,false,draft
+atrial flutter,Cardiology,urgent,false,draft
+atrophic skin condition,Dermatology,routine,false,draft
+atrophic vaginitis,Gynecology & Obstetrics,routine,false,agent_second_pass
+atrophy of the corpus cavernosum,Urology,routine,false,draft
+attention deficit hyperactivity disorder (adhd),Psychiatry,routine,false,draft
+autism,Pediatrics,routine,false,draft
+autonomic nervous system disorder,Neurology,routine,false,draft
+avascular necrosis,Orthopedics,routine,false,draft
+balanitis,Urology,routine,false,draft
+bell palsy,Neurology,urgent,false,draft
+benign kidney cyst,Nephrology,routine,false,draft
+benign paroxysmal positional vertical (bppv),ENT,routine,false,agent_second_pass
+benign prostatic hyperplasia (bph),Urology,routine,false,draft
+benign vaginal discharge (leukorrhea),Gynecology & Obstetrics,self_care,true,draft
+bipolar disorder,Psychiatry,routine,false,draft
+birth trauma,Pediatrics,urgent,false,draft
+bladder cancer,Oncology,urgent,false,draft
+bladder disorder,Urology,routine,false,draft
+bladder obstruction,Urology,urgent,false,draft
+blepharitis,Ophthalmology,self_care,true,draft
+blepharospasm,Ophthalmology,routine,false,draft
+bone cancer,Oncology,urgent,false,draft
+bone disorder,Orthopedics,routine,false,draft
+bone spur of the calcaneous,Orthopedics,routine,false,draft
+brachial neuritis,Neurology,routine,false,draft
+brain cancer,Oncology,urgent,false,draft
+breast cancer,Oncology,urgent,false,draft
+breast cyst,Gynecology & Obstetrics,routine,false,draft
+breast infection (mastitis),Gynecology & Obstetrics,urgent,false,draft
+broken tooth,Dentistry,routine,false,draft
+bunion,Orthopedics,routine,false,agent_second_pass
+burn,Emergency Medicine,urgent,false,agent_second_pass
+bursitis,Orthopedics,routine,false,agent_second_pass
+callus,Dermatology,self_care,true,draft
+carbon monoxide poisoning,Emergency Medicine,emergency,false,agent_second_pass
+carcinoid syndrome,Oncology,routine,false,draft
+cardiac arrest,Emergency Medicine,emergency,false,agent_second_pass
+cardiomyopathy,Cardiology,urgent,false,draft
+carpal tunnel syndrome,Orthopedics,routine,false,draft
+cat scratch disease,Infectious Disease,routine,false,draft
+cataract,Ophthalmology,routine,false,draft
+celiac disease,Gastroenterology,routine,false,draft
+cellulitis or abscess of mouth,Dentistry,urgent,false,draft
+central atherosclerosis,Neurology,routine,false,draft
+central retinal artery or vein occlusion,Ophthalmology,emergency,false,agent_second_pass
+cerebral edema,Neurology,emergency,false,agent_second_pass
+cerebral palsy,Pediatrics,routine,false,draft
+cervical cancer,Oncology,urgent,false,agent_second_pass
+cervical disorder,Gynecology & Obstetrics,routine,false,draft
+cervicitis,Gynecology & Obstetrics,routine,false,draft
+chalazion,Ophthalmology,self_care,true,draft
+chickenpox,General Physician,self_care,true,draft
+chlamydia,Infectious Disease,routine,false,draft
+cholecystitis,General Surgery,urgent,false,draft
+choledocholithiasis,Gastroenterology,urgent,false,agent_second_pass
+cholesteatoma,ENT,routine,false,agent_second_pass
+chondromalacia of the patella,Orthopedics,routine,false,draft
+chorioretinitis,Ophthalmology,urgent,false,draft
+chronic back pain,Orthopedics,routine,false,draft
+chronic constipation,Gastroenterology,routine,false,draft
+chronic glaucoma,Ophthalmology,routine,false,draft
+chronic inflammatory demyelinating polyneuropathy (cidp),Neurology,routine,false,agent_second_pass
+chronic kidney disease,Nephrology,routine,false,draft
+chronic knee pain,Orthopedics,routine,false,draft
+chronic obstructive pulmonary disease (copd),Pulmonology,routine,false,draft
+chronic otitis media,ENT,routine,false,draft
+chronic pain disorder,General Physician,routine,false,draft
+chronic pancreatitis,Gastroenterology,routine,false,draft
+chronic rheumatic fever,Cardiology,routine,false,draft
+chronic sinusitis,ENT,routine,false,draft
+chronic ulcer,Dermatology,routine,false,draft
+cirrhosis,Gastroenterology,routine,false,draft
+coagulation (bleeding) disorder,Hematology,urgent,false,draft
+cold sore,Dermatology,self_care,true,draft
+colonic polyp,Gastroenterology,routine,false,draft
+colorectal cancer,Oncology,urgent,false,draft
+common cold,General Physician,self_care,true,agent_second_pass
+complex regional pain syndrome,Neurology,routine,false,draft
+concussion,Neurology,urgent,false,draft
+conduct disorder,Psychiatry,routine,false,draft
+conductive hearing loss,ENT,routine,false,agent_second_pass
+congenital heart defect,Cardiology,routine,false,agent_second_pass
+congenital malformation syndrome,Pediatrics,routine,false,draft
+conjunctivitis,Ophthalmology,self_care,true,draft
+conjunctivitis due to allergy,Ophthalmology,self_care,true,draft
+conjunctivitis due to bacteria,Ophthalmology,routine,false,draft
+conjunctivitis due to virus,Ophthalmology,self_care,true,draft
+connective tissue disorder,Rheumatology,routine,false,draft
+contact dermatitis,Dermatology,self_care,true,draft
+conversion disorder,Psychiatry,routine,false,draft
+cornea infection,Ophthalmology,urgent,false,draft
+corneal abrasion,Ophthalmology,urgent,false,draft
+corneal disorder,Ophthalmology,routine,false,draft
+coronary atherosclerosis,Cardiology,routine,false,draft
+cranial nerve palsy,Neurology,urgent,false,draft
+crohn disease,Gastroenterology,routine,false,draft
+croup,Pediatrics,urgent,false,draft
+crushing injury,Emergency Medicine,emergency,false,agent_second_pass
+cryptococcosis,Infectious Disease,urgent,false,agent_second_pass
+cryptorchidism,Urology,routine,false,draft
+cushing syndrome,Endocrinology,routine,false,agent_second_pass
+cyst of the eyelid,Ophthalmology,routine,false,draft
+cystic fibrosis,Pulmonology,routine,false,draft
+cysticercosis,Neurology,urgent,false,agent_second_pass
+cystitis,Urology,routine,false,draft
+de quervain disease,Orthopedics,routine,false,draft
+decubitus ulcer,General Surgery,routine,false,draft
+deep vein thrombosis (dvt),Cardiology,urgent,false,draft
+degenerative disc disease,Orthopedics,routine,false,draft
+delirium,General Physician,urgent,false,draft
+dementia,Neurology,routine,false,agent_second_pass
+dengue fever,Infectious Disease,urgent,false,draft
+dental caries,Dentistry,routine,false,draft
+depression,Psychiatry,routine,false,draft
+dermatitis due to sun exposure,Dermatology,self_care,true,draft
+developmental disability,Pediatrics,routine,false,draft
+deviated nasal septum,ENT,routine,false,draft
+diabetes,Endocrinology,routine,false,agent_second_pass
+diabetes insipidus,Endocrinology,routine,false,draft
+diabetic ketoacidosis,Endocrinology,emergency,false,agent_second_pass
+diabetic kidney disease,Nephrology,routine,false,draft
+diabetic peripheral neuropathy,Endocrinology,routine,false,draft
+diabetic retinopathy,Ophthalmology,routine,false,draft
+diaper rash,Pediatrics,self_care,true,draft
+dislocation of the ankle,Orthopedics,urgent,false,draft
+dislocation of the elbow,Orthopedics,urgent,false,draft
+dislocation of the finger,Orthopedics,urgent,false,agent_second_pass
+dislocation of the foot,Orthopedics,urgent,false,draft
+dislocation of the hip,Orthopedics,emergency,false,agent_second_pass
+dislocation of the knee,Orthopedics,emergency,false,agent_second_pass
+dislocation of the patella,Orthopedics,urgent,false,draft
+dislocation of the shoulder,Orthopedics,urgent,false,draft
+dislocation of the vertebra,Orthopedics,emergency,false,agent_second_pass
+dislocation of the wrist,Orthopedics,urgent,false,draft
+dissociative disorder,Psychiatry,routine,false,draft
+diverticulitis,Gastroenterology,urgent,false,draft
+diverticulosis,Gastroenterology,routine,false,draft
+down syndrome,Pediatrics,routine,false,draft
+drug abuse,Psychiatry,routine,false,draft
+drug abuse (barbiturates),Psychiatry,routine,false,draft
+drug abuse (cocaine),Psychiatry,routine,false,agent_second_pass
+drug abuse (methamphetamine),Psychiatry,routine,false,draft
+drug abuse (opioids),Psychiatry,routine,false,draft
+drug poisoning due to medication,Emergency Medicine,emergency,false,agent_second_pass
+drug reaction,Allergy & Immunology,urgent,false,draft
+drug withdrawal,Psychiatry,urgent,false,draft
+dry eye of unknown cause,Ophthalmology,self_care,true,draft
+dumping syndrome,Gastroenterology,routine,false,draft
+dyshidrosis,Dermatology,routine,false,draft
+dysthymic disorder,Psychiatry,routine,false,draft
+ear drum damage,ENT,routine,false,draft
+ear wax impaction,ENT,self_care,true,draft
+eating disorder,Psychiatry,routine,false,draft
+ectopic pregnancy,Gynecology & Obstetrics,emergency,false,agent_second_pass
+ectropion,Ophthalmology,routine,false,draft
+eczema,Dermatology,routine,false,draft
+edward syndrome,Pediatrics,routine,false,draft
+emphysema,Pulmonology,routine,false,draft
+empyema,Pulmonology,urgent,false,draft
+encephalitis,Neurology,emergency,false,agent_second_pass
+endocarditis,Cardiology,urgent,false,draft
+endometrial cancer,Oncology,urgent,false,draft
+endometrial hyperplasia,Gynecology & Obstetrics,routine,false,draft
+endometriosis,Gynecology & Obstetrics,routine,false,agent_second_pass
+endophthalmitis,Ophthalmology,emergency,false,agent_second_pass
+envenomation from spider or animal bite,Emergency Medicine,emergency,false,agent_second_pass
+ependymoma,Oncology,urgent,false,draft
+epididymitis,Urology,urgent,false,draft
+epidural hemorrhage,Neurology,emergency,false,agent_second_pass
+epilepsy,Neurology,routine,false,draft
+erectile dysfunction,Urology,routine,false,agent_second_pass
+erythema multiforme,Dermatology,routine,false,draft
+esophageal cancer,Oncology,urgent,false,draft
+esophageal varices,Gastroenterology,emergency,false,agent_second_pass
+esophagitis,Gastroenterology,routine,false,draft
+essential tremor,Neurology,routine,false,draft
+eustachian tube dysfunction (ear disorder),ENT,self_care,true,draft
+extrapyramidal effect of drugs,Neurology,urgent,false,draft
+eye alignment disorder,Ophthalmology,routine,false,agent_second_pass
+factitious disorder,Psychiatry,routine,false,draft
+female genitalia infection,Gynecology & Obstetrics,routine,false,draft
+female infertility of unknown cause,Gynecology & Obstetrics,routine,false,draft
+fetal alcohol syndrome,Pediatrics,routine,false,draft
+fibroadenoma,Gynecology & Obstetrics,routine,false,draft
+fibrocystic breast disease,Gynecology & Obstetrics,routine,false,draft
+fibromyalgia,Rheumatology,routine,false,draft
+flat feet,Orthopedics,routine,false,draft
+floaters,Ophthalmology,routine,false,draft
+flu,General Physician,self_care,true,agent_second_pass
+fluid overload,Nephrology,urgent,false,draft
+folate deficiency,General Physician,routine,false,draft
+food allergy,Allergy & Immunology,routine,false,draft
+foreign body in the ear,ENT,urgent,false,draft
+foreign body in the eye,Ophthalmology,urgent,false,draft
+foreign body in the gastrointestinal tract,Gastroenterology,urgent,false,draft
+foreign body in the nose,ENT,urgent,false,agent_second_pass
+foreign body in the throat,ENT,urgent,false,agent_second_pass
+foreign body in the vagina,Gynecology & Obstetrics,urgent,false,draft
+fracture of the ankle,Orthopedics,urgent,false,draft
+fracture of the arm,Orthopedics,urgent,false,draft
+fracture of the facial bones,Orthopedics,urgent,false,draft
+fracture of the finger,Orthopedics,urgent,false,draft
+fracture of the foot,Orthopedics,urgent,false,draft
+fracture of the hand,Orthopedics,urgent,false,draft
+fracture of the jaw,Dentistry,urgent,false,draft
+fracture of the leg,Orthopedics,emergency,false,agent_second_pass
+fracture of the neck,Orthopedics,emergency,false,agent_second_pass
+fracture of the patella,Orthopedics,urgent,false,draft
+fracture of the pelvis,Orthopedics,emergency,false,agent_second_pass
+fracture of the rib,Orthopedics,urgent,false,draft
+fracture of the shoulder,Orthopedics,urgent,false,draft
+fracture of the skull,Neurology,emergency,false,agent_second_pass
+fracture of the vertebra,Orthopedics,emergency,false,agent_second_pass
+friedrich ataxia,Neurology,routine,false,agent_second_pass
+frostbite,Emergency Medicine,urgent,false,draft
+fungal infection of the hair,Dermatology,routine,false,draft
+fungal infection of the skin,Dermatology,routine,false,draft
+g6pd enzyme deficiency,Hematology,routine,false,draft
+galactorrhea of unknown cause,Endocrinology,routine,false,draft
+gallstone,General Surgery,routine,false,draft
+ganglion cyst,Orthopedics,routine,false,draft
+gas gangrene,General Surgery,emergency,false,agent_second_pass
+gastritis,Gastroenterology,routine,false,draft
+gastroduodenal ulcer,Gastroenterology,routine,false,draft
+gastroesophageal reflux disease (gerd),Gastroenterology,routine,false,draft
+gastrointestinal hemorrhage,Gastroenterology,emergency,false,agent_second_pass
+gastroparesis,Gastroenterology,routine,false,draft
+genital herpes,Infectious Disease,routine,false,draft
+gestational diabetes,Gynecology & Obstetrics,routine,false,agent_second_pass
+glaucoma,Ophthalmology,routine,false,draft
+glucocorticoid deficiency,Endocrinology,urgent,false,draft
+goiter,Endocrinology,routine,false,draft
+gonorrhea,Infectious Disease,routine,false,draft
+gout,Rheumatology,routine,false,draft
+granuloma inguinale,Infectious Disease,routine,false,draft
+graves disease,Endocrinology,routine,false,draft
+guillain barre syndrome,Neurology,emergency,false,agent_second_pass
+gum disease,Dentistry,routine,false,draft
+gynecomastia,Endocrinology,routine,false,draft
+hammer toe,Orthopedics,routine,false,draft
+hashimoto thyroiditis,Endocrinology,routine,false,draft
+head and neck cancer,Oncology,urgent,false,draft
+head injury,Neurology,urgent,false,draft
+headache after lumbar puncture,Neurology,routine,false,agent_second_pass
+heart attack,Cardiology,emergency,false,agent_second_pass
+heart block,Cardiology,urgent,false,draft
+heart contusion,Cardiology,emergency,false,agent_second_pass
+heart failure,Cardiology,urgent,false,draft
+heat exhaustion,General Physician,urgent,false,draft
+heat stroke,Emergency Medicine,emergency,false,agent_second_pass
+hemangioma,Dermatology,routine,false,draft
+hemarthrosis,Orthopedics,urgent,false,draft
+hematoma,General Physician,routine,false,draft
+hemiplegia,Neurology,urgent,false,agent_second_pass
+hemochromatosis,Hematology,routine,false,draft
+hemolytic anemia,Hematology,urgent,false,draft
+hemophilia,Hematology,routine,false,draft
+hemorrhoids,General Surgery,routine,false,draft
+hepatic encephalopathy,Gastroenterology,emergency,false,agent_second_pass
+hepatitis due to a toxin,Gastroenterology,urgent,false,draft
+herniated disk,Orthopedics,routine,false,draft
+herpangina,Pediatrics,self_care,true,draft
+hiatal hernia,Gastroenterology,routine,false,draft
+hidradenitis suppurativa,Dermatology,routine,false,agent_second_pass
+high blood pressure,General Physician,routine,false,draft
+hirschsprung disease,Pediatrics,routine,false,draft
+hirsutism,Endocrinology,routine,false,draft
+histoplasmosis,Infectious Disease,routine,false,draft
+hormone disorder,Endocrinology,routine,false,draft
+hpv,Infectious Disease,routine,false,draft
+human immunodeficiency virus infection (hiv),Infectious Disease,routine,false,draft
+huntington disease,Neurology,routine,false,draft
+hydatidiform mole,Gynecology & Obstetrics,urgent,false,draft
+hydrocele of the testicle,Urology,routine,false,draft
+hydrocephalus,Neurology,urgent,false,draft
+hydronephrosis,Urology,urgent,false,agent_second_pass
+hypercalcemia,Endocrinology,urgent,false,draft
+hypercholesterolemia,General Physician,routine,false,draft
+hyperemesis gravidarum,Gynecology & Obstetrics,urgent,false,draft
+hypergammaglobulinemia,Hematology,routine,false,draft
+hyperhidrosis,Dermatology,routine,false,draft
+hyperkalemia,Nephrology,urgent,false,draft
+hyperlipidemia,General Physician,routine,false,draft
+hypernatremia,General Physician,urgent,false,agent_second_pass
+hyperopia,Ophthalmology,routine,false,draft
+hyperosmotic hyperketotic state,Endocrinology,emergency,false,agent_second_pass
+hypertension of pregnancy,Gynecology & Obstetrics,urgent,false,draft
+hypertensive heart disease,Cardiology,routine,false,draft
+hypertrophic obstructive cardiomyopathy (hocm),Cardiology,routine,false,draft
+hypocalcemia,Endocrinology,urgent,false,draft
+hypoglycemia,Endocrinology,urgent,false,draft
+hypokalemia,General Physician,urgent,false,draft
+hyponatremia,General Physician,urgent,false,draft
+hypothermia,Emergency Medicine,emergency,false,agent_second_pass
+hypothyroidism,Endocrinology,routine,false,draft
+hypovolemia,General Physician,urgent,false,draft
+idiopathic absence of menstruation,Gynecology & Obstetrics,routine,false,draft
+idiopathic excessive menstruation,Gynecology & Obstetrics,routine,false,agent_second_pass
+idiopathic infrequent menstruation,Gynecology & Obstetrics,routine,false,draft
+idiopathic irregular menstrual cycle,Gynecology & Obstetrics,routine,false,draft
+idiopathic nonmenstrual bleeding,Gynecology & Obstetrics,routine,false,draft
+idiopathic painful menstruation,Gynecology & Obstetrics,self_care,true,draft
+ileus,General Surgery,urgent,false,draft
+impetigo,Dermatology,routine,false,draft
+impulse control disorder,Psychiatry,routine,false,draft
+indigestion,Gastroenterology,self_care,true,agent_second_pass
+induced abortion,Gynecology & Obstetrics,routine,false,draft
+infection of open wound,General Physician,urgent,false,draft
+infectious gastroenteritis,General Physician,self_care,true,draft
+ingrown toe nail,General Surgery,routine,false,draft
+inguinal hernia,General Surgery,routine,false,draft
+injury of the ankle,Orthopedics,routine,false,draft
+injury to internal organ,General Surgery,emergency,false,agent_second_pass
+injury to the abdomen,General Surgery,emergency,false,agent_second_pass
+injury to the arm,Orthopedics,routine,false,draft
+injury to the face,General Surgery,routine,false,draft
+injury to the finger,Orthopedics,routine,false,draft
+injury to the hand,Orthopedics,routine,false,agent_second_pass
+injury to the hip,Orthopedics,urgent,false,draft
+injury to the knee,Orthopedics,routine,false,draft
+injury to the leg,Orthopedics,routine,false,draft
+injury to the shoulder,Orthopedics,routine,false,draft
+injury to the spinal cord,Neurology,emergency,false,agent_second_pass
+injury to the trunk,General Surgery,urgent,false,draft
+insect bite,Dermatology,self_care,true,draft
+insulin overdose,Emergency Medicine,emergency,false,agent_second_pass
+interstitial lung disease,Pulmonology,routine,false,draft
+intertrigo (skin condition),Dermatology,self_care,true,draft
+intestinal cancer,Oncology,urgent,false,draft
+intestinal disease,Gastroenterology,routine,false,draft
+intestinal malabsorption,Gastroenterology,routine,false,draft
+intestinal obstruction,General Surgery,emergency,false,agent_second_pass
+intracerebral hemorrhage,Neurology,emergency,false,agent_second_pass
+intracranial abscess,Neurology,emergency,false,agent_second_pass
+intracranial hemorrhage,Neurology,emergency,false,agent_second_pass
+intussusception,Pediatrics,emergency,false,agent_second_pass
+iridocyclitis,Ophthalmology,urgent,false,draft
+iron deficiency anemia,Hematology,routine,false,draft
+irritable bowel syndrome,Gastroenterology,routine,false,draft
+ischemia of the bowel,General Surgery,emergency,false,agent_second_pass
+ischemic heart disease,Cardiology,urgent,false,draft
+itching of unknown cause,Dermatology,routine,false,draft
+jaw disorder,Dentistry,routine,false,draft
+joint effusion,Orthopedics,routine,false,draft
+juvenile rheumatoid arthritis,Rheumatology,routine,false,draft
+kaposi sarcoma,Oncology,urgent,false,draft
+kidney cancer,Oncology,urgent,false,draft
+kidney disease due to longstanding hypertension,Nephrology,routine,false,draft
+kidney failure,Nephrology,urgent,false,draft
+kidney stone,Urology,urgent,false,draft
+knee ligament or meniscus tear,Orthopedics,routine,false,draft
+labyrinthitis,ENT,routine,false,draft
+lactose intolerance,Gastroenterology,self_care,true,draft
+laryngitis,ENT,self_care,true,draft
+lateral epicondylitis (tennis elbow),Orthopedics,self_care,true,draft
+leukemia,Hematology,urgent,false,draft
+lewy body dementia,Neurology,routine,false,draft
+lice,Dermatology,self_care,true,draft
+lichen planus,Dermatology,routine,false,draft
+lichen simplex,Dermatology,routine,false,agent_second_pass
+lipoma,General Surgery,routine,false,draft
+liver cancer,Oncology,urgent,false,draft
+liver disease,Gastroenterology,routine,false,draft
+lumbago,Orthopedics,self_care,true,draft
+lung cancer,Oncology,urgent,false,draft
+lung contusion,Pulmonology,emergency,false,agent_second_pass
+lyme disease,Infectious Disease,routine,false,draft
+lymphadenitis,General Physician,routine,false,draft
+lymphangitis,Infectious Disease,urgent,false,draft
+lymphedema,General Physician,routine,false,draft
+lymphogranuloma venereum,Infectious Disease,routine,false,draft
+lymphoma,Hematology,urgent,false,draft
+macular degeneration,Ophthalmology,routine,false,draft
+magnesium deficiency,General Physician,routine,false,draft
+malaria,Infectious Disease,urgent,false,draft
+male genitalia infection,Urology,routine,false,draft
+malignant hypertension,Cardiology,emergency,false,agent_second_pass
+marijuana abuse,Psychiatry,routine,false,agent_second_pass
+mastectomy,Oncology,routine,false,agent_second_pass
+mastoiditis,ENT,urgent,false,draft
+meckel diverticulum,General Surgery,urgent,false,draft
+melanoma,Oncology,urgent,false,draft
+meniere disease,ENT,routine,false,draft
+meningioma,Neurology,urgent,false,draft
+meningitis,Infectious Disease,emergency,false,agent_second_pass
+menopause,Gynecology & Obstetrics,routine,false,draft
+metabolic disorder,Endocrinology,routine,false,draft
+metastatic cancer,Oncology,urgent,false,draft
+migraine,Neurology,routine,false,draft
+missed abortion,Gynecology & Obstetrics,urgent,false,draft
+mitral valve disease,Cardiology,routine,false,draft
+mittelschmerz,Gynecology & Obstetrics,self_care,true,draft
+molluscum contagiosum,Dermatology,self_care,true,draft
+mononeuritis,Neurology,routine,false,agent_second_pass
+mononucleosis,General Physician,self_care,true,draft
+moyamoya disease,Neurology,urgent,false,draft
+mucositis,Oncology,routine,false,draft
+multiple myeloma,Hematology,urgent,false,draft
+multiple sclerosis,Neurology,routine,false,draft
+mumps,General Physician,routine,false,draft
+muscle spasm,General Physician,self_care,true,draft
+muscular dystrophy,Neurology,routine,false,draft
+myasthenia gravis,Neurology,urgent,false,agent_second_pass
+myelodysplastic syndrome,Hematology,urgent,false,draft
+myocarditis,Cardiology,urgent,false,draft
+myoclonus,Neurology,routine,false,draft
+myopia,Ophthalmology,routine,false,agent_second_pass
+myositis,Rheumatology,routine,false,draft
+narcolepsy,Neurology,routine,false,draft
+nasal polyp,ENT,routine,false,draft
+necrotizing fasciitis,General Surgery,emergency,false,agent_second_pass
+neonatal jaundice,Pediatrics,urgent,false,draft
+nerve impingement near the shoulder,Orthopedics,routine,false,draft
+neuralgia,Neurology,routine,false,draft
+neurofibromatosis,Neurology,routine,false,draft
+neuropathy due to drugs,Neurology,routine,false,draft
+neurosis,Psychiatry,routine,false,draft
+nonalcoholic liver disease (nash),Gastroenterology,routine,false,draft
+noninfectious gastroenteritis,General Physician,self_care,true,draft
+normal pressure hydrocephalus,Neurology,routine,false,draft
+nose disorder,ENT,routine,false,draft
+obesity,Endocrinology,routine,false,draft
+obsessive compulsive disorder (ocd),Psychiatry,routine,false,draft
+obstructive sleep apnea (osa),Pulmonology,routine,false,draft
+omphalitis,Pediatrics,urgent,false,draft
+onychomycosis,Dermatology,routine,false,draft
+open wound due to trauma,Emergency Medicine,urgent,false,draft
+open wound from surgical incision,General Surgery,routine,false,draft
+open wound of the abdomen,General Surgery,emergency,false,agent_second_pass
+open wound of the arm,Emergency Medicine,urgent,false,draft
+open wound of the back,Emergency Medicine,urgent,false,draft
+open wound of the cheek,Emergency Medicine,urgent,false,draft
+open wound of the chest,General Surgery,emergency,false,agent_second_pass
+open wound of the ear,ENT,urgent,false,draft
+open wound of the eye,Ophthalmology,emergency,false,agent_second_pass
+open wound of the face,Emergency Medicine,urgent,false,draft
+open wound of the finger,Emergency Medicine,urgent,false,draft
+open wound of the foot,Emergency Medicine,urgent,false,draft
+open wound of the hand,Emergency Medicine,urgent,false,draft
+open wound of the head,Emergency Medicine,urgent,false,draft
+open wound of the jaw,Emergency Medicine,urgent,false,draft
+open wound of the knee,Emergency Medicine,urgent,false,draft
+open wound of the lip,Emergency Medicine,urgent,false,agent_second_pass
+open wound of the mouth,Emergency Medicine,urgent,false,draft
+open wound of the neck,Emergency Medicine,emergency,false,agent_second_pass
+open wound of the nose,Emergency Medicine,urgent,false,draft
+open wound of the shoulder,Emergency Medicine,urgent,false,draft
+oppositional disorder,Psychiatry,routine,false,draft
+optic neuritis,Ophthalmology,urgent,false,draft
+oral leukoplakia,Dentistry,routine,false,draft
+oral mucosal lesion,Dentistry,routine,false,draft
+oral thrush (yeast infection),General Physician,routine,false,draft
+orbital cellulitis,Ophthalmology,emergency,false,agent_second_pass
+orthostatic hypotension,General Physician,routine,false,draft
+osteoarthritis,Orthopedics,routine,false,draft
+osteochondroma,Orthopedics,routine,false,draft
+osteochondrosis,Orthopedics,routine,false,draft
+osteomyelitis,Orthopedics,urgent,false,draft
+osteoporosis,Orthopedics,routine,false,draft
+otitis externa (swimmer's ear),ENT,routine,false,draft
+otitis media,ENT,routine,false,draft
+otosclerosis,ENT,routine,false,draft
+ovarian cancer,Oncology,urgent,false,draft
+ovarian cyst,Gynecology & Obstetrics,routine,false,draft
+ovarian torsion,Gynecology & Obstetrics,emergency,false,agent_second_pass
+overflow incontinence,Urology,routine,false,draft
+pain after an operation,General Surgery,routine,false,draft
+pain disorder affecting the neck,Orthopedics,routine,false,draft
+pancreatic cancer,Oncology,urgent,false,draft
+panic attack,Psychiatry,routine,false,draft
+panic disorder,Psychiatry,routine,false,draft
+parasitic disease,Infectious Disease,routine,false,draft
+parathyroid adenoma,Endocrinology,routine,false,draft
+parkinson disease,Neurology,routine,false,draft
+paronychia,Dermatology,routine,false,draft
+paroxysmal supraventricular tachycardia,Cardiology,urgent,false,draft
+paroxysmal ventricular tachycardia,Cardiology,emergency,false,agent_second_pass
+pelvic fistula,Gynecology & Obstetrics,routine,false,draft
+pelvic inflammatory disease,Gynecology & Obstetrics,urgent,false,draft
+pelvic organ prolapse,Gynecology & Obstetrics,routine,false,draft
+pemphigus,Dermatology,urgent,false,draft
+pericarditis,Cardiology,urgent,false,draft
+peripheral arterial disease,Cardiology,routine,false,draft
+peripheral arterial embolism,General Surgery,emergency,false,agent_second_pass
+peripheral nerve disorder,Neurology,routine,false,draft
+perirectal infection,General Surgery,urgent,false,draft
+peritonitis,General Surgery,emergency,false,agent_second_pass
+peritonsillar abscess,ENT,urgent,false,draft
+persistent vomiting of unknown cause,Gastroenterology,urgent,false,agent_second_pass
+personality disorder,Psychiatry,routine,false,draft
+peyronie disease,Urology,routine,false,draft
+pharyngitis,General Physician,self_care,true,draft
+phimosis,Urology,routine,false,draft
+pilonidal cyst,General Surgery,routine,false,draft
+pinguecula,Ophthalmology,routine,false,draft
+pinworm infection,General Physician,routine,false,draft
+pituitary adenoma,Endocrinology,routine,false,draft
+pituitary disorder,Endocrinology,routine,false,draft
+pityriasis rosea,Dermatology,self_care,true,draft
+placenta previa,Gynecology & Obstetrics,emergency,false,agent_second_pass
+placental abruption,Gynecology & Obstetrics,emergency,false,agent_second_pass
+plantar fasciitis,Orthopedics,self_care,true,draft
+pleural effusion,Pulmonology,urgent,false,draft
+pneumoconiosis,Pulmonology,routine,false,agent_second_pass
+pneumonia,Pulmonology,urgent,false,draft
+pneumothorax,Pulmonology,emergency,false,agent_second_pass
+poisoning due to analgesics,Emergency Medicine,emergency,false,agent_second_pass
+poisoning due to anticonvulsants,Emergency Medicine,emergency,false,agent_second_pass
+poisoning due to antidepressants,Emergency Medicine,emergency,false,agent_second_pass
+poisoning due to antihypertensives,Emergency Medicine,emergency,false,agent_second_pass
+poisoning due to antimicrobial drugs,Emergency Medicine,emergency,false,agent_second_pass
+poisoning due to antipsychotics,Emergency Medicine,emergency,false,agent_second_pass
+poisoning due to ethylene glycol,Emergency Medicine,emergency,false,agent_second_pass
+poisoning due to gas,Emergency Medicine,emergency,false,agent_second_pass
+poisoning due to opioids,Emergency Medicine,emergency,false,agent_second_pass
+poisoning due to sedatives,Emergency Medicine,emergency,false,agent_second_pass
+polycystic kidney disease,Nephrology,routine,false,draft
+polycystic ovarian syndrome (pcos),Gynecology & Obstetrics,routine,false,draft
+polycythemia vera,Hematology,routine,false,draft
+polymyalgia rheumatica,Rheumatology,routine,false,draft
+post-traumatic stress disorder (ptsd),Psychiatry,routine,false,draft
+postoperative infection,General Surgery,urgent,false,draft
+postpartum depression,Psychiatry,urgent,false,draft
+preeclampsia,Gynecology & Obstetrics,emergency,false,agent_second_pass
+pregnancy,Gynecology & Obstetrics,routine,false,draft
+premature atrial contractions (pacs),Cardiology,routine,false,draft
+premature ovarian failure,Gynecology & Obstetrics,routine,false,agent_second_pass
+premature rupture of amniotic membrane,Gynecology & Obstetrics,emergency,false,agent_second_pass
+premature ventricular contractions (pvcs),Cardiology,routine,false,draft
+premenstrual tension syndrome,Gynecology & Obstetrics,self_care,true,draft
+presbyacusis,ENT,routine,false,draft
+presbyopia,Ophthalmology,routine,false,draft
+priapism,Urology,emergency,false,agent_second_pass
+primary immunodeficiency,Allergy & Immunology,routine,false,draft
+primary insomnia,Psychiatry,routine,false,draft
+primary kidney disease,Nephrology,routine,false,draft
+primary thrombocythemia,Hematology,routine,false,draft
+problem during pregnancy,Gynecology & Obstetrics,urgent,false,draft
+prostate cancer,Oncology,urgent,false,draft
+prostatitis,Urology,routine,false,draft
+protein deficiency,General Physician,routine,false,draft
+pseudohypoparathyroidism,Endocrinology,routine,false,draft
+pseudotumor cerebri,Neurology,urgent,false,agent_second_pass
+psoriasis,Dermatology,routine,false,draft
+psychosexual disorder,Psychiatry,routine,false,draft
+psychotic disorder,Psychiatry,urgent,false,agent_second_pass
+pterygium,Ophthalmology,routine,false,draft
+pulmonary congestion,Pulmonology,urgent,false,draft
+pulmonary embolism,Pulmonology,emergency,false,agent_second_pass
+pulmonary eosinophilia,Pulmonology,routine,false,draft
+pulmonary fibrosis,Pulmonology,routine,false,draft
+pulmonary hypertension,Pulmonology,routine,false,draft
+pulmonic valve disease,Cardiology,routine,false,draft
+pyelonephritis,Urology,urgent,false,draft
+pyloric stenosis,Pediatrics,urgent,false,draft
+pyogenic skin infection,Dermatology,routine,false,draft
+raynaud disease,Rheumatology,routine,false,draft
+reactive arthritis,Rheumatology,routine,false,draft
+rectal disorder,Gastroenterology,routine,false,draft
+restless leg syndrome,Neurology,routine,false,draft
+retinal detachment,Ophthalmology,emergency,false,agent_second_pass
+retinopathy due to high blood pressure,Ophthalmology,routine,false,draft
+rhabdomyolysis,Emergency Medicine,emergency,false,agent_second_pass
+rheumatic fever,Cardiology,urgent,false,draft
+rheumatoid arthritis,Rheumatology,routine,false,draft
+rocky mountain spotted fever,Infectious Disease,urgent,false,draft
+rosacea,Dermatology,routine,false,draft
+rotator cuff injury,Orthopedics,routine,false,draft
+salivary gland disorder,ENT,routine,false,draft
+sarcoidosis,Pulmonology,routine,false,draft
+scabies,Dermatology,routine,false,agent_second_pass
+scar,Dermatology,routine,false,draft
+scarlet fever,Pediatrics,routine,false,draft
+schizophrenia,Psychiatry,routine,false,draft
+sciatica,Orthopedics,routine,false,draft
+scleritis,Ophthalmology,urgent,false,draft
+scleroderma,Rheumatology,routine,false,draft
+scoliosis,Orthopedics,routine,false,draft
+scurvy,General Physician,routine,false,draft
+seasonal allergies (hay fever),Allergy & Immunology,self_care,true,draft
+sebaceous cyst,Dermatology,routine,false,draft
+seborrheic dermatitis,Dermatology,self_care,true,draft
+seborrheic keratosis,Dermatology,routine,false,draft
+sensorineural hearing loss,ENT,routine,false,draft
+sepsis,Emergency Medicine,emergency,false,agent_second_pass
+septic arthritis,Orthopedics,emergency,false,agent_second_pass
+shingles (herpes zoster),Dermatology,urgent,false,draft
+sialoadenitis,ENT,routine,false,draft
+sick sinus syndrome,Cardiology,urgent,false,draft
+sickle cell anemia,Hematology,routine,false,draft
+sickle cell crisis,Hematology,emergency,false,agent_second_pass
+sinus bradycardia,Cardiology,routine,false,draft
+sjogren syndrome,Rheumatology,routine,false,draft
+skin cancer,Oncology,urgent,false,draft
+skin disorder,Dermatology,routine,false,draft
+skin pigmentation disorder,Dermatology,routine,false,draft
+skin polyp,Dermatology,routine,false,draft
+smoking or tobacco addiction,General Physician,routine,false,draft
+social phobia,Psychiatry,routine,false,draft
+soft tissue sarcoma,Oncology,urgent,false,draft
+somatization disorder,Psychiatry,routine,false,draft
+spermatocele,Urology,routine,false,draft
+spherocytosis,Hematology,routine,false,draft
+spina bifida,Pediatrics,routine,false,draft
+spinal stenosis,Orthopedics,routine,false,draft
+spinocerebellar ataxia,Neurology,routine,false,draft
+spondylitis,Rheumatology,routine,false,draft
+spondylolisthesis,Orthopedics,routine,false,draft
+spondylosis,Orthopedics,routine,false,draft
+spontaneous abortion,Gynecology & Obstetrics,urgent,false,draft
+sporotrichosis,Dermatology,routine,false,draft
+sprain or strain,Orthopedics,self_care,true,agent_second_pass
+stenosis of the tear duct,Ophthalmology,routine,false,draft
+stomach cancer,Oncology,urgent,false,draft
+strep throat,General Physician,routine,false,draft
+stress incontinence,Urology,routine,false,draft
+stricture of the esophagus,Gastroenterology,routine,false,draft
+stroke,Neurology,emergency,false,agent_second_pass
+stye,Ophthalmology,self_care,true,draft
+subacute thyroiditis,Endocrinology,routine,false,draft
+subarachnoid hemorrhage,Neurology,emergency,false,agent_second_pass
+subconjunctival hemorrhage,Ophthalmology,self_care,true,draft
+subdural hemorrhage,Neurology,emergency,false,agent_second_pass
+substance-related mental disorder,Psychiatry,routine,false,draft
+syndrome of inappropriate secretion of adh (siadh),Endocrinology,urgent,false,draft
+syphilis,Infectious Disease,routine,false,draft
+syringomyelia,Neurology,routine,false,draft
+systemic lupus erythematosis (sle),Rheumatology,routine,false,draft
+teething syndrome,Pediatrics,self_care,true,draft
+temporary or benign blood in urine,Urology,routine,false,draft
+temporomandibular joint disorder,Dentistry,routine,false,draft
+tendinitis,Orthopedics,self_care,true,draft
+tension headache,General Physician,self_care,true,draft
+testicular cancer,Oncology,urgent,false,agent_second_pass
+testicular disorder,Urology,routine,false,draft
+testicular torsion,Urology,emergency,false,agent_second_pass
+thalassemia,Hematology,routine,false,agent_second_pass
+thoracic aortic aneurysm,Cardiology,emergency,false,agent_second_pass
+thoracic outlet syndrome,Orthopedics,routine,false,draft
+threatened pregnancy,Gynecology & Obstetrics,urgent,false,draft
+thrombocytopenia,Hematology,urgent,false,draft
+thrombophlebitis,General Physician,routine,false,draft
+thyroid cancer,Oncology,urgent,false,draft
+thyroid disease,Endocrinology,routine,false,draft
+thyroid nodule,Endocrinology,routine,false,draft
+tic (movement) disorder,Neurology,routine,false,draft
+tietze syndrome,Rheumatology,routine,false,draft
+tinnitus of unknown cause,ENT,routine,false,draft
+tonsillar hypertrophy,ENT,routine,false,draft
+tonsillitis,ENT,self_care,true,draft
+tooth abscess,Dentistry,urgent,false,agent_second_pass
+tooth disorder,Dentistry,routine,false,draft
+torticollis,Orthopedics,self_care,true,draft
+tourette syndrome,Neurology,routine,false,draft
+toxic multinodular goiter,Endocrinology,routine,false,draft
+toxoplasmosis,Infectious Disease,routine,false,draft
+tracheitis,Pulmonology,urgent,false,agent_second_pass
+transient ischemic attack,Neurology,emergency,false,agent_second_pass
+trichiasis,Ophthalmology,routine,false,draft
+trichinosis,Infectious Disease,routine,false,draft
+trichomonas infection,Gynecology & Obstetrics,routine,false,draft
+tricuspid valve disease,Cardiology,routine,false,draft
+trigeminal neuralgia,Neurology,routine,false,draft
+trigger finger (finger disorder),Orthopedics,routine,false,draft
+tuberculosis,Pulmonology,urgent,false,agent_second_pass
+tuberous sclerosis,Neurology,routine,false,draft
+turner syndrome,Endocrinology,routine,false,agent_second_pass
+typhoid fever,Infectious Disease,urgent,false,draft
+ulcerative colitis,Gastroenterology,routine,false,draft
+urethral disorder,Urology,routine,false,draft
+urethral stricture,Urology,routine,false,draft
+urethral valves,Urology,routine,false,draft
+urethritis,Urology,routine,false,draft
+urge incontinence,Urology,routine,false,draft
+urinary tract infection,Urology,routine,false,draft
+urinary tract obstruction,Urology,urgent,false,draft
+uterine atony,Gynecology & Obstetrics,emergency,false,agent_second_pass
+uterine cancer,Oncology,urgent,false,draft
+uterine fibroids,Gynecology & Obstetrics,routine,false,draft
+uveitis,Ophthalmology,urgent,false,draft
+vacterl syndrome,Pediatrics,routine,false,agent_second_pass
+vaginal cyst,Gynecology & Obstetrics,routine,false,agent_second_pass
+vaginal yeast infection,Gynecology & Obstetrics,routine,false,draft
+vaginismus,Gynecology & Obstetrics,routine,false,draft
+vaginitis,Gynecology & Obstetrics,routine,false,agent_second_pass
+valley fever,Infectious Disease,routine,false,draft
+varicocele of the testicles,Urology,routine,false,draft
+varicose veins,General Surgery,routine,false,agent_second_pass
+vasculitis,Rheumatology,urgent,false,agent_second_pass
+venous insufficiency,General Surgery,routine,false,draft
+vertebrobasilar insufficiency,Neurology,urgent,false,draft
+vesicoureteral reflux,Urology,routine,false,draft
+viral exanthem,General Physician,self_care,true,agent_second_pass
+viral hepatitis,Gastroenterology,urgent,false,draft
+viral warts,Dermatology,self_care,true,agent_second_pass
+vitamin a deficiency,General Physician,routine,false,agent_second_pass
+vitamin b12 deficiency,General Physician,routine,false,agent_second_pass
+vitamin d deficiency,General Physician,routine,false,draft
+vitreous degeneration,Ophthalmology,routine,false,draft
+vitreous hemorrhage,Ophthalmology,urgent,false,draft
+vocal cord polyp,ENT,routine,false,draft
+volvulus,General Surgery,emergency,false,agent_second_pass
+von willebrand disease,Hematology,routine,false,agent_second_pass
+vulvar cancer,Oncology,urgent,false,draft
+vulvar disorder,Gynecology & Obstetrics,routine,false,agent_second_pass
+vulvodynia,Gynecology & Obstetrics,routine,false,draft
+wernicke korsakoff syndrome,Neurology,emergency,false,agent_second_pass
+white blood cell disease,Hematology,routine,false,draft
+whooping cough,Pediatrics,urgent,false,draft
+wilson disease,Gastroenterology,routine,false,draft
+yeast infection,General Physician,routine,false,draft
+zenker diverticulum,Gastroenterology,routine,false,draft
