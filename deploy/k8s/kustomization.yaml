@@ -1,0 +1,16 @@
+# kubectl apply -k deploy/k8s
+# The Secret medlink-secrets (from secrets.example.yaml, with real values, kept outside git) and the
+# TLS Secret medlink-tls must exist first. artifacts-loader.yaml is a one-off helper, applied by hand.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - pvc.yaml
+  - postgres.yaml
+  - redis.yaml
+  - migrate-job.yaml
+  - api.yaml
+  - web.yaml
+  - hpa.yaml
+  - ingress.yaml

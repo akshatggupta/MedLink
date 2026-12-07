@@ -1,0 +1,26 @@
+# P8.6 - the paper's "scales the services ... instead of requiring manual changes".
+# Valid because the api is stateless: chat sessions live in Redis, data in PostgreSQL, and each
+# pod mounts the models read-only and has its own copy of the Chroma index. Needs metrics-server
+# (Docker Desktop: install it; kind: install it with --kubelet-insecure-tls).
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: api
+  namespace: medlink
+  labels:
+    app.kubernetes.io/name: api
+    app.kubernetes.io/part-of: medlink
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: api
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target:
+          type: Utilization
+          averageUtilization: 70
