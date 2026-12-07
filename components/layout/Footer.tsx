@@ -33,11 +33,11 @@ export function Footer() {
                     give diagnoses or prescriptions. In an emergency call 112, or 108 for an ambulance.
                 </p>
                 <p>
-                    Health information from{" "}
+                    Health information courtesy of MedlinePlus from the National Library of Medicine (
                     <a href="https://medlineplus.gov/" target="_blank" rel="noopener noreferrer" className="underline hover:text-[#14532D]">
                         MedlinePlus.gov
-                    </a>{" "}
-                    (U.S. National Library of Medicine).
+                    </a>
+                    ).
                 </p>
                 <p>
                     Map data ©{" "}

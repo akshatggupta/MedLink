@@ -81,7 +81,7 @@ export function PrivacyNoticeFull() {
           </li>
           <li>Doctors you book with see your name, the appointment time and your note.</li>
         </ul>
-        <p className="mt-2">Health information shown in answers comes from MedlinePlus.gov (U.S. National Library of Medicine).</p>
+        <p className="mt-2">Health information shown in answers is courtesy of MedlinePlus from the National Library of Medicine (MedlinePlus.gov).</p>
       </section>
 
       <section>
