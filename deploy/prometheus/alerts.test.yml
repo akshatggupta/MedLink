@@ -1,0 +1,135 @@
+# promtool unit tests for alerts.yml (written for P8.9/P8.11; NOT run on the authoring machine,
+# which has no promtool). Run:
+#   promtool test rules deploy/prometheus/alerts.test.yml
+# or without a local promtool:
+#   docker run --rm -v "$PWD/deploy/prometheus:/w:ro" -w /w --entrypoint promtool prom/prometheus:v2.55.1 test rules alerts.test.yml
+# Generated from alerts.yml so the expected annotations match it exactly; regenerate if they change.
+rule_files:
+- alerts.yml
+evaluation_interval: 1m
+tests:
+- name: ApiDown fires after the target is down for 1 minute
+  interval: 1m
+  input_series:
+  - series: up{job="medlink-api", instance="api:8000"}
+    values: 1 1 0x15
+  alert_rule_test:
+  - eval_time: 1m
+    alertname: ApiDown
+    exp_alerts: []
+  - eval_time: 10m
+    alertname: ApiDown
+    exp_alerts:
+    - exp_labels:
+        severity: critical
+        job: medlink-api
+        instance: api:8000
+      exp_annotations:
+        summary: MedLink API is down
+        description: Prometheus has failed to scrape the medlink-api target for more than 1 minute.
+- name: HighChatLatency fires when chat p95 is ~14.8 s for 10 minutes
+  interval: 1m
+  input_series:
+  - series: http_request_duration_seconds_bucket{job="medlink-api", instance="api:8000", handler="/api/v1/chat", method="POST", le="1"}
+    values: 0+0x30
+  - series: http_request_duration_seconds_bucket{job="medlink-api", instance="api:8000", handler="/api/v1/chat", method="POST", le="11"}
+    values: 0+0x30
+  - series: http_request_duration_seconds_bucket{job="medlink-api", instance="api:8000", handler="/api/v1/chat", method="POST", le="15"}
+    values: 0+10x30
+  - series: http_request_duration_seconds_bucket{job="medlink-api", instance="api:8000", handler="/api/v1/chat", method="POST", le="+Inf"}
+    values: 0+10x30
+  alert_rule_test:
+  - eval_time: 5m
+    alertname: HighChatLatency
+    exp_alerts: []
+  - eval_time: 25m
+    alertname: HighChatLatency
+    exp_alerts:
+    - exp_labels:
+        severity: warning
+      exp_annotations:
+        summary: Chat p95 latency above 11 s
+        description: The 95th percentile latency of POST /api/v1/chat over 5 minutes has been above 11 s (the paper's p95 estimate) for 10 minutes.
+- name: HighChatLatency stays quiet when chat requests take under 1 s
+  interval: 1m
+  input_series:
+  - series: http_request_duration_seconds_bucket{job="medlink-api", instance="api:8000", handler="/api/v1/chat", method="POST", le="1"}
+    values: 0+10x30
+  - series: http_request_duration_seconds_bucket{job="medlink-api", instance="api:8000", handler="/api/v1/chat", method="POST", le="11"}
+    values: 0+10x30
+  - series: http_request_duration_seconds_bucket{job="medlink-api", instance="api:8000", handler="/api/v1/chat", method="POST", le="15"}
+    values: 0+10x30
+  - series: http_request_duration_seconds_bucket{job="medlink-api", instance="api:8000", handler="/api/v1/chat", method="POST", le="+Inf"}
+    values: 0+10x30
+  alert_rule_test:
+  - eval_time: 25m
+    alertname: HighChatLatency
+    exp_alerts: []
+- name: HighErrorRate fires at a 10 % 5xx ratio; probes and scrapes are ignored
+  interval: 1m
+  input_series:
+  - series: http_requests_total{job="medlink-api", instance="api:8000", handler="/api/v1/chat", method="POST", status="2xx"}
+    values: 0+90x30
+  - series: http_requests_total{job="medlink-api", instance="api:8000", handler="/api/v1/chat", method="POST", status="5xx"}
+    values: 0+10x30
+  - series: http_requests_total{job="medlink-api", instance="api:8000", handler="/metrics", method="GET", status="2xx"}
+    values: 0+1000x30
+  - series: http_requests_total{job="medlink-api", instance="api:8000", handler="/readyz", method="GET", status="2xx"}
+    values: 0+1000x30
+  alert_rule_test:
+  - eval_time: 3m
+    alertname: HighErrorRate
+    exp_alerts: []
+  - eval_time: 20m
+    alertname: HighErrorRate
+    exp_alerts:
+    - exp_labels:
+        severity: critical
+      exp_annotations:
+        summary: API 5xx ratio above 5 %
+        description: More than 5 % of API requests have returned a 5xx status for 5 minutes.
+- name: HighErrorRate stays quiet at a 1 % 5xx ratio
+  interval: 1m
+  input_series:
+  - series: http_requests_total{job="medlink-api", instance="api:8000", handler="/api/v1/chat", method="POST", status="2xx"}
+    values: 0+99x30
+  - series: http_requests_total{job="medlink-api", instance="api:8000", handler="/api/v1/chat", method="POST", status="5xx"}
+    values: 0+1x30
+  alert_rule_test:
+  - eval_time: 20m
+    alertname: HighErrorRate
+    exp_alerts: []
+- name: LLMFallbackSpike fires at a 40 % fallback ratio for 10 minutes
+  interval: 1m
+  input_series:
+  - series: medlink_llm_provider_total{job="medlink-api", instance="api:8000", provider="groq"}
+    values: 0+6x30
+  - series: medlink_llm_provider_total{job="medlink-api", instance="api:8000", provider="template"}
+    values: 0+4x30
+  - series: medlink_llm_fallback_total{job="medlink-api", instance="api:8000"}
+    values: 0+4x30
+  alert_rule_test:
+  - eval_time: 5m
+    alertname: LLMFallbackSpike
+    exp_alerts: []
+  - eval_time: 25m
+    alertname: LLMFallbackSpike
+    exp_alerts:
+    - exp_labels:
+        severity: warning
+      exp_annotations:
+        summary: LLM fallback ratio above 20 %
+        description: More than 20 % of LLM calls have fallen back (template or secondary provider) for 10 minutes; check the LLM provider's health and quota.
+- name: LLMFallbackSpike stays quiet at a 10 % fallback ratio
+  interval: 1m
+  input_series:
+  - series: medlink_llm_provider_total{job="medlink-api", instance="api:8000", provider="groq"}
+    values: 0+9x30
+  - series: medlink_llm_provider_total{job="medlink-api", instance="api:8000", provider="template"}
+    values: 0+1x30
+  - series: medlink_llm_fallback_total{job="medlink-api", instance="api:8000"}
+    values: 0+1x30
+  alert_rule_test:
+  - eval_time: 25m
+    alertname: LLMFallbackSpike
+    exp_alerts: []
