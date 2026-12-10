@@ -6,6 +6,9 @@
 #   scripts/run-local.sh status
 #   scripts/run-local.sh down    # stop everything this script started
 #
+# Ports: API_PORT (default 8000) and WEB_PORT (default 3000), e.g. when another project already
+# uses 8000:  API_PORT=8010 scripts/run-local.sh up   (use the same value for status).
+#
 # Needs: the venv at $VENV (default /mnt/e/Medlink/.venv) with backend deps, `npm install`
 # done, and the artefacts in ml/artifacts (model, embeddings, chroma). Redis is optional:
 # without it the API uses an in-process store (REDIS_URL=memory://, single process only).
@@ -18,6 +21,8 @@ PGDATA="${MEDLINK_PGDATA:-$HOME/.cache/medlink/pgdata_local}"   # Postgres needs
 RUN="$REPO/.run"; mkdir -p "$RUN"
 PG_CTL="$VENV/lib/python3.11/site-packages/pgserver/pginstall/bin/pg_ctl"
 ENVF="$REPO/.env"
+API_PORT="${API_PORT:-8000}"; WEB_PORT="${WEB_PORT:-3000}"
+API="http://127.0.0.1:$API_PORT"; WEB="http://127.0.0.1:$WEB_PORT"
 
 py() { "$VENV/bin/python" "$@"; }
 
@@ -73,6 +78,15 @@ cmd_up() {
   for f in xgb_model.json symptom_embeddings.npy chroma; do
     [[ -e "$REPO/ml/artifacts/$f" ]] || { echo "Missing ml/artifacts/$f — build the artefacts first (scripts/dev.sh train / build-kb)"; exit 1; }
   done
+  for port in "$API_PORT" "$WEB_PORT"; do
+    if ss -ltn 2>/dev/null | grep -q ":$port "; then
+      echo "Port $port is already in use by another program. Pick free ports, e.g.: API_PORT=8010 WEB_PORT=3010 scripts/run-local.sh up"; exit 1
+    fi
+  done
+  # Next.js needs Node >= 20; a non-interactive shell does not load nvm by itself.
+  if [[ "$(node -v 2>/dev/null | sed 's/^v//; s/\..*//')" -lt 20 && -s "$HOME/.nvm/nvm.sh" ]]; then
+    . "$HOME/.nvm/nvm.sh" >/dev/null 2>&1; nvm use --silent node >/dev/null 2>&1 || true
+  fi
   echo "Starting embedded Postgres…"
   DBURL=$(start_pg | tail -1)
   set -a; . "$ENVF"; set +a
@@ -87,30 +101,34 @@ cmd_up() {
   # .env carries the Docker paths (/app/...); locally the API reads the repo's own folders.
   export ARTIFACTS_DIR="$REPO/ml/artifacts" CHROMA_DIR="$REPO/ml/artifacts/chroma" TABLES_DIR="$REPO/ml/data/tables"
   (cd "$REPO/backend" && nice -n 10 "$VENV/bin/alembic" upgrade head >/dev/null && nice -n 10 "$VENV/bin/python" -m seeds)
-  echo "Starting API on http://127.0.0.1:8000 …"
+  # The API address is fixed into the web build (next.config.mjs rewrite), so rebuild when it changes.
+  # Built before the API starts so the two never need memory at the same time.
+  built="$(cat "$RUN/web_backend_url" 2>/dev/null || echo http://127.0.0.1:8000)"
+  if [[ ! -d "$REPO/.next" || "$built" != "$API" ]]; then
+    echo "Building the web app for API $API (a few minutes, ~2 GB RAM)…"
+    (cd "$REPO" && BACKEND_URL="$API" NEXT_TELEMETRY_DISABLED=1 nice -n 10 npm run build >"$RUN/build.log" 2>&1)       || { echo "Web build failed, see .run/build.log"; exit 1; }
+    echo "$API" > "$RUN/web_backend_url"
+  fi
+  echo "Starting API on $API …"
   cd "$REPO/backend"
-  setsid nohup nice -n 10 "$VENV/bin/uvicorn" app.main:app --host 127.0.0.1 --port 8000 \
+  setsid nohup nice -n 10 "$VENV/bin/uvicorn" app.main:app --host 127.0.0.1 --port "$API_PORT" \
       > "$RUN/api.log" 2>&1 < /dev/null & echo $! > "$RUN/api.pid"
   cd "$REPO"
-  if [[ ! -d "$REPO/.next" ]]; then
-    echo "Building the web app (first run only, ~2 GB RAM)…"
-    (cd "$REPO" && BACKEND_URL=http://127.0.0.1:8000 NEXT_TELEMETRY_DISABLED=1 nice -n 10 npm run build >/dev/null)
-  fi
-  echo "Starting web on http://localhost:3000 …"
-  BACKEND_URL=http://127.0.0.1:8000 NEXT_TELEMETRY_DISABLED=1 setsid nohup nice -n 10 npx next start -p 3000 \
+  echo "Starting web on http://localhost:$WEB_PORT …"
+  BACKEND_URL="$API" NEXT_TELEMETRY_DISABLED=1 setsid nohup nice -n 10 npx next start -p "$WEB_PORT" \
       > "$RUN/web.log" 2>&1 < /dev/null & echo $! > "$RUN/web.pid"
   for _ in $(seq 1 60); do
-    curl -fs http://127.0.0.1:8000/readyz >/dev/null 2>&1 && curl -fs http://127.0.0.1:3000/ >/dev/null 2>&1 && break
+    curl -fs -m 5 "$API/readyz" >/dev/null 2>&1 && curl -fs -m 5 "$WEB/" >/dev/null 2>&1 && break
     sleep 2
   done
   cmd_status
-  echo "Open http://localhost:3000 in your Windows browser. Stop with: scripts/run-local.sh down"
+  echo "Open http://localhost:$WEB_PORT in your Windows browser. Stop with: scripts/run-local.sh down"
 }
 
 cmd_status() {
-  printf "api : %s\n" "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8000/readyz || true)"
-  printf "web : %s\n" "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/ || true)"
-  curl -s http://127.0.0.1:8000/readyz 2>/dev/null | py -c \
+  printf "api : %s\n" "$(curl -s -m 5 -o /dev/null -w '%{http_code}' "$API/readyz" || true)"
+  printf "web : %s\n" "$(curl -s -m 5 -o /dev/null -w '%{http_code}' "$WEB/" || true)"
+  curl -s -m 5 "$API/readyz" 2>/dev/null | py -c \
     "import json,sys; d=json.load(sys.stdin); [print(f'  {k}: {v.get(\"detail\")}') for k,v in d['components'].items()]" 2>/dev/null || true
 }
 
