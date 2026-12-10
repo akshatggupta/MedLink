@@ -94,6 +94,7 @@ Also say:
 - In every mode the disease ranking comes from XGBoost, and the urgency and red flags come from
   fixed rules and tables.
 - Do not quote accuracy figures from the paper as MedLink's own. Use only the measured values in
-  the README: XGBoost top-1 79.01 % and top-5 95.98 % on the public dataset (paper: 97.43 %), and
-  top-1 66.3 % / top-5 93.0 % from typed text. Explain the 89.58 % ceiling if asked
+  the README: XGBoost top-1 83.25 % and top-5 97.39 % on the public dataset with the shipped (tuned) model,
+  79.01 % / 95.98 % with the paper's settings (paper: 97.43 %), and top-1 78.0 % / top-5 96.4 %
+  from typed text. Explain the 89.58 % ceiling if asked
   (`docs/EVALUATION.md` §E1).

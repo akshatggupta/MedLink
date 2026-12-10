@@ -1,6 +1,6 @@
 {
  "experiment": "E9 ablation: matcher margin delta (docs only)",
- "date": "2026-12-07",
+ "date": "2026-12-10",
  "data": "same 1,000 synthetic complaints as ml/reports/e2e_synthetic.json (seed 42)",
  "llm_provider": "template",
  "notes": [
@@ -27,8 +27,8 @@
     "exact_set_match": 0.019
    },
    "disease_from_text": {
-    "top1": 0.32,
-    "top5": 0.681
+    "top1": 0.541,
+    "top5": 0.831
    },
    "status_distribution": {
     "ok": 1000
@@ -52,8 +52,8 @@
     "exact_set_match": 0.264
    },
    "disease_from_text": {
-    "top1": 0.663,
-    "top5": 0.93
+    "top1": 0.78,
+    "top5": 0.964
    },
    "status_distribution": {
     "ok": 1000
@@ -77,8 +77,8 @@
     "exact_set_match": 0.223
    },
    "disease_from_text": {
-    "top1": 0.613,
-    "top5": 0.912
+    "top1": 0.765,
+    "top5": 0.955
    },
    "status_distribution": {
     "ok": 1000

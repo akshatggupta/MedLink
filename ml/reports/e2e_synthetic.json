@@ -1,6 +1,6 @@
 {
  "experiment": "E3 end-to-end pipeline on synthetic held-out complaints",
- "date": "2026-12-07",
+ "date": "2026-12-10",
  "data": {
   "source": "ml/data/processed/test.parquet",
   "split": "route A test",
@@ -50,38 +50,38 @@
   "exact_set_match": 0.264
  },
  "disease_from_text": {
-  "top1": 0.663,
-  "top5": 0.93
+  "top1": 0.78,
+  "top5": 0.964
  },
  "classifier_from_true_vector": {
-  "top1": 0.784,
-  "top5": 0.971
+  "top1": 0.833,
+  "top5": 0.974
  },
  "specialty": {
-  "accuracy_predicted_top1": 0.87,
-  "accuracy_true_vector_top1": 0.934,
-  "specialty_shown_equals_true": 0.706,
+  "accuracy_predicted_top1": 0.925,
+  "accuracy_true_vector_top1": 0.945,
+  "specialty_shown_equals_true": 0.724,
   "true_disease_missing_from_table": 0
  },
  "status_distribution": {
   "ok": 1000
  },
  "urgency_distribution": {
-  "emergency": 257,
-  "routine": 552,
-  "urgent": 99,
-  "self_care": 92
+  "emergency": 255,
+  "routine": 553,
+  "urgent": 110,
+  "self_care": 82
  },
  "explanation_provider": {
   "template": 1000
  },
  "latency_ms": {
-  "median": 858.5,
-  "p95": 1442.8,
-  "max": 4738.6
+  "median": 818.6,
+  "p95": 1291.6,
+  "max": 2377.5
  },
  "stage1_cost": {
-  "top1": 0.121,
-  "top5": 0.041
+  "top1": 0.053,
+  "top5": 0.01
  }
 }

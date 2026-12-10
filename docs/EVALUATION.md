@@ -30,9 +30,9 @@ efficacy. MedLink is a research prototype, not a medical device.
 | Retrieval / faithfulness / triage targets (§IV-B, C) | targets only | partly run, see E4–E7 | — |
 | BioMedLM memory / latency (Table V) | estimates | not measured (no GPU) | — |
 
-The shipped model is the **route A** XGBoost (public file). The app shows five candidates, so its
-relevant figures are top-1 **79.01 %** and top-5 **95.98 %** from a true symptom vector, and
-top-1 **66.3 %** / top-5 **93.0 %** from typed text (E3).
+The shipped model is the **route A** XGBoost (public file) with tuned settings (E1, "Tuned XGBoost
+run"). The app shows five candidates, so its relevant figures are top-1 **83.25 %** and top-5
+**97.39 %** from a true symptom vector, and top-1 **78.0 %** / top-5 **96.4 %** from typed text (E3).
 
 ---
 
@@ -128,12 +128,16 @@ names, so extraction recall is optimistic compared with real patient wording.
 | Measure | Value |
 |---|---|
 | Symptom extraction, micro P / R / F1 | 0.774 / 0.998 / 0.872 |
-| Disease top-1 / top-5 from text | **0.663 / 0.930** |
-| Same rows, classifier on the true vector | 0.784 / 0.971 |
-| Cost of stage 1 (text → symptoms) | −12.1 pt top-1, −4.1 pt top-5 |
-| Specialty of predicted top-1 = specialty of true disease | 0.870 |
-| Urgency mix (emergency / urgent / routine / self-care) | 257 / 99 / 552 / 92 |
-| Latency per chat, median / p95 (laptop under load) | 0.86 s / 1.44 s |
+| Disease top-1 / top-5 from text | **0.780 / 0.964** |
+| Same rows, classifier on the true vector | 0.833 / 0.974 |
+| Cost of stage 1 (text → symptoms) | −5.3 pt top-1, −1.0 pt top-5 |
+| Specialty of predicted top-1 = specialty of true disease | 0.925 |
+| Urgency mix (emergency / urgent / routine / self-care) | 255 / 110 / 553 / 82 |
+| Latency per chat, median / p95 (laptop under load) | 0.82 s / 1.29 s |
+
+These values are from the 2026-12-10 run with the shipped tuned classifier. With the paper-default
+classifier (2026-12-07 run, same complaints) top-1 / top-5 from text were 0.663 / 0.930 and
+specialty agreement 0.870.
 
 The high emergency share comes from red-flag symptoms (chest pain, shortness of breath) that are
 common in the dataset; the triage rules deliberately err towards over-triage. Under-triage
@@ -150,9 +154,12 @@ unchanged and the result is always a subset of Eq. 1's. δ was chosen on the mat
 
 | δ | Extraction P / R / F1 (E3 set) | Top-1 / top-5 from text | Matcher dev set, strict P / R (phrase path) |
 |---|---|---|---|
-| None (Eq. 1 as written) | 0.333 / 0.998 / 0.499 | 0.320 / 0.681 | 0.510 / 0.875 |
-| **0.02 (shipped)** | 0.774 / 0.998 / 0.872 | **0.663 / 0.930** | 0.926 / 0.852 |
-| 0.05 | 0.708 / 0.998 / 0.828 | 0.613 / 0.912 | 0.895 / 0.875 |
+| None (Eq. 1 as written) | 0.333 / 0.998 / 0.499 | 0.541 / 0.831 | 0.510 / 0.875 |
+| **0.02 (shipped)** | 0.774 / 0.998 / 0.872 | **0.780 / 0.964** | 0.926 / 0.852 |
+| 0.05 | 0.708 / 0.998 / 0.828 | 0.765 / 0.955 | 0.895 / 0.875 |
+
+Top-1 / top-5 are from the 2026-12-10 run with the shipped tuned classifier (with the
+paper-default classifier they were 0.320 / 0.681, 0.663 / 0.930 and 0.613 / 0.912).
 
 Not run: τ ∈ {0.6, 0.8}, m ∈ {1, 5}, and MiniLM vs ClinicalBERT (decision D4).
 

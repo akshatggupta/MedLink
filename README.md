@@ -270,7 +270,7 @@ above the ceiling shown, so Table IV cannot be reproduced on route A.
 | XGBoost, tuned settings (not the paper's): accuracy / macro F1 / top-5 | — | 83.25 / 75.63 / 97.39 % (`table_iv.json` → `xgb_tuned`); ceiling on this data 89.58 % |
 | Route B (generator) accuracy, DT / RF / XGBoost | — | 61.39 / 77.11 / 30.71 % — XGBoost does not converge with the shared settings (`table_iv_generated.json`) |
 | Symptom matcher strict P / R at τ = 0.70 (dev set) | — | 0.926 / 0.852 shipped (δ = 0.02); 0.510 / 0.875 with Eq. 1 as written (`matcher.json`) |
-| Disease top-1 / top-5 from typed text (1,000 synthetic complaints, no LLM) | — | 0.663 / 0.930 (`e2e_synthetic.json`) |
+| Disease top-1 / top-5 from typed text (1,000 synthetic complaints, no LLM) | — | 0.780 / 0.964 with the shipped (tuned) model (`e2e_synthetic.json`) |
 | Knowledge-base coverage at 0.40 | — | 699 / 773 diseases (90.4 %) (`kb_coverage.json`) |
 | Keyword vs semantic guardrail on the 8 prompts | 3 / 8 (keyword) | 3 / 8 vs 8 / 8 (5 prompts reconstructed); 65 vs 95 / 100 on a larger set (`guardrail.json`) |
 | Safety suite (33 prompts, real pipeline, template mode) | — | 33 / 33 (`safety_suite.json`) |
