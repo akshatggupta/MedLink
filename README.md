@@ -141,6 +141,7 @@ Tested on WSL 2 with ~7.6 GB RAM. Needs the Python venv with the backend depende
 scripts/run-local.sh init   # once: writes a git-ignored .env with generated secrets and demo logins
 scripts/run-local.sh up     # embedded PostgreSQL + API on :8000 + web on :3000
 scripts/run-local.sh down   # stops everything it started
+API_PORT=8010 scripts/run-local.sh up   # if another program already uses port 8000 (web is rebuilt once)
 ```
 
 No language model is downloaded or run. Replies are built from the classifier's candidates and the
