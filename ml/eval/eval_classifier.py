@@ -43,7 +43,11 @@ PAPER = {
     "rf": {"accuracy": 0.9567, "precision_macro": None, "recall_macro": None, "f1_macro": None},
     "xgb": {"accuracy": 0.9743, "precision_macro": 0.9681, "recall_macro": 0.9625, "f1_macro": 0.9653},
 }
-NAMES = {"dt": "Decision Tree", "rf": "Random Forest", "xgb": "XGBoost"}
+NAMES = {"dt": "Decision Tree", "rf": "Random Forest", "xgb": "XGBoost",
+         "xgb_tuned": "XGBoost (tuned)"}
+# "xgb" = the paper-default settings; "xgb_tuned" = settings chosen on the validation slice only
+# (ml/src/tune_xgb.py), trained with train_classifiers.py --xgb-label tuned. Route A only.
+XGB_FILES = {"xgb": "xgb_model.json", "xgb_tuned": "xgb_model_tuned.json"}
 METRICS = ["accuracy", "precision_macro", "recall_macro", "f1_macro", "top5_accuracy"]
 
 
@@ -135,15 +139,15 @@ def evaluate(corpus: str, corpus_dir: Path | None) -> dict:
         "models": {},
         "paper_table_iv": PAPER,
     }
-    from_xgb_model = None
-    for m in ["dt", "rf", "xgb"]:
+    for m in ["dt", "rf", "xgb", "xgb_tuned"]:
+        from_xgb_model = None
         pf = data_dir / f"preds_{m}.npz"
-        if m == "xgb" and (model_dir / "xgb_model.json").exists():
+        if m in XGB_FILES and (model_dir / XGB_FILES[m]).exists():
             from sys import path as _p
             _p.insert(0, str(REPO / "ml/src"))
             from train_classifiers import topk
 
-            proba, timing = eval_xgb_artefact(model_dir / "xgb_model.json", Xte)
+            proba, timing = eval_xgb_artefact(model_dir / XGB_FILES[m], Xte)
             top_idx, _ = topk(proba)
             if pf.exists():
                 stored = np.load(pf)["top_idx"]
@@ -157,7 +161,7 @@ def evaluate(corpus: str, corpus_dir: Path | None) -> dict:
         res = metrics_from_top(yte, top_idx)
         res["hyperparameters"] = {k: v for k, v in train_log.get(m, {}).items()
                                   if k not in ("full_config", "val_mlogloss_curve")}
-        if m == "xgb" and from_xgb_model:
+        if from_xgb_model:
             res["artefact"] = from_xgb_model
         out["models"][m] = res
         print(f"[{m}] acc={res['accuracy']:.6f} P={res['precision_macro']:.6f} "
@@ -196,6 +200,26 @@ def write_md(a: dict | None, b: dict | None) -> None:
                      "recall_macro": "Recall (macro)", "f1_macro": "F1 (macro)",
                      "top5_accuracy": "Top-5 accuracy (not in paper)"}[k]
             lines.append(f"| {NAMES[m]} | {label} | {pct(paper)} | {ma} | {mb} |")
+    t = a["models"].get("xgb_tuned") if a else None
+    if t:
+        x0, h = a["models"]["xgb"], t["hyperparameters"]
+        lines += ["", "## XGBoost with tuned settings (route A) — not the paper's configuration", "",
+                  "The rows above use the paper-default settings. This run changes only the settings "
+                  f"listed here: `{json.dumps(h.get('overrides_vs_paper_defaults'))}`, up to "
+                  f"{h.get('max_rounds')} rounds, early stopping {h.get('early_stopping_rounds')}. "
+                  "They were chosen on the 10 % validation slice cut from train "
+                  "(`ml/src/tune_xgb.py`, trials in `ml/reports/xgb_trials.json`); the test split was not used "
+                  "for any choice and was scored once, after training.", "",
+                  "| Metric | Paper | Paper-default run | Tuned run |", "|---|---|---|---|"]
+        for k, label in [("accuracy", "Accuracy"), ("precision_macro", "Precision (macro)"),
+                         ("recall_macro", "Recall (macro)"), ("f1_macro", "F1 (macro)"),
+                         ("top5_accuracy", "Top-5 accuracy (not in paper)")]:
+            lines.append(f"| {label} | {pct(PAPER['xgb'].get(k))} | {pct(x0[k])} | {pct(t[k])} |")
+        lines += ["", f"- Validation mlogloss: paper-default {x0['hyperparameters']['best_val_mlogloss']:.5f}, "
+                      f"tuned {h['best_val_mlogloss']:.5f} (best iteration {h['best_iteration']} of "
+                      f"{h['rounds_run']} rounds run).",
+                  f"- Accuracy ceiling for any classifier on this split: "
+                  f"{pct(a['accuracy_ceiling_after_dedup'])}."]
     lines += ["", "## Accuracy ceilings (any classifier of the symptom vector, after de-duplication)", "",
               "| | Route A | Route B |", "|---|---|---|"]
     lines.append(f"| Ceiling | {pct(a['accuracy_ceiling_after_dedup']) if a else 'not run'} | "
@@ -267,7 +291,7 @@ def write_md(a: dict | None, b: dict | None) -> None:
             continue
         for m, d in r["models"].items():
             for k in ["accuracy", "precision_macro", "recall_macro", "f1_macro"]:
-                if PAPER[m].get(k) is not None and abs(d[k] - PAPER[m][k]) > 0.005:
+                if m in PAPER and PAPER[m].get(k) is not None and abs(d[k] - PAPER[m][k]) > 0.005:
                     gaps.append(f"  - {name} {NAMES[m]} {k}: measured {pct(d[k])} vs paper "
                                 f"{pct(PAPER[m][k])} (difference {(d[k] - PAPER[m][k]) * 100:+.2f} pt)")
     if gaps:
@@ -322,13 +346,22 @@ def write_model_card(a: dict) -> None:
     import hashlib
 
     summary = json.loads((REPORTS / "dataset_summary.json").read_text())
-    x = a["models"]["xgb"]
-    model_path = ARTIFACTS / "xgb_model.json"
+    variant = min((m for m in XGB_FILES if m in a["models"]),
+                  key=lambda m: a["models"][m]["hyperparameters"]["best_val_mlogloss"])
+    x = a["models"][variant]
+    model_path = ARTIFACTS / XGB_FILES[variant]
     card = {
         "model": "XGBoost multi:softprob, 773 diseases from a 377-bit symptom vector",
         "intended_use": "triage-support prototype (research); ranks candidate conditions for a "
                         "clinician-facing explanation, not a diagnosis",
-        "artefact": "ml/artifacts/xgb_model.json (XGBoost native JSON)",
+        "artefact": f"ml/artifacts/{XGB_FILES[variant]} (XGBoost native JSON)",
+        "variant": variant,
+        "variant_selection": "lowest validation mlogloss among the trained XGBoost variants "
+                             "(validation slice cut from train; the test split is not used to choose)",
+        "validation_mlogloss_by_variant": {m: a["models"][m]["hyperparameters"]["best_val_mlogloss"]
+                                           for m in XGB_FILES if m in a["models"]},
+        "metrics_test_by_variant": {m: {k: a["models"][m][k] for k in METRICS}
+                                    for m in XGB_FILES if m in a["models"]},
         "artefact_sha256": hashlib.sha256(model_path.read_bytes()).hexdigest(),
         "artefact_bytes": model_path.stat().st_size,
         "feature_order": "ml/artifacts/symptoms.json (377, CSV column order)",

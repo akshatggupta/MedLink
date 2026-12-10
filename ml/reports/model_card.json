@@ -1,12 +1,34 @@
 {
  "model": "XGBoost multi:softprob, 773 diseases from a 377-bit symptom vector",
  "intended_use": "triage-support prototype (research); ranks candidate conditions for a clinician-facing explanation, not a diagnosis",
- "artefact": "ml/artifacts/xgb_model.json (XGBoost native JSON)",
- "artefact_sha256": "15983b03c8d2dde2bffb6b75cc76aa00b07318eaad2fb2264062adac677ef20d",
- "artefact_bytes": 60373117,
+ "artefact": "ml/artifacts/xgb_model_tuned.json (XGBoost native JSON)",
+ "variant": "xgb_tuned",
+ "variant_selection": "lowest validation mlogloss among the trained XGBoost variants (validation slice cut from train; the test split is not used to choose)",
+ "validation_mlogloss_by_variant": {
+  "xgb": 0.5786684059516667,
+  "xgb_tuned": 0.3778576641594164
+ },
+ "metrics_test_by_variant": {
+  "xgb": {
+   "accuracy": 0.7900899237889296,
+   "precision_macro": 0.5888339502868905,
+   "recall_macro": 0.5781177909780622,
+   "f1_macro": 0.5781259044085973,
+   "top5_accuracy": 0.9597584451886817
+  },
+  "xgb_tuned": {
+   "accuracy": 0.8325202394451623,
+   "precision_macro": 0.7648444144357304,
+   "recall_macro": 0.7707551529114034,
+   "f1_macro": 0.7562653359971321,
+   "top5_accuracy": 0.9738667229239735
+  }
+ },
+ "artefact_sha256": "b2cb7f466d3c253d94ecce276b12c8071719fc87c69a9158bd5a889899024aac",
+ "artefact_bytes": 182383812,
  "feature_order": "ml/artifacts/symptoms.json (377, CSV column order)",
  "label_order": "ml/artifacts/diseases.json (773, sorted; label index = position)",
- "training_date": "2026-12-07T21:17:11",
+ "training_date": "2026-12-10T09:30:18",
  "data": {
   "file": "ml/data/raw/diseases_symptoms.csv",
   "sha256": "8de90603ebada467fc2703db2ee4292856e52d64e94982ef926df22fa0c21320",
@@ -22,49 +44,56 @@
    "objective": "multi:softprob",
    "num_class": 773,
    "tree_method": "hist",
-   "max_depth": 6,
+   "max_depth": 1,
    "learning_rate": 0.3,
    "eval_metric": "mlogloss",
    "seed": 42,
-   "nthread": 6
+   "nthread": 6,
+   "min_child_weight": 0,
+   "subsample": 0.3
   },
-  "max_rounds": 200,
-  "early_stopping_rounds": 10,
+  "overrides_vs_paper_defaults": {
+   "max_depth": 1,
+   "min_child_weight": 0,
+   "subsample": 0.3
+  },
+  "max_rounds": 450,
+  "early_stopping_rounds": 20,
   "validation": "10 % stratified slice cut from train (random_state=42); classes with < 2 train rows kept in the fit part",
   "fit_rows": 136558,
   "val_rows": 15168,
-  "rounds_run": 53,
-  "best_iteration": 42,
-  "trees_in_saved_model": 33239,
-  "best_val_mlogloss": 0.5786684059516667,
-  "fit_seconds": 2843.620323896408,
-  "seconds_per_round": 53.65321365842279,
-  "saved_model": "ml/artifacts/xgb_model.json",
-  "saved_model_bytes": 60373117,
+  "rounds_run": 450,
+  "best_iteration": 448,
+  "trees_in_saved_model": 347077,
+  "best_val_mlogloss": 0.3778576641594164,
+  "fit_seconds": 12353.77018404007,
+  "seconds_per_round": 27.452822631200153,
+  "saved_model": "ml/artifacts/xgb_model_tuned.json",
+  "saved_model_bytes": 182383812,
   "note": "model trained on the 90 % fit part (not refit on full train), truncated to the best iteration before saving",
-  "started": "2026-12-07T21:17:11"
+  "started": "2026-12-10T09:30:18"
  },
  "metrics_test": {
-  "accuracy": 0.7900899237889296,
-  "precision_macro": 0.5888339502868905,
-  "recall_macro": 0.5781177909780622,
-  "f1_macro": 0.5781259044085973,
-  "top5_accuracy": 0.9597584451886817,
-  "top3_accuracy": 0.927612668442288,
+  "accuracy": 0.8325202394451623,
+  "precision_macro": 0.7648444144357304,
+  "recall_macro": 0.7707551529114034,
+  "f1_macro": 0.7562653359971321,
+  "top5_accuracy": 0.9738667229239735,
+  "top3_accuracy": 0.9496321299543788,
   "classes_in_macro_average": 698
  },
  "accuracy_ceiling_after_dedup": 0.8958116922492841,
  "load_and_latency": {
-  "model_file_bytes": 60373117,
-  "model_load_seconds": 3.8505649940343574,
+  "model_file_bytes": 182383812,
+  "model_load_seconds": 9.098914779999177,
   "single_vector_predict_ms_dmatrix": {
-   "median": 16.947256459388882,
-   "max": 36.01256397087127,
+   "median": 52.8922924931976,
+   "max": 62.49367899727076,
    "n": 50
   },
   "single_vector_predict_ms_inplace": {
-   "median": 15.841131506022066,
-   "max": 21.765455952845514,
+   "median": 52.05777200171724,
+   "max": 63.96100799611304,
    "n": 50
   },
   "threads": 6,

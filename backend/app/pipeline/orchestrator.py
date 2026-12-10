@@ -201,7 +201,9 @@ def load_components(settings: Settings) -> Components:
 
         if not comps.symptoms:
             raise RuntimeError("vocabulary not loaded")
-        return XGBClassifier(art / "xgb_model.json", comps.diseases, len(comps.symptoms))
+        name = settings.xgb_model_file or (
+            "xgb_model_tuned.json" if (art / "xgb_model_tuned.json").exists() else "xgb_model.json")
+        return XGBClassifier(art / name, comps.diseases, len(comps.symptoms))
 
     comps.classifier = _try(comps, "classifier", classifier)
 

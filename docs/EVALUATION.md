@@ -23,6 +23,7 @@ efficacy. MedLink is a research prototype, not a medical device.
 | XGBoost accuracy | 97.43 % | **79.01 %** | same |
 | XGBoost macro precision / recall / F1 | 96.81 / 96.25 / 96.53 % | 58.88 / 57.81 / 57.81 % | same |
 | XGBoost top-5 accuracy (not in the paper) | — | **95.98 %** | same |
+| XGBoost with tuned settings (not the paper's): accuracy / macro F1 / top-5 | — | **83.25 %** / 75.63 % / **97.39 %** | same, key `xgb_tuned` |
 | Route B (paper's §III-B generator), XGBoost accuracy | — | 30.71 % (see E1) | `table_iv_generated.json` |
 | Keyword guardrail on the 8 prompts | 3 / 8 | 3 / 8 (5 prompts reconstructed) | `guardrail.json` |
 | Semantic guardrail on the same 8 | — | 8 / 8 | same |
@@ -67,12 +68,34 @@ trained on generated data; it was run once. Decision Tree and Random Forest trai
 (5.44 → 4.62 → 6.06 → 9.57 over the first rounds; leaf values reach 462 logits), whereas on route A
 it falls steadily. Labels, model file, validation slice and feature order were checked; no defect
 was found. It is reported as measured. A variant with different XGBoost settings would be a
-separate, labelled run and has not been made. The route B ceiling (98.9 %) is high because 0.5 %
+separate, labelled run and has not been made for route B (route A has one, see below). The route B ceiling (98.9 %) is high because 0.5 %
 bit noise makes almost every vector unique; it is an upper bound, not an expected accuracy.
 Sensitivity (seeds 1–5, noise, cut-points): ceilings 96.75–99.90 %, Decision Tree 53.8–64.8 %;
 Random Forest and XGBoost were not run for those cells (`generator_sensitivity.md`).
 
 Runtime: XGBoost model loads in 3.85 s; one prediction takes ~16 ms on this CPU.
+
+### Tuned XGBoost run (route A) — not the paper's configuration
+
+A Bernoulli naive Bayes probe on the same split scored 83.73 % (diagnostic only, not a reported
+model), which showed the paper-default XGBoost was under-fitted for this data rather than at its
+limit. Settings were then searched on the 10 % validation slice cut from train
+(`ml/src/tune_xgb.py`; the test split is never loaded there). The chosen run changes
+`max_depth` 6 → 1, `min_child_weight` 1 → 0, `subsample` 1 → 0.3, with up to 450 rounds and early
+stopping 20; everything else is unchanged. The test split was scored once, after training.
+
+| Metric | Paper | Paper-default run | Tuned run |
+|---|---|---|---|
+| Accuracy | 97.43 % | 79.01 % | **83.25 %** |
+| Macro precision / recall / F1 | 96.81 / 96.25 / 96.53 % | 58.88 / 57.81 / 57.81 % | 76.48 / 77.08 / 75.63 % |
+| Top-5 (not in paper) | — | 95.98 % | **97.39 %** |
+| Validation mlogloss | — | 0.57867 | 0.37786 |
+
+The run used all 450 rounds (best iteration 448), so the loss was still falling slowly when it
+stopped. The ceiling for any classifier on this split is 89.58 %, so the paper's 97.43 % cannot be
+reached on the public file. The tuned model is the one the app loads (lower validation loss); the
+paper-default model is kept as `xgb_model.json`. Runtime of the tuned model: loads in 9.10 s, one
+prediction takes ~52 ms on this CPU (file 182 MB, not committed).
 
 ## E2 — Guardrail (§IV-D)
 

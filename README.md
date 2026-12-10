@@ -92,7 +92,7 @@ or a [demo step](docs/DEMO.md) exercises it.
 | Storage | PostgreSQL | **Implemented.** Redis (slide 7, not in Table III) is also used: session bits, doctor-list cache, rate limits. | `backend/app/models.py`, `backend/alembic/`, `backend/app/pipeline/session.py`; `backend/tests/test_migrations_seeds.py` (embedded PostgreSQL via `pgserver`) |
 | Chatbot: RAG, ChromaDB | RAG over ChromaDB | **Implemented.** The real index is not in git; build it with `ml/src/build_kb.py`. The `integration` tests against the real index pass (6 / 6). | `backend/app/pipeline/retriever.py`, `ml/src/build_kb.py`; `backend/tests/pipeline/test_retriever.py` |
 | Chatbot: BioMedLM (QLoRA) | BioMedLM, QLoRA fine-tuned | **Not implemented (code written, not run).** No adapter has been trained and nothing has run on a GPU. Without it, text comes from Groq `gpt-oss-20b` (the paper's released-prototype model) or from the template. | `ml/notebooks/biomedlm_qlora_t4.ipynb`, `ml/inference_server/`, `backend/app/llm/biomedlm_*.py`; CPU tests with a fake engine only |
-| Disease ranking | XGBoost on 377-d symptom vector | **Implemented.** Trained on the public file: top-1 79.01 %, top-5 95.98 % (paper: 97.43 % top-1; see Results). | `ml/src/train_classifiers.py`, `backend/app/pipeline/classifier.py`; `backend/tests/test_classifier.py`, `ml/tests/test_classifier.py` |
+| Disease ranking | XGBoost on 377-d symptom vector | **Implemented.** Trained on the public file. Shipped model (tuned settings, chosen on validation data): top-1 83.25 %, top-5 97.39 %. With the paper-default settings: 79.01 % / 95.98 % (paper: 97.43 % top-1; see Results). | `ml/src/train_classifiers.py`, `backend/app/pipeline/classifier.py`; `backend/tests/test_classifier.py`, `ml/tests/test_classifier.py` |
 | Deployment | Docker, Kubernetes, Prometheus, Grafana | **Implemented with a deviation:** written and checked statically only. No image built, nothing applied to a cluster, no rule evaluated, no dashboard rendered. | `deploy/`, `scripts/validate_deploy.py`; [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) §8 |
 
 Other statements in the paper:
@@ -267,6 +267,7 @@ above the ceiling shown, so Table IV cannot be reproduced on route A.
 | Decision Tree / Random Forest / XGBoost accuracy | 91.84 / 95.67 / 97.43 % | 75.59 / 78.70 / 79.01 % (`table_iv.json`) |
 | XGBoost macro precision / recall / F1 | 96.81 / 96.25 / 96.53 % | 58.88 / 57.81 / 57.81 % (`table_iv.json`) |
 | XGBoost top-5 accuracy | — | 95.98 % (`table_iv.json`) |
+| XGBoost, tuned settings (not the paper's): accuracy / macro F1 / top-5 | — | 83.25 / 75.63 / 97.39 % (`table_iv.json` → `xgb_tuned`); ceiling on this data 89.58 % |
 | Route B (generator) accuracy, DT / RF / XGBoost | — | 61.39 / 77.11 / 30.71 % — XGBoost does not converge with the shared settings (`table_iv_generated.json`) |
 | Symptom matcher strict P / R at τ = 0.70 (dev set) | — | 0.926 / 0.852 shipped (δ = 0.02); 0.510 / 0.875 with Eq. 1 as written (`matcher.json`) |
 | Disease top-1 / top-5 from typed text (1,000 synthetic complaints, no LLM) | — | 0.663 / 0.930 (`e2e_synthetic.json`) |

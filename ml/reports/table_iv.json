@@ -138,15 +138,76 @@
    },
    "artefact": {
     "model_file_bytes": 60373117,
-    "model_load_seconds": 3.8505649940343574,
+    "model_load_seconds": 3.1983062640065327,
     "single_vector_predict_ms_dmatrix": {
-     "median": 16.947256459388882,
-     "max": 36.01256397087127,
+     "median": 9.195335995173082,
+     "max": 15.270984004018828,
      "n": 50
     },
     "single_vector_predict_ms_inplace": {
-     "median": 15.841131506022066,
-     "max": 21.765455952845514,
+     "median": 9.003247010696214,
+     "max": 38.778101006755605,
+     "n": 50
+    },
+    "threads": 6,
+    "top1_agreement_with_training_time_predictions": 1.0
+   }
+  },
+  "xgb_tuned": {
+   "accuracy": 0.8325202394451623,
+   "precision_macro": 0.7648444144357304,
+   "recall_macro": 0.7707551529114034,
+   "f1_macro": 0.7562653359971321,
+   "top5_accuracy": 0.9738667229239735,
+   "top3_accuracy": 0.9496321299543788,
+   "test_rows": 37921,
+   "classes_in_macro_average": 698,
+   "hyperparameters": {
+    "model": "xgboost.Booster",
+    "params": {
+     "objective": "multi:softprob",
+     "num_class": 773,
+     "tree_method": "hist",
+     "max_depth": 1,
+     "learning_rate": 0.3,
+     "eval_metric": "mlogloss",
+     "seed": 42,
+     "nthread": 6,
+     "min_child_weight": 0,
+     "subsample": 0.3
+    },
+    "overrides_vs_paper_defaults": {
+     "max_depth": 1,
+     "min_child_weight": 0,
+     "subsample": 0.3
+    },
+    "max_rounds": 450,
+    "early_stopping_rounds": 20,
+    "validation": "10 % stratified slice cut from train (random_state=42); classes with < 2 train rows kept in the fit part",
+    "fit_rows": 136558,
+    "val_rows": 15168,
+    "rounds_run": 450,
+    "best_iteration": 448,
+    "trees_in_saved_model": 347077,
+    "best_val_mlogloss": 0.3778576641594164,
+    "fit_seconds": 12353.77018404007,
+    "seconds_per_round": 27.452822631200153,
+    "saved_model": "ml/artifacts/xgb_model_tuned.json",
+    "saved_model_bytes": 182383812,
+    "note": "model trained on the 90 % fit part (not refit on full train), truncated to the best iteration before saving",
+    "started": "2026-12-10T09:30:18"
+   },
+   "artefact": {
+    "model_file_bytes": 182383812,
+    "model_load_seconds": 9.098914779999177,
+    "single_vector_predict_ms_dmatrix": {
+     "median": 52.8922924931976,
+     "max": 62.49367899727076,
+     "n": 50
+    },
+    "single_vector_predict_ms_inplace": {
+     "median": 52.05777200171724,
+     "max": 63.96100799611304,
      "n": 50
     },
     "threads": 6,

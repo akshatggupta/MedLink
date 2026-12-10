@@ -82,6 +82,7 @@ Defaults are in `backend/app/config.py`; `backend/tests/test_config.py` pins the
 | Follow-ups | when < 3 symptoms or P(top1) < 0.5; ≤ 3 per session | `MAX_FOLLOWUPS` | `followup.py` |
 | Session memory | 1800 s TTL; bits only | `SESSION_TTL_SECONDS` | `session.py` |
 | XGBoost | `multi:softprob`, hist, max_depth 6, eta 0.3, ≤ 200 rounds, early stop 10 on a 10 % stratified slice of train | — | `ml/src/train_classifiers.py` |
+| XGBoost, tuned (shipped) | as above except max_depth 1, min_child_weight 0, subsample 0.3, ≤ 450 rounds, early stop 20; settings chosen on the validation slice (`ml/src/tune_xgb.py`) | — | `train_classifiers.py --xgb-label tuned` → `xgb_model_tuned.json` |
 | Split | Exact (x, y) duplicates removed, then 80/20 stratified, `random_state=42` | — | `ml/src/prepare_data.py` |
 
 ## Deviations from the paper

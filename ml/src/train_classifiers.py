@@ -225,8 +225,15 @@ def val_split(y: np.ndarray, seed: int = SEED, frac: float = XGB_VAL_FRACTION):
 
 
 def train_xgb(Xtr, ytr, Xte, out_dir: Path, max_rounds: int = XGB_MAX_ROUNDS,
-              time_rounds: int | None = None) -> dict:
+              time_rounds: int | None = None, overrides: dict | None = None,
+              early_stop: int = XGB_EARLY_STOP, label: str | None = None) -> dict:
+    """``overrides``/``label`` train a separately named variant (xgb_model_<label>.json); the
+    settings for a variant are chosen on the validation slice only (ml/src/tune_xgb.py)."""
     import xgboost as xgb
+
+    XGB_PARAMS = {**globals()["XGB_PARAMS"], **(overrides or {})}  # noqa: N806 - local copy
+    XGB_EARLY_STOP = early_stop  # noqa: N806
+    suffix = f"_{label}" if label else ""
 
     fit_idx, val_idx = val_split(ytr)
     dfit = xgb.QuantileDMatrix(Xtr[fit_idx], label=ytr[fit_idx])
@@ -248,13 +255,14 @@ def train_xgb(Xtr, ytr, Xte, out_dir: Path, max_rounds: int = XGB_MAX_ROUNDS,
     best = int(booster.best_iteration)
     rounds_run = booster.num_boosted_rounds()
     final = booster[: best + 1]
-    model_path = out_dir / "xgb_model.json"
+    model_path = out_dir / f"xgb_model{suffix}.json"
     final.save_model(model_path)
     proba = final.predict(xgb.DMatrix(Xte))
-    save_preds(out_dir / "preds_xgb.npz", proba)
+    save_preds(out_dir / f"preds_xgb{suffix}.npz", proba)
     info = {
         "model": "xgboost.Booster",
         "params": XGB_PARAMS,
+        "overrides_vs_paper_defaults": overrides or {},
         "max_rounds": max_rounds,
         "early_stopping_rounds": XGB_EARLY_STOP,
         "validation": "10 % stratified slice cut from train (random_state=42); "
@@ -329,6 +337,11 @@ def main() -> None:
     ap.add_argument("--rf-parallel", type=int, default=2, help="RF trees grown at once (RAM bound)")
     ap.add_argument("--xgb-max-rounds", type=int, default=XGB_MAX_ROUNDS)
     ap.add_argument("--time-rounds", type=int, default=None)
+    ap.add_argument("--xgb-set", nargs="*", default=[], metavar="KEY=VALUE",
+                    help="override XGBoost settings for a labelled variant, e.g. max_depth=3")
+    ap.add_argument("--xgb-early-stop", type=int, default=XGB_EARLY_STOP)
+    ap.add_argument("--xgb-label", default=None,
+                    help="variant name: writes xgb_model_<label>.json / preds_xgb_<label>.npz")
     ap.add_argument("--diagnose-rounds", type=int, default=None,
                     help="log fit/val mlogloss + leaf sizes for N rounds to xgb_diagnostic.json; no model")
     args = ap.parse_args()
@@ -359,9 +372,16 @@ def main() -> None:
         elif m == "rf":
             info = train_rf(Xtr, ytr, Xte, data_dir, args.rf_parallel)
         elif m == "xgb":
-            info = train_xgb(Xtr, ytr, Xte, out_dir, args.xgb_max_rounds)
+            if args.xgb_set and not args.xgb_label:
+                raise SystemExit("--xgb-set needs --xgb-label (the default-settings model is kept)")
+            overrides = {k: json.loads(v) for k, v in (kv.split("=", 1) for kv in args.xgb_set)}
+            info = train_xgb(Xtr, ytr, Xte, out_dir, args.xgb_max_rounds, overrides=overrides,
+                             early_stop=args.xgb_early_stop, label=args.xgb_label)
+            pname = f"preds_xgb_{args.xgb_label}.npz" if args.xgb_label else "preds_xgb.npz"
             if out_dir != data_dir:  # keep all predictions beside the split
-                (out_dir / "preds_xgb.npz").replace(data_dir / "preds_xgb.npz")
+                (out_dir / pname).replace(data_dir / pname)
+            if args.xgb_label:
+                m = f"xgb_{args.xgb_label}"
         else:
             raise SystemExit(f"unknown model {m}")
         info["started"] = started

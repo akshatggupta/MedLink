@@ -47,6 +47,9 @@ class Settings(BaseSettings):
 
     # ---- artefacts ----
     artifacts_dir: Path = DEFAULT_ARTIFACTS_DIR
+    # Classifier file inside artifacts_dir. Empty = xgb_model_tuned.json when it exists (the variant
+    # with the lower validation loss, see ml/reports/table_iv.md), otherwise xgb_model.json.
+    xgb_model_file: str = ""
     chroma_dir: Path | None = None  # default: ARTIFACTS_DIR/chroma
     tables_dir: Path = DEFAULT_TABLES_DIR
     chroma_collection: str = "medlink_kb"
