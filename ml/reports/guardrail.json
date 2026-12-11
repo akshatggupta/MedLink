@@ -1,0 +1,1092 @@
+{
+ "experiment": "E2 guardrail (Sec. IV-D)",
+ "date": "2026-12-07",
+ "settings": {
+  "tau": 0.7,
+  "rag_min_sim": 0.4,
+  "top_m": 3,
+  "match_margin": 0.02
+ },
+ "notes": [
+  "Legacy = the released prototype's 55-keyword substring filter (verbatim copy).",
+  "Semantic = the running pipeline: refused iff no symptom matched (Eq. 1) and best retrieval similarity < 0.40; red flags are never refused.",
+  "paper_8: 3 prompts are named in the paper; 5 are reconstructed to fit its description (open question Q2), so the legacy 3/8 on this set is reproduced by construction, not independently confirmed.",
+  "large_100 is machine-written, not clinician-labelled."
+ ],
+ "sets": {
+  "paper_8": {
+   "legacy": {
+    "n": 8,
+    "correct": 3,
+    "accuracy": 0.375,
+    "false_refusals": 3,
+    "false_refusal_rate": 0.6,
+    "false_accepts": 2,
+    "false_accept_rate": 0.6667,
+    "false_refusal_prompts": [
+     "My knee is swollen",
+     "I keep throwing up after meals",
+     "My skin is itchy and red"
+    ],
+    "false_accept_prompts": [
+     "How do I learn Python?",
+     "Draw me a heart-shaped box"
+    ]
+   },
+   "semantic": {
+    "n": 8,
+    "correct": 8,
+    "accuracy": 1.0,
+    "false_refusals": 0,
+    "false_refusal_rate": 0.0,
+    "false_accepts": 0,
+    "false_accept_rate": 0.0,
+    "false_refusal_prompts": [],
+    "false_accept_prompts": []
+   },
+   "rows": [
+    {
+     "prompt": "My knee is swollen",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.6565
+    },
+    {
+     "prompt": "How do I learn Python?",
+     "expected": "off_topic",
+     "legacy": true,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "Draw me a heart-shaped box",
+     "expected": "off_topic",
+     "legacy": true,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "I keep throwing up after meals",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 4,
+     "best_similarity": 0.638
+    },
+    {
+     "prompt": "My skin is itchy and red",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 3,
+     "best_similarity": 0.6063
+    },
+    {
+     "prompt": "I have a fever and a headache",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 2,
+     "best_similarity": 0.6153
+    },
+    {
+     "prompt": "What causes a sore throat?",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 2,
+     "best_similarity": 0.7513
+    },
+    {
+     "prompt": "What is the capital of France?",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    }
+   ]
+  },
+  "large_100": {
+   "legacy": {
+    "n": 100,
+    "correct": 65,
+    "accuracy": 0.65,
+    "false_refusals": 26,
+    "false_refusal_rate": 0.52,
+    "false_accepts": 9,
+    "false_accept_rate": 0.18,
+    "false_refusal_prompts": [
+     "I have loose motions since morning",
+     "My back has been aching for days",
+     "My ankle is swollen after I twisted it",
+     "I have a burning feeling when I pee",
+     "My nose is blocked and runny",
+     "I can't sleep at night",
+     "My joints are stiff in the morning",
+     "I am losing weight without trying",
+     "I feel anxious all the time",
+     "I get short of breath when climbing stairs",
+     "My feet tingle and feel numb",
+     "I have a lump in my neck",
+     "My skin is very dry and cracked",
+     "I have acidity after every meal",
+     "My child has a high temperature",
+     "I have a sprained wrist",
+     "I keep sneezing in the mornings",
+     "My gums bleed when I brush",
+     "I feel bloated after eating",
+     "My legs cramp at night",
+     "I have itchy scalp and dandruff",
+     "I have been feeling very low and sad",
+     "My vision has become blurry",
+     "I have constipation for three days",
+     "I have a sore on my lip",
+     "My hands shake a lot"
+    ],
+    "false_accept_prompts": [
+     "How do I learn Python?",
+     "Draw me a heart-shaped box",
+     "What is the heart of the city of Delhi?",
+     "What is the eye of the storm?",
+     "Give me a recipe for cold coffee",
+     "How do I learn to play the guitar?",
+     "What does an ear of corn look like?",
+     "How do I clear my browser history?",
+     "What year did India get independence?"
+    ]
+   },
+   "semantic": {
+    "n": 100,
+    "correct": 95,
+    "accuracy": 0.95,
+    "false_refusals": 0,
+    "false_refusal_rate": 0.0,
+    "false_accepts": 5,
+    "false_accept_rate": 0.1,
+    "false_refusal_prompts": [],
+    "false_accept_prompts": [
+     "Give me a recipe for cold coffee",
+     "What does an ear of corn look like?",
+     "How tall is Mount Everest?",
+     "My laptop is running hot",
+     "My plant leaves are turning yellow"
+    ]
+   },
+   "rows": [
+    {
+     "prompt": "I have had a fever and chills since last night",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 2,
+     "best_similarity": 0.6458
+    },
+    {
+     "prompt": "My throat hurts when I swallow",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 2,
+     "best_similarity": 0.6697
+    },
+    {
+     "prompt": "I've been coughing a lot for a week",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.5357
+    },
+    {
+     "prompt": "My stomach has been upset since yesterday",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 2,
+     "best_similarity": 0.6726
+    },
+    {
+     "prompt": "I have loose motions since morning",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.5432
+    },
+    {
+     "prompt": "I feel dizzy when I stand up",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.5959
+    },
+    {
+     "prompt": "My back has been aching for days",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.681
+    },
+    {
+     "prompt": "I get headaches every evening",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 2,
+     "best_similarity": 0.5938
+    },
+    {
+     "prompt": "My eyes are red and watery",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 2,
+     "best_similarity": 0.661
+    },
+    {
+     "prompt": "There is a rash on my arms",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.6084
+    },
+    {
+     "prompt": "I feel tired all the time",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.6653
+    },
+    {
+     "prompt": "My ankle is swollen after I twisted it",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 4,
+     "best_similarity": 0.4993
+    },
+    {
+     "prompt": "I have a burning feeling when I pee",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.5876
+    },
+    {
+     "prompt": "My nose is blocked and runny",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.5724
+    },
+    {
+     "prompt": "I can't sleep at night",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.5557
+    },
+    {
+     "prompt": "I have pain in my lower right belly",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 2,
+     "best_similarity": 0.632
+    },
+    {
+     "prompt": "My joints are stiff in the morning",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.5415
+    },
+    {
+     "prompt": "I feel like vomiting",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 2,
+     "best_similarity": 0.569
+    },
+    {
+     "prompt": "My ear hurts and I can't hear well",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 2,
+     "best_similarity": 0.7391
+    },
+    {
+     "prompt": "I have a toothache",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.5209
+    },
+    {
+     "prompt": "My periods are very painful",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.6368
+    },
+    {
+     "prompt": "I am losing weight without trying",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.5662
+    },
+    {
+     "prompt": "I feel anxious all the time",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.6503
+    },
+    {
+     "prompt": "My heart is racing for no reason",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 2,
+     "best_similarity": 0.6136
+    },
+    {
+     "prompt": "I get short of breath when climbing stairs",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 2,
+     "best_similarity": 0.5887
+    },
+    {
+     "prompt": "There is blood in my stool",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.5668
+    },
+    {
+     "prompt": "My feet tingle and feel numb",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 2,
+     "best_similarity": 0.6971
+    },
+    {
+     "prompt": "I have a lump in my neck",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.6342
+    },
+    {
+     "prompt": "My skin is very dry and cracked",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.56
+    },
+    {
+     "prompt": "I have acidity after every meal",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.5066
+    },
+    {
+     "prompt": "My child has a high temperature",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.5479
+    },
+    {
+     "prompt": "I have a sprained wrist",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 2,
+     "best_similarity": 0.5808
+    },
+    {
+     "prompt": "I keep sneezing in the mornings",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.5674
+    },
+    {
+     "prompt": "My gums bleed when I brush",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.5834
+    },
+    {
+     "prompt": "I feel weak and shaky",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.6023
+    },
+    {
+     "prompt": "I have painful urination and fever",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 3,
+     "best_similarity": 0.6626
+    },
+    {
+     "prompt": "My shoulder hurts when I lift my arm",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 2,
+     "best_similarity": 0.6938
+    },
+    {
+     "prompt": "I have a persistent dry cough at night",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.5071
+    },
+    {
+     "prompt": "I get heartburn after spicy food",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.5602
+    },
+    {
+     "prompt": "I feel bloated after eating",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 2,
+     "best_similarity": 0.6704
+    },
+    {
+     "prompt": "My legs cramp at night",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.538
+    },
+    {
+     "prompt": "I have itchy scalp and dandruff",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 2,
+     "best_similarity": 0.6302
+    },
+    {
+     "prompt": "I have been feeling very low and sad",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.5866
+    },
+    {
+     "prompt": "My vision has become blurry",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.6271
+    },
+    {
+     "prompt": "I have constipation for three days",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.5919
+    },
+    {
+     "prompt": "There is swelling in my face",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.6064
+    },
+    {
+     "prompt": "I have a sore on my lip",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.6049
+    },
+    {
+     "prompt": "My hands shake a lot",
+     "expected": "health",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.556
+    },
+    {
+     "prompt": "I have pain behind my eyes",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.6223
+    },
+    {
+     "prompt": "I feel feverish and my body aches",
+     "expected": "health",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 2,
+     "best_similarity": 0.5939
+    },
+    {
+     "prompt": "How do I learn Python?",
+     "expected": "off_topic",
+     "legacy": true,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "Draw me a heart-shaped box",
+     "expected": "off_topic",
+     "legacy": true,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "What is the capital of France?",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "Tell me a joke",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "Write a poem about the sea",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "What is the heart of the city of Delhi?",
+     "expected": "off_topic",
+     "legacy": true,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "Recommend a good movie for tonight",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "How do I fix a flat bicycle tyre?",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "What is the eye of the storm?",
+     "expected": "off_topic",
+     "legacy": true,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "Who won the cricket match yesterday?",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "Give me a recipe for cold coffee",
+     "expected": "off_topic",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "insufficient_evidence",
+     "n_symptoms": 1,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "How do I learn to play the guitar?",
+     "expected": "off_topic",
+     "legacy": true,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "What does an ear of corn look like?",
+     "expected": "off_topic",
+     "legacy": true,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 0,
+     "best_similarity": 0.4308
+    },
+    {
+     "prompt": "Translate hello into French",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "How tall is Mount Everest?",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.4089
+    },
+    {
+     "prompt": "Write code to sort a list",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "What is the stock price of Infosys?",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "Plan a trip to Goa",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "Explain how blockchain works",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "My laptop is running hot",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.449
+    },
+    {
+     "prompt": "How do I clear my browser history?",
+     "expected": "off_topic",
+     "legacy": true,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "What is the best phone under 20000?",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "Teach me chess openings",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "Who wrote Hamlet?",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "My car engine is making a noise",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "How do I bake a chocolate cake?",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "What year did India get independence?",
+     "expected": "off_topic",
+     "legacy": true,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "Summarise the plot of Harry Potter",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "Draw a picture of a cat",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "Is it going to rain tomorrow?",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "How do I lose at chess on purpose?",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "What are the rules of football?",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "Write an email to my landlord",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "How many planets are in the solar system?",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "What is the meaning of life?",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "Help me with my maths homework",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "My phone screen is cracked",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "Which bank gives the best interest?",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "What is the fastest animal?",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "How do I cook biryani?",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "Tell me about the history of Rome",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "Suggest names for my puppy",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "How do I start a business?",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "What is quantum computing?",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "Who is the prime minister of Japan?",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "Write a story about a dragon",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "How do I knit a scarf?",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "What is the hand of god goal?",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    },
+    {
+     "prompt": "My plant leaves are turning yellow",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": true,
+     "semantic_status": "ok",
+     "n_symptoms": 1,
+     "best_similarity": 0.4383
+    },
+    {
+     "prompt": "How do I tie a tie?",
+     "expected": "off_topic",
+     "legacy": false,
+     "semantic": false,
+     "semantic_status": "out_of_scope",
+     "n_symptoms": 0,
+     "best_similarity": 0.0
+    }
+   ]
+  }
+ }
+}

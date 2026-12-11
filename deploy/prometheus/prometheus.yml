@@ -1,0 +1,25 @@
+# Prometheus for the docker-compose stack (P8.9). Scrapes the api's /metrics (default
+# prometheus-fastapi-instrumentator HTTP metrics + the medlink_* pipeline metrics).
+# `rule_files` is relative to this file, so the same config works in the container
+# (/etc/prometheus) and with `promtool check config deploy/prometheus/prometheus.yml`.
+#
+# Kubernetes: the api pods carry prometheus.io/scrape|port|path annotations; point a
+# kubernetes_sd_configs job (or kube-prometheus-stack's PodMonitor) at namespace medlink and keep
+# job="medlink-api" so alerts.yml and the Grafana dashboard work unchanged.
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+rule_files:
+  - alerts.yml
+
+scrape_configs:
+  - job_name: medlink-api
+    metrics_path: /metrics
+    scrape_interval: 15s
+    static_configs:
+      - targets: ["api:8000"]
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]

@@ -1,0 +1,15 @@
+{
+  "id": "<kaggle-username>/medlink-biomedlm-qlora",
+  "title": "medlink-biomedlm-qlora",
+  "code_file": "biomedlm_qlora_t4.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": ["<kaggle-username>/medlink-finetune"],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

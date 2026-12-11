@@ -1,0 +1,93 @@
+# Route B — generator settings of paper §III-B, PRE-REGISTERED (P1.9).
+#
+# Values copied from plan/07-achieving-the-paper.md §6.2. This file is committed on its own,
+# before any model is trained on generated data; the commit time is the evidence that the
+# settings were not tuned. DO NOT EDIT AFTER THAT COMMIT. Variants go in separate files /
+# the `sensitivity` block below (which never changes the headline run).
+#
+# Where §6.2 leaves an implementation detail open, the choice is fixed here, before
+# generation, and marked "(choice)".
+
+version: 1
+corpus_name: generated_v1
+
+vocabulary:
+  # the 773 disease names and 377 symptom names of the public file (Table II)
+  symptoms: ml/artifacts/symptoms.json   # CSV column order = vector layout
+  diseases: ml/artifacts/diseases.json   # sorted, label index = position
+  source_csv: ml/data/raw/diseases_symptoms.csv
+  source_sha256: 8de90603ebada467fc2703db2ee4292856e52d64e94982ef926df22fa0c21320
+
+association:
+  # f_ds = share of disease d's rows (raw public file, duplicates included) that have symptom s
+  f_ds_rows: raw
+  # theta_ds levels: 0.80 if f_ds >= 0.60; 0.40 if 0.25 <= f_ds < 0.60;
+  # 0.10 if 0.05 <= f_ds < 0.25; otherwise not associated (theta = 0)
+  cut_points: [0.60, 0.25, 0.05]
+  theta_levels: [0.80, 0.40, 0.10]
+  # every disease has a strong symptom: if no f_ds reaches 0.60, its most frequent symptom
+  # (highest f_ds; ties -> lowest column index (choice)) is promoted to 0.80
+  promote_most_frequent_to_strong: true
+
+prevalence:
+  # diseases ranked by row count in the public file (descending; ties -> label index (choice)),
+  # split into thirds (numpy.array_split order: 258 / 258 / 257) common / occasional / rare
+  weights: {common: 3, occasional: 2, rare: 1}
+  # pi_d = weight(d) / sum of weights over all 773 diseases
+
+correlated_groups:
+  # symptoms whose co-occurrence Jaccard over all raw rows is >= 0.50 form a group, at most 4
+  # per group. Grouping algorithm (choice): greedy single linkage — candidate pairs processed in
+  # descending Jaccard (ties -> (i, j) ascending); two groups merge if the pair's Jaccard >=
+  # threshold and the merged size <= max_size.
+  jaccard_threshold: 0.50
+  max_size: 4
+  # within a disease, group members that share the same theta level are drawn with ONE shared
+  # Bernoulli(theta) draw (all present or all absent); every other symptom is drawn independently
+  shared_draw_within_same_level: true
+
+single_symptom_cases:
+  # 0.18 % of records = the public file's rate 443 / 246,945. Count = round(rate * n_records).
+  rate_numerator: 443
+  rate_denominator: 246945
+  # a disease's strong symptom alone, chosen among symptoms for which that disease is the most
+  # likely owner. owner(s) = argmax_d count(rows of d with s) in the raw file (ties -> lowest
+  # label index) (choice). Eligible pairs: theta_ds = 0.80 and owner(s) = d. A single-symptom
+  # record draws d by pi_d restricted to diseases with >= 1 eligible pair (renormalised), then
+  # s uniformly among d's eligible symptoms (choice).
+  eligible_theta: 0.80
+
+noise:
+  # every one of the 377 bits flipped with probability 0.005, applied to every record,
+  # single-symptom records included (choice: §III-B names no exception)
+  flip_probability: 0.005
+
+empty_records:
+  # a record needs at least one symptom. Empty after noise -> redraw the symptoms (and noise)
+  # for the same disease until non-empty (choice: keeps the pi_d draw intact)
+  policy: redraw_same_disease
+
+generation:
+  n_records: 246000
+  seed: 42
+  rng: numpy.random.default_rng   # PCG64
+  output_dir: ml/data/processed/generated
+
+after_generation:
+  # identical to route A: remove exact (x, y) duplicates -> stratified 80/20 (random_state 42,
+  # classes with < 2 rows train-only) -> train DT, RF, XGBoost with route A's settings
+  pipeline: prepare_data.py --corpus generated -> train_classifiers.py --corpus generated -> eval_classifier.py --corpus generated
+  route_specific_model_settings: none
+
+# ---------------------------------------------------------------------------------------------
+# Sensitivity grid for P1.14. NOT used by the headline run above. Pre-registered here so the grid
+# itself was fixed before any result was seen. Each cell changes ONE setting from the headline.
+# Every cell is reported (run or "not run"); the headline stays the run above.
+sensitivity:
+  seeds: [1, 2, 3, 4, 5]               # noise 0.005, headline cut-points
+  noise: [0.0025, 0.01]                # seed 42, headline cut-points (0.005 = headline)
+  cut_points:                          # seed 42, noise 0.005; one step either side
+    # step = 0.05 for the 0.60 and 0.25 cut-points; 0.025 for the 0.05 cut-point (a full 0.05 step
+    # down would make it 0.00, i.e. associate every symptom ever seen with the disease) (choice)
+    lower: [0.55, 0.20, 0.025]
+    higher: [0.65, 0.30, 0.075]

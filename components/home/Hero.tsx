@@ -6,24 +6,19 @@ import * as random from "maath/random/dist/maath-random.esm";
 import { motion } from "framer-motion";
 import { ArrowRight, Play } from "lucide-react";
 import Link from "next/link";
-import { useRef, useState, useEffect } from "react";
-
-import Image from "next/image";
+import { useRef, useState } from "react";
+import type * as THREE from "three";
 import { useTheme } from "next-themes";
 
 
-function Particles(props: any) {
-  const ref = useRef<any>(null);
-  const { resolvedTheme } = useTheme(); // ✅ IMPORTANT: use resolvedTheme
-  const [mounted, setMounted] = useState(false);
+function Particles() {
+  const ref = useRef<THREE.Points>(null);
+  // The canvas only renders in the browser, so there is no server markup to mismatch.
+  const { resolvedTheme } = useTheme();
 
   const [sphere] = useState(() =>
     random.inSphere(new Float32Array(5000), { radius: 1.5 })
   );
-
-  useEffect(() => {
-    setMounted(true); // ✅ prevent hydration mismatch
-  }, []);
 
   useFrame((state, delta) => {
     if (ref.current) {
@@ -34,7 +29,7 @@ function Particles(props: any) {
 
   // ✅ TRUE dark vs light detection
   const particleColor =
-    mounted && resolvedTheme === "dark"
+    resolvedTheme === "dark"
       ? "#4ADE80" // Dark Mode Color (Mint Glow)
       : "#14532D"; // Light Mode Color (Deep Green)
 
@@ -45,7 +40,6 @@ function Particles(props: any) {
         positions={sphere}
         stride={3}
         frustumCulled={false}
-        {...props}
       >
         <PointMaterial
           transparent
@@ -107,8 +101,8 @@ export function Hero() {
           </h1>
 
           <p className="text-xl md:text-2xl text-slate-600 max-w-2xl mx-auto mb-12 leading-relaxed">
-            Check your symptoms, find doctors, book appointments, and access
-              medical records all in one place with Med-link.
+            Describe your symptoms, see which kind of doctor to visit, find one
+              nearby and book an appointment — all in one place with MedLink.
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-20">
@@ -121,10 +115,10 @@ text-white shadow-lg shadow-green-500/30
               Get Started
               <ArrowRight className="w-4 h-4" />
             </Link>
-            <button className="px-8 py-4 rounded-full bg-white text-slate-700 font-semibold border border-slate-200 hover:bg-slate-50 transition-all hover:scale-105 flex items-center gap-2 shadow-sm">
+            <Link href="/ai-assistant" className="px-8 py-4 rounded-full bg-white text-slate-700 font-semibold border border-slate-200 hover:bg-slate-50 transition-all hover:scale-105 flex items-center gap-2 shadow-sm">
               <Play className="w-4 h-4 fill-current" />
-              Watch Demo
-            </button>
+              Try the AI Assistant
+            </Link>
           </div>
 
           {/* Glassmorphism Interface Preview */}
@@ -167,12 +161,12 @@ text-white shadow-lg shadow-green-500/30
               <div className="absolute bottom-10 right-10 bg-white p-4 rounded-xl shadow-lg border border-slate-100 animate-float-delayed">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
-                    💊
+                    🩺
                   </div>
                   <div>
-                    <p className="text-xs text-slate-500">Prescription Ready</p>
+                    <p className="text-xs text-slate-500">Recommended specialty</p>
                     <p className="font-bold text-slate-800">
-                      Amoxicillin 500mg
+                      General Physician
                     </p>
                   </div>
                 </div>

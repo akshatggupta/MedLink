@@ -1,0 +1,44 @@
+{
+  "collection": "medlink_kb",
+  "chroma_dir": "ml/artifacts/chroma",
+  "distance": "cosine (similarity = 1 - distance)",
+  "sources": [
+    {
+      "name": "MedlinePlus Health Topics",
+      "file": "mplus_topics_compressed_2026-12-05.zip",
+      "sha256": "c1ddb16ff00d766692471ba71ae05ab9c41c363cdb1e5e5afff3386f8a51f959",
+      "file_date": "2026-12-05",
+      "n_topics": 1015,
+      "n_chunks": 2452,
+      "attribution": "Courtesy of MedlinePlus from the National Library of Medicine (MedlinePlus.gov)."
+    }
+  ],
+  "n_topics": 1015,
+  "n_docs_total": 1015,
+  "n_chunks": 2452,
+  "chunk_size": 256,
+  "chunk_overlap": 32,
+  "chunk_token_counting": "MiniLM word-pieces incl. [CLS]/[SEP] and the title prefix; a chunk is the exact embedder input and is <= 256 so it is never truncated; edges snapped to whole words",
+  "chunk_minilm_tokens": {
+    "min": 37,
+    "median": 256.0,
+    "mean": 215.7,
+    "p95": 256.0,
+    "max": 256
+  },
+  "chunk_biomedlm_tokens": {
+    "min": 37,
+    "median": 254.0,
+    "mean": 228.0,
+    "p95": 293.0,
+    "max": 329,
+    "tokenizer": "stanford-crfm/BioMedLM (vocab.json + merges.txt only)"
+  },
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_backend": "onnx",
+  "dim": 384,
+  "rag_min_sim": 0.4,
+  "coverage_before": 0.9043,
+  "coverage_after": null,
+  "build_seconds": 277.8
+}

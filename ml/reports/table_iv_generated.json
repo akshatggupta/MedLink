@@ -1,0 +1,263 @@
+{
+ "corpus": "generated",
+ "test_rows": 47078,
+ "classes_in_test": 773,
+ "classes_total": 773,
+ "macro_average_note": "macro precision/recall/F1 over the classes present in the test split (labels=present, zero_division=0); single-row classes after de-dup are train-only (R2)",
+ "accuracy_ceiling_after_dedup": 0.9889757423849781,
+ "rows_after_dedup": 235390,
+ "models": {
+  "dt": {
+   "accuracy": 0.6138960873444071,
+   "precision_macro": 0.6049380109502839,
+   "recall_macro": 0.5976252673751777,
+   "f1_macro": 0.5956822190051908,
+   "top5_accuracy": 0.6303793704065593,
+   "top3_accuracy": 0.6277454437316793,
+   "test_rows": 47078,
+   "classes_in_macro_average": 773,
+   "hyperparameters": {
+    "model": "DecisionTreeClassifier",
+    "params": {
+     "ccp_alpha": 0.0,
+     "class_weight": null,
+     "criterion": "gini",
+     "max_depth": null,
+     "max_features": null,
+     "max_leaf_nodes": null,
+     "min_impurity_decrease": 0.0,
+     "min_samples_leaf": 1,
+     "min_samples_split": 2,
+     "min_weight_fraction_leaf": 0.0,
+     "monotonic_cst": null,
+     "random_state": 42,
+     "splitter": "best"
+    },
+    "fit_seconds": 34.75533366203308,
+    "node_count": 142735,
+    "depth": 336,
+    "leaves": 71368,
+    "value_array_bytes": 882673240,
+    "saved_model": null,
+    "started": "2026-12-07T22:19:32"
+   }
+  },
+  "rf": {
+   "accuracy": 0.771082034071116,
+   "precision_macro": 0.7602216138849287,
+   "recall_macro": 0.7543366863142761,
+   "f1_macro": 0.7538020340126323,
+   "top5_accuracy": 0.9217468881430817,
+   "top3_accuracy": 0.8914779727261141,
+   "test_rows": 47078,
+   "classes_in_macro_average": 773,
+   "hyperparameters": {
+    "model": "RandomForestClassifier (streamed, exact sklearn construction)",
+    "params": {
+     "bootstrap": true,
+     "ccp_alpha": 0.0,
+     "class_weight": null,
+     "criterion": "gini",
+     "max_depth": null,
+     "max_features": "sqrt",
+     "max_leaf_nodes": null,
+     "max_samples": null,
+     "min_impurity_decrease": 0.0,
+     "min_samples_leaf": 1,
+     "min_samples_split": 2,
+     "min_weight_fraction_leaf": 0.0,
+     "monotonic_cst": null,
+     "n_estimators": 100,
+     "n_jobs": null,
+     "oob_score": false,
+     "random_state": 42,
+     "verbose": 0,
+     "warm_start": false
+    },
+    "tree_seeds_first5": [
+     1608637542,
+     1273642419,
+     1935803228,
+     787846414,
+     996406378
+    ],
+    "trees_built_in_parallel": 1,
+    "node_count": {
+     "min": 148737,
+     "mean": 150352.04,
+     "max": 151967
+    },
+    "value_array_bytes_per_tree": {
+     "mean": 929777015.36,
+     "max": 939763928
+    },
+    "estimated_bytes_all_trees": 92977701536,
+    "fit_seconds_per_tree_mean": 2.8289236307144163,
+    "saved_model": null,
+    "note": "100-tree forest too large for RAM (see estimated_bytes_all_trees); trees grown one at a time with sklearn's own seeds and bootstrap, test predict_proba accumulated, trees discarded. Model not saved (app ships XGBoost).",
+    "fit_seconds": 300.0578124523163,
+    "started": "2026-12-07T22:20:29"
+   }
+  },
+  "xgb": {
+   "accuracy": 0.3071073537533455,
+   "precision_macro": 0.44275373321229605,
+   "recall_macro": 0.2806561973447163,
+   "f1_macro": 0.2956988680316379,
+   "top5_accuracy": 0.6439525893198521,
+   "top3_accuracy": 0.5350269765070733,
+   "test_rows": 47078,
+   "classes_in_macro_average": 773,
+   "hyperparameters": {
+    "model": "xgboost.Booster",
+    "params": {
+     "objective": "multi:softprob",
+     "num_class": 773,
+     "tree_method": "hist",
+     "max_depth": 6,
+     "learning_rate": 0.3,
+     "eval_metric": "mlogloss",
+     "seed": 42,
+     "nthread": 6
+    },
+    "max_rounds": 200,
+    "early_stopping_rounds": 10,
+    "validation": "10 % stratified slice cut from train (random_state=42); classes with < 2 train rows kept in the fit part",
+    "fit_rows": 169480,
+    "val_rows": 18832,
+    "rounds_run": 12,
+    "best_iteration": 1,
+    "trees_in_saved_model": 1546,
+    "best_val_mlogloss": 4.8047220961736,
+    "fit_seconds": 651.4232928752899,
+    "seconds_per_round": 54.28527440627416,
+    "saved_model": "ml/data/processed/generated/xgb_model.json",
+    "saved_model_bytes": 2622918,
+    "note": "model trained on the 90 % fit part (not refit on full train), truncated to the best iteration before saving",
+    "started": "2026-12-07T22:41:32"
+   },
+   "artefact": {
+    "model_file_bytes": 2622918,
+    "model_load_seconds": 0.22357659391127527,
+    "single_vector_predict_ms_dmatrix": {
+     "median": 1.048713456839323,
+     "max": 10.70080092176795,
+     "n": 50
+    },
+    "single_vector_predict_ms_inplace": {
+     "median": 0.7181030232459307,
+     "max": 6.406837026588619,
+     "n": 50
+    },
+    "threads": 6,
+    "top1_agreement_with_training_time_predictions": 1.0
+   }
+  }
+ },
+ "paper_table_iv": {
+  "dt": {
+   "accuracy": 0.9184,
+   "precision_macro": null,
+   "recall_macro": null,
+   "f1_macro": null
+  },
+  "rf": {
+   "accuracy": 0.9567,
+   "precision_macro": null,
+   "recall_macro": null,
+   "f1_macro": null
+  },
+  "xgb": {
+   "accuracy": 0.9743,
+   "precision_macro": 0.9681,
+   "recall_macro": 0.9625,
+   "f1_macro": 0.9653
+  }
+ },
+ "libraries": {
+  "python": "3.11.14",
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "scikit-learn": "1.9.1",
+  "xgboost": "3.2.0"
+ },
+ "dataset_summary": {
+  "corpus": "generated",
+  "source_file": "ml/data/processed/generated/corpus.parquet",
+  "source_sha256": "e2c302cc1ce222f4c015d8f969bc9a43e965d50d7bc6b8ccd18dbb6d87183bde",
+  "seed": 42,
+  "features": 377,
+  "classes": 773,
+  "rows_raw": 246000,
+  "exact_duplicate_rows_removed": 10610,
+  "rows_after_dedup": 235390,
+  "symptoms_per_row_raw": {
+   "min": 1,
+   "max": 19,
+   "mean": 5.951548780487805,
+   "zero_rows": 0,
+   "one_symptom_rows": 1624
+  },
+  "class_sizes_raw": {
+   "classes_present": 773,
+   "min": 125,
+   "median": 316.0,
+   "max": 544,
+   "lt2": 0,
+   "lt5": 0,
+   "lt10": 0,
+   "lt50": 0
+  },
+  "class_sizes_after_dedup": {
+   "classes_present": 773,
+   "min": 109,
+   "median": 298.0,
+   "max": 543,
+   "lt2": 0,
+   "lt5": 0,
+   "lt10": 0,
+   "lt50": 0
+  },
+  "ceiling_raw": {
+   "unique_x": 232795,
+   "x_with_conflicting_labels": 1609,
+   "rows_in_conflicting_x": 6004,
+   "accuracy_ceiling_numerator": 243011,
+   "accuracy_ceiling_denominator": 246000,
+   "accuracy_ceiling": 0.9878495934959349
+  },
+  "ceiling_after_dedup": {
+   "unique_x": 232795,
+   "x_with_conflicting_labels": 1609,
+   "rows_in_conflicting_x": 4204,
+   "accuracy_ceiling_numerator": 232795,
+   "accuracy_ceiling_denominator": 235390,
+   "accuracy_ceiling": 0.9889757423849781
+  },
+  "never_active_symptoms_raw": {
+   "count": 0,
+   "names": []
+  },
+  "never_active_symptoms_after_dedup": {
+   "count": 0,
+   "names": []
+  },
+  "split": {
+   "method": "sklearn train_test_split, stratify=label, test_size=0.2, random_state=42, after de-duplication; classes with < 2 rows go to train only (R2)",
+   "train_rows": 188312,
+   "test_rows": 47078,
+   "classes_train_only_single_row": 0,
+   "classes_in_train": 773,
+   "classes_in_test": 773,
+   "classes_absent_from_test": 0,
+   "xy_pairs_in_both_splits": 0
+  },
+  "outputs": {
+   "train": "ml/data/processed/generated/train.parquet",
+   "test": "ml/data/processed/generated/test.parquet",
+   "symptom_given_disease": "ml/data/processed/generated/symptom_given_disease.npy",
+   "symptom_given_disease_note": "float32 [773 diseases x 377 symptoms], row d = share of disease d's TRAIN rows with symptom s, no smoothing; row order = diseases.json, column order = symptoms.json"
+  },
+  "seconds": 27.990849256515503
+ }
+}

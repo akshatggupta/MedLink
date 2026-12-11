@@ -1,0 +1,87 @@
+{
+ "experiment": "E3 end-to-end pipeline on synthetic held-out complaints",
+ "date": "2026-12-10",
+ "data": {
+  "source": "ml/data/processed/test.parquet",
+  "split": "route A test",
+  "n_rows": 1000,
+  "seed": 42,
+  "active_symptoms_per_row": {
+   "mean": 5.443,
+   "min": 1,
+   "max": 11
+  }
+ },
+ "settings": {
+  "tau": 0.7,
+  "match_margin": 0.02,
+  "top_k": 5,
+  "top_m": 3,
+  "rag_min_sim": 0.4
+ },
+ "llm_provider": "template",
+ "notes": [
+  "Complaints are machine-rendered from the test rows with templates written for this script (not the fine-tuning templates; no verbatim alias phrasings).",
+  "No generative model runs locally and no Groq key is set: extraction is the deterministic fallback (clauses + n-grams -> Eq. 1) and the explanation is the template. The LLM is not involved in any number in this report. No per-provider LLM comparison exists yet.",
+  "Specialty accuracy compares h(predicted top-1) with h(true disease) from disease_specialty.csv (an AI-drafted table); 'specialty_shown' is the specialty the app actually displayed, which red flags override with Emergency Medicine.",
+  "Latency: wall time of Orchestrator.handle_chat in-process (fakeredis, no DB, no HTTP), on a shared laptop under load from other jobs."
+ ],
+ "example_complaints": [
+  "It's been rough lately: cough, constant weakness, weight gain, leg swelling, sharp chest pain, and also fluid retention.",
+  "I came in because of pain during pregnancy, vaginal discharge, vaginal itching, constant vaginal redness, mild vaginal pain, and also suprapubic pain.",
+  "Right now my main problems are skin lesion, skin irritation, noticeable warts, irregular appearing scalp as well as abnormal appearing skin.",
+  "Right now my main problems are elbow pain, leg pain, loss of sensation and wrist pain.",
+  "It's been rough lately: sharp abdominal pain, sharp chest pain, burning abdominal pain as well as blood in stool."
+ ],
+ "extraction": {
+  "micro": {
+   "precision": 0.7744,
+   "recall": 0.9978,
+   "f1": 0.872,
+   "tp": 5431,
+   "fp": 1582,
+   "fn": 12
+  },
+  "macro": {
+   "precision": 0.8023,
+   "recall": 0.998,
+   "f1": 0.8804
+  },
+  "exact_set_match": 0.264
+ },
+ "disease_from_text": {
+  "top1": 0.78,
+  "top5": 0.964
+ },
+ "classifier_from_true_vector": {
+  "top1": 0.833,
+  "top5": 0.974
+ },
+ "specialty": {
+  "accuracy_predicted_top1": 0.925,
+  "accuracy_true_vector_top1": 0.945,
+  "specialty_shown_equals_true": 0.724,
+  "true_disease_missing_from_table": 0
+ },
+ "status_distribution": {
+  "ok": 1000
+ },
+ "urgency_distribution": {
+  "emergency": 255,
+  "routine": 553,
+  "urgent": 110,
+  "self_care": 82
+ },
+ "explanation_provider": {
+  "template": 1000
+ },
+ "latency_ms": {
+  "median": 818.6,
+  "p95": 1291.6,
+  "max": 2377.5
+ },
+ "stage1_cost": {
+  "top1": 0.053,
+  "top5": 0.01
+ }
+}

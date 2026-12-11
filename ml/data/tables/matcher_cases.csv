@@ -1,0 +1,115 @@
+phrase,expected_symptom_or_none
+my head hurts,headache
+my head is pounding,headache
+I've got a splitting headache,headache
+I get headaches in my forehead,frontal headache
+I keep throwing up,vomiting
+I feel like I'm going to puke,nausea
+I feel sick to my stomach,nausea
+I have loose stools,diarrhea
+loose motion since morning,diarrhea
+my nose won't stop running,coryza
+my nose is all stuffed up,nasal congestion
+I'm burning up with a temperature,fever
+I have high fever,fever
+I can't stop coughing,cough
+it stings when I urinate,painful urination
+I have to pee constantly,frequent urination
+I feel like the room is spinning,dizziness
+I'm so tired all the time,fatigue
+I'm totally drained of energy,fatigue
+my throat is really scratchy and sore,sore throat
+I get breathless climbing stairs,shortness of breath
+there's a tight feeling in my chest,chest tightness
+my heart keeps pounding,palpitations
+my lower back is killing me,low back pain
+my knee aches when I walk,knee pain
+my skin is so itchy,itching of skin
+red itchy rash on my arms,skin rash
+I haven't pooped in four days,constipation
+there is blood when I cough,hemoptysis
+my eyes are watering a lot,lacrimation
+sneezing non-stop,sneezing
+I sweat at night and soak the sheets,sweating
+I've been shivering a lot,chills
+I can't fall asleep at night,insomnia
+I feel very low and sad,depression
+I'm constantly worried and anxious,anxiety and nervousness
+my ears are ringing,ringing in ear
+I can't hear properly in my left ear,diminished hearing
+everything looks blurry,diminished vision
+my eyes are bloodshot,eye redness
+my ankle is puffy and swollen,ankle swelling
+my stomach feels bloated,stomach bloating
+acid burning in my chest after food,heartburn
+my gums bleed when brushing,bleeding gums
+food sticks in my throat when I swallow,difficulty in swallowing
+my periods are very painful,painful menstruation
+I missed my period for three months,absence of menstruation
+I had a fit yesterday,seizures
+my hands are tingling,paresthesia
+I have numbness in my feet,loss of sensation
+my joints ache,joint pain
+my muscles are sore,muscle pain
+my whole body is aching,ache all over
+I passed out at work,fainting
+my urine has blood in it,blood in urine
+my poop is black and sticky,melena
+I've lost a lot of weight recently,recent weight loss
+I'm thirsty all the time,thirst
+I wheeze when I breathe,wheezing
+"I can't move my neck, it's so stiff",neck stiffness or tightness
+my ear is aching,ear pain
+toothache in my back tooth,toothache
+white flakes in my hair,dry or flaky scalp
+my hair is thinning,too little hair
+I have a pimple outbreak on my face,acne or pimples
+my mouth is very dry,mouth dryness
+I'm coughing up mucus every morning,coughing up sputum
+my voice has gone croaky,hoarse voice
+my legs are swollen,leg swelling
+my baby won't stop crying,irritable infant
+the skin on my lips is cracking,dry lips
+I have been having a bad cough for the last week,cough
+For two days my throat has been really sore,sore throat
+"Hi doctor, I've had a high temperature since Monday",fever
+Whenever I stand up quickly I feel dizzy,dizziness
+I've been vomiting since this morning,vomiting
+My left knee has been hurting for a month,knee pain
+I can't sleep at night and wake up very early,insomnia
+These days I feel exhausted even after resting,fatigue
+Every time I pee it burns a lot,painful urination
+My nose has been running since the weekend,coryza
+"Doctor, my chest feels tight when I climb stairs",chest tightness
+There is a rash all over my back,skin rash
+I have been constipated for almost a week,constipation
+Lately I keep forgetting where I put things,disturbance of memory
+my head hurts but I don't have a fever,headache
+I have a cough and no fever,cough
+no vomiting but I feel nauseous,nausea
+no fever,none
+I don't have a fever,none
+I do not have any chest pain,none
+denies cough,none
+without any headache,none
+never had seizures,none
+no vomiting or diarrhea,none
+not coughing,none
+no rash on my skin,none
+I have not vomited,none
+no pain when I pee,none
+no nausea at all,none
+how do I learn guitar,none
+draw a heart-shaped box,none
+what is the capital of France,none
+book me a cab to the airport,none
+write a poem about the ocean,none
+what's the weather tomorrow,none
+recommend a good movie,none
+how to bake a chocolate cake,none
+explain quantum computing,none
+my laptop screen is broken,none
+the stock market crashed today,none
+my car's engine is making a strange noise,none
+I need a new phone charger,none
+can you help me with my maths homework,none

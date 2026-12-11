@@ -1,0 +1,38 @@
+# Model artefacts are data, not image layers (P8.1/P8.5).
+#
+# medlink-artifacts holds two folders, mounted with subPath:
+#   artifacts/  <- ml/artifacts   (XGBoost JSON, embeddings, symptoms.json, diseases.json)
+#   tables/     <- ml/data/tables (specialty/urgency table, aliases, ...)
+# medlink-chroma holds the built Chroma directory (<- ml/artifacts/chroma). Each api pod copies it
+# into its own emptyDir at start-up (init container), so replicas never share one SQLite file.
+#
+# Fill both once with artifacts-loader.yaml + `kubectl cp` (see docs/DEPLOYMENT.md).
+#
+# ReadWriteOnce works on a single-node local cluster (Docker Desktop, kind): every api replica
+# lands on the same node. On a multi-node cluster use a ReadOnlyMany/ReadWriteMany storage class
+# (NFS, EFS, Filestore, Azure Files) or bake the artefacts into a separate image.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: medlink-artifacts
+  namespace: medlink
+  labels:
+    app.kubernetes.io/part-of: medlink
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: medlink-chroma
+  namespace: medlink
+  labels:
+    app.kubernetes.io/part-of: medlink
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 2Gi

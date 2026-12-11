@@ -1,13 +1,12 @@
 "use client"
 
 import { useRef } from "react"
-import { motion, useScroll, useTransform } from "framer-motion"
-import { cn } from "@/lib/utils"
+import { motion, useScroll, useTransform, type MotionValue } from "framer-motion"
 
 const features = [
     {
-        title: "AI Diagnostics",
-        description: "Our advanced AI analyzes your symptoms in real-time, providing preliminary insights with 99% accuracy compared to initial triage.",
+        title: "AI Symptom Triage",
+        description: "Describe how you feel in plain words. MedLink recognises your symptoms and lists possible conditions with their probabilities — triage support, not a diagnosis.",
         content: (
             <div className="h-full w-full bg-gradient-to-br from-blue-500 to-cyan-400 rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-xl">
                 AI Analysis Visualization
@@ -15,11 +14,11 @@ const features = [
         ),
     },
     {
-        title: "Instant Connections",
-        description: "Connect with available specialists within minutes. No more waiting weeks for an appointment.",
+        title: "Doctors Near You",
+        description: "See doctors of the recommended specialty on a list or a map, sorted by distance.",
         content: (
             <div className="h-full w-full bg-gradient-to-br from-purple-500 to-pink-400 rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-xl">
-                Video Call Interface
+                Doctors on a Map
             </div>
         ),
     },
@@ -28,7 +27,7 @@ const features = [
         description: "Chat with our health assistant and book appointments directly with your preferred doctor.",
         content: (
             <div className="h-full w-full bg-gradient-to-br from-orange-400 to-red-400 rounded-2xl flex items-center justify-center text-white font-bold text-2xl shadow-xl">
-                Rx Management UI
+                Book an Open Slot
             </div>
         ),
     },
@@ -45,7 +44,6 @@ export function ScrollSection() {
         <section ref={containerRef} className="relative bg-slate-50">
             {features.map((feature, index) => {
                 const targetScale = 1 - (features.length - index) * 0.05
-                const range = [index * 0.25, 1]
 
                 return (
                     <Card
@@ -67,7 +65,7 @@ interface CardProps {
     title: string
     description: string
     content: React.ReactNode
-    progress: any
+    progress: MotionValue<number>
     range: [number, number]
     targetScale: number
 }

@@ -1,0 +1,88 @@
+{
+ "experiment": "E9 ablation: matcher margin delta (docs only)",
+ "date": "2026-12-10",
+ "data": "same 1,000 synthetic complaints as ml/reports/e2e_synthetic.json (seed 42)",
+ "llm_provider": "template",
+ "notes": [
+  "Shipped default is unchanged (delta = 0.02); this only reports.",
+  "delta = None is Eq. 1 as written (no per-phrase margin).",
+  "tau = 0.7 for every run. tau/m grid and MiniLM-vs-ClinicalBERT from the plan's E9 are not run here."
+ ],
+ "runs": {
+  "None": {
+   "extraction": {
+    "micro": {
+     "precision": 0.3328,
+     "recall": 0.9978,
+     "f1": 0.4991,
+     "tp": 5431,
+     "fp": 10887,
+     "fn": 12
+    },
+    "macro": {
+     "precision": 0.4163,
+     "recall": 0.998,
+     "f1": 0.5606
+    },
+    "exact_set_match": 0.019
+   },
+   "disease_from_text": {
+    "top1": 0.541,
+    "top5": 0.831
+   },
+   "status_distribution": {
+    "ok": 1000
+   }
+  },
+  "0.02": {
+   "extraction": {
+    "micro": {
+     "precision": 0.7744,
+     "recall": 0.9978,
+     "f1": 0.872,
+     "tp": 5431,
+     "fp": 1582,
+     "fn": 12
+    },
+    "macro": {
+     "precision": 0.8023,
+     "recall": 0.998,
+     "f1": 0.8804
+    },
+    "exact_set_match": 0.264
+   },
+   "disease_from_text": {
+    "top1": 0.78,
+    "top5": 0.964
+   },
+   "status_distribution": {
+    "ok": 1000
+   }
+  },
+  "0.05": {
+   "extraction": {
+    "micro": {
+     "precision": 0.708,
+     "recall": 0.9978,
+     "f1": 0.8283,
+     "tp": 5431,
+     "fp": 2240,
+     "fn": 12
+    },
+    "macro": {
+     "precision": 0.7566,
+     "recall": 0.998,
+     "f1": 0.8468
+    },
+    "exact_set_match": 0.223
+   },
+   "disease_from_text": {
+    "top1": 0.765,
+    "top5": 0.955
+   },
+   "status_distribution": {
+    "ok": 1000
+   }
+  }
+ }
+}

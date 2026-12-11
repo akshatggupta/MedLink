@@ -1,0 +1,16 @@
+# GPU-only dependencies: BioMedLM QLoRA fine-tuning (ml/notebooks) and the inference server
+# (ml/inference_server). Not installed on the CPU dev machine. Lower bounds checked 2026-12-07:
+# transformers >= 4.56 accepts `dtype=` in from_pretrained; PEFT merges LoRA into bitsandbytes
+# 4-bit weights (dequantize -> add -> requantize); bitsandbytes >= 0.45 has NF4 + double quant on T4.
+torch>=2.6  # transformers refuses torch.load of pytorch_model.bin (BioMedLM ships .bin) below 2.6
+transformers>=4.56
+peft>=0.17
+bitsandbytes>=0.45
+accelerate>=1.0
+safetensors>=0.4
+codecarbon>=2.7
+sentence-transformers>=3.0
+pandas>=2.2
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7

@@ -6,23 +6,23 @@ import { Search, UserPlus, CalendarCheck, MessageSquare } from "lucide-react"
 const steps = [
     {
         icon: Search,
-        title: "Find a Doctor",
-        description: "Search by specialty, location, or name to find the right expert for you.",
+        title: "Describe Symptoms",
+        description: "Chat in everyday language; the assistant suggests which specialty fits.",
     },
     {
         icon: UserPlus,
-        title: "Create Profile",
-        description: "Sign up and build your health profile to keep track of your history.",
+        title: "Find a Doctor",
+        description: "Doctors of that specialty near you, on a list or a map.",
     },
     {
         icon: CalendarCheck,
         title: "Book Appointment",
-        description: "Choose a time that works for you and confirm your booking instantly.",
+        description: "Pick an open slot and confirm. You need an account to book.",
     },
     {
         icon: MessageSquare,
-        title: "Get Care",
-        description: "Connect via video call or visit in-person. Get prescriptions digitally.",
+        title: "Track It",
+        description: "See upcoming and past appointments on your dashboard, then visit the clinic.",
     },
 ]
 
@@ -41,7 +41,7 @@ export function HowItWorks() {
                         Simple Steps to Better Health
                     </h2>
                     <p className="text-lg text-slate-600">
-                        Getting the care you need shouldn't be complicated. We've streamlined the process.
+                        Getting the care you need shouldn&apos;t be complicated. We&apos;ve streamlined the process.
                     </p>
                 </div>
 

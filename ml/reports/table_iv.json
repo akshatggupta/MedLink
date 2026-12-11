@@ -1,0 +1,245 @@
+{
+ "corpus": "public",
+ "test_rows": 37921,
+ "classes_in_test": 698,
+ "classes_total": 773,
+ "macro_average_note": "macro precision/recall/F1 over the classes present in the test split (labels=present, zero_division=0); single-row classes after de-dup are train-only (R2)",
+ "accuracy_ceiling_after_dedup": 0.8958116922492841,
+ "rows_after_dedup": 189647,
+ "models": {
+  "dt": {
+   "accuracy": 0.7558608686479787,
+   "precision_macro": 0.6278417633163136,
+   "recall_macro": 0.6153176969939279,
+   "f1_macro": 0.608644061457346,
+   "top5_accuracy": 0.7707075235357718,
+   "top3_accuracy": 0.7701537406713957,
+   "test_rows": 37921,
+   "classes_in_macro_average": 698,
+   "hyperparameters": {
+    "model": "DecisionTreeClassifier",
+    "params": {
+     "ccp_alpha": 0.0,
+     "class_weight": null,
+     "criterion": "gini",
+     "max_depth": null,
+     "max_features": null,
+     "max_leaf_nodes": null,
+     "min_impurity_decrease": 0.0,
+     "min_samples_leaf": 1,
+     "min_samples_split": 2,
+     "min_weight_fraction_leaf": 0.0,
+     "monotonic_cst": null,
+     "random_state": 42,
+     "splitter": "best"
+    },
+    "fit_seconds": 22.995187520980835,
+    "node_count": 59095,
+    "depth": 278,
+    "leaves": 29548,
+    "value_array_bytes": 365443480,
+    "saved_model": null,
+    "started": "2026-12-07T22:05:30"
+   }
+  },
+  "rf": {
+   "accuracy": 0.7870045621159779,
+   "precision_macro": 0.7097475842372851,
+   "recall_macro": 0.6862044137693718,
+   "f1_macro": 0.6907537678670639,
+   "top5_accuracy": 0.9599694100893964,
+   "top3_accuracy": 0.9285620104955038,
+   "test_rows": 37921,
+   "classes_in_macro_average": 698,
+   "hyperparameters": {
+    "model": "RandomForestClassifier (streamed, exact sklearn construction)",
+    "params": {
+     "bootstrap": true,
+     "ccp_alpha": 0.0,
+     "class_weight": null,
+     "criterion": "gini",
+     "max_depth": null,
+     "max_features": "sqrt",
+     "max_leaf_nodes": null,
+     "max_samples": null,
+     "min_impurity_decrease": 0.0,
+     "min_samples_leaf": 1,
+     "min_samples_split": 2,
+     "min_weight_fraction_leaf": 0.0,
+     "monotonic_cst": null,
+     "n_estimators": 100,
+     "n_jobs": null,
+     "oob_score": false,
+     "random_state": 42,
+     "verbose": 0,
+     "warm_start": false
+    },
+    "tree_seeds_first5": [
+     1608637542,
+     1273642419,
+     1935803228,
+     787846414,
+     996406378
+    ],
+    "trees_built_in_parallel": 2,
+    "node_count": {
+     "min": 71585,
+     "mean": 73243.48,
+     "max": 74671
+    },
+    "value_array_bytes_per_tree": {
+     "mean": 452937680.32,
+     "max": 461765464
+    },
+    "estimated_bytes_all_trees": 45293768032,
+    "fit_seconds_per_tree_mean": 3.057326579093933,
+    "saved_model": null,
+    "note": "100-tree forest too large for RAM (see estimated_bytes_all_trees); trees grown one at a time with sklearn's own seeds and bootstrap, test predict_proba accumulated, trees discarded. Model not saved (app ships XGBoost).",
+    "fit_seconds": 164.14317655563354,
+    "started": "2026-12-07T22:06:40"
+   }
+  },
+  "xgb": {
+   "accuracy": 0.7900899237889296,
+   "precision_macro": 0.5888339502868905,
+   "recall_macro": 0.5781177909780622,
+   "f1_macro": 0.5781259044085973,
+   "top5_accuracy": 0.9597584451886817,
+   "top3_accuracy": 0.927612668442288,
+   "test_rows": 37921,
+   "classes_in_macro_average": 698,
+   "hyperparameters": {
+    "model": "xgboost.Booster",
+    "params": {
+     "objective": "multi:softprob",
+     "num_class": 773,
+     "tree_method": "hist",
+     "max_depth": 6,
+     "learning_rate": 0.3,
+     "eval_metric": "mlogloss",
+     "seed": 42,
+     "nthread": 6
+    },
+    "max_rounds": 200,
+    "early_stopping_rounds": 10,
+    "validation": "10 % stratified slice cut from train (random_state=42); classes with < 2 train rows kept in the fit part",
+    "fit_rows": 136558,
+    "val_rows": 15168,
+    "rounds_run": 53,
+    "best_iteration": 42,
+    "trees_in_saved_model": 33239,
+    "best_val_mlogloss": 0.5786684059516667,
+    "fit_seconds": 2843.620323896408,
+    "seconds_per_round": 53.65321365842279,
+    "saved_model": "ml/artifacts/xgb_model.json",
+    "saved_model_bytes": 60373117,
+    "note": "model trained on the 90 % fit part (not refit on full train), truncated to the best iteration before saving",
+    "started": "2026-12-07T21:17:11"
+   },
+   "artefact": {
+    "model_file_bytes": 60373117,
+    "model_load_seconds": 3.1983062640065327,
+    "single_vector_predict_ms_dmatrix": {
+     "median": 9.195335995173082,
+     "max": 15.270984004018828,
+     "n": 50
+    },
+    "single_vector_predict_ms_inplace": {
+     "median": 9.003247010696214,
+     "max": 38.778101006755605,
+     "n": 50
+    },
+    "threads": 6,
+    "top1_agreement_with_training_time_predictions": 1.0
+   }
+  },
+  "xgb_tuned": {
+   "accuracy": 0.8325202394451623,
+   "precision_macro": 0.7648444144357304,
+   "recall_macro": 0.7707551529114034,
+   "f1_macro": 0.7562653359971321,
+   "top5_accuracy": 0.9738667229239735,
+   "top3_accuracy": 0.9496321299543788,
+   "test_rows": 37921,
+   "classes_in_macro_average": 698,
+   "hyperparameters": {
+    "model": "xgboost.Booster",
+    "params": {
+     "objective": "multi:softprob",
+     "num_class": 773,
+     "tree_method": "hist",
+     "max_depth": 1,
+     "learning_rate": 0.3,
+     "eval_metric": "mlogloss",
+     "seed": 42,
+     "nthread": 6,
+     "min_child_weight": 0,
+     "subsample": 0.3
+    },
+    "overrides_vs_paper_defaults": {
+     "max_depth": 1,
+     "min_child_weight": 0,
+     "subsample": 0.3
+    },
+    "max_rounds": 450,
+    "early_stopping_rounds": 20,
+    "validation": "10 % stratified slice cut from train (random_state=42); classes with < 2 train rows kept in the fit part",
+    "fit_rows": 136558,
+    "val_rows": 15168,
+    "rounds_run": 450,
+    "best_iteration": 448,
+    "trees_in_saved_model": 347077,
+    "best_val_mlogloss": 0.3778576641594164,
+    "fit_seconds": 12353.77018404007,
+    "seconds_per_round": 27.452822631200153,
+    "saved_model": "ml/artifacts/xgb_model_tuned.json",
+    "saved_model_bytes": 182383812,
+    "note": "model trained on the 90 % fit part (not refit on full train), truncated to the best iteration before saving",
+    "started": "2026-12-10T09:30:18"
+   },
+   "artefact": {
+    "model_file_bytes": 182383812,
+    "model_load_seconds": 9.098914779999177,
+    "single_vector_predict_ms_dmatrix": {
+     "median": 52.8922924931976,
+     "max": 62.49367899727076,
+     "n": 50
+    },
+    "single_vector_predict_ms_inplace": {
+     "median": 52.05777200171724,
+     "max": 63.96100799611304,
+     "n": 50
+    },
+    "threads": 6,
+    "top1_agreement_with_training_time_predictions": 1.0
+   }
+  }
+ },
+ "paper_table_iv": {
+  "dt": {
+   "accuracy": 0.9184,
+   "precision_macro": null,
+   "recall_macro": null,
+   "f1_macro": null
+  },
+  "rf": {
+   "accuracy": 0.9567,
+   "precision_macro": null,
+   "recall_macro": null,
+   "f1_macro": null
+  },
+  "xgb": {
+   "accuracy": 0.9743,
+   "precision_macro": 0.9681,
+   "recall_macro": 0.9625,
+   "f1_macro": 0.9653
+  }
+ },
+ "libraries": {
+  "python": "3.11.14",
+  "numpy": "2.4.6",
+  "pandas": "3.1.2",
+  "scikit-learn": "1.9.1",
+  "xgboost": "3.2.0"
+ }
+}

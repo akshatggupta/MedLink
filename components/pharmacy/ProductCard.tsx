@@ -1,10 +1,9 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { ShoppingCart, Plus, Star } from "lucide-react"
+import { Plus, Star } from "lucide-react"
 import { Medicine } from "@/lib/mock-data"
 import { Button } from "@/components/ui/button"
-import Image from "next/image"
 import { useCart } from "@/lib/cart-context"  
 
 interface ProductCardProps {

@@ -1,0 +1,66 @@
+# Alert rules (P8.9). The two the paper names (latency, errors) plus LLM fallback and liveness.
+#
+# Metric sources:
+#   http_requests_total{handler,method,status}         prometheus-fastapi-instrumentator; status is
+#                                                      grouped ("2xx", "5xx"), so match status=~"5.."
+#   http_request_duration_seconds_bucket{handler,method,le}   same library (latency_lowr_buckets)
+#   medlink_llm_fallback_total, medlink_llm_provider_total{provider}   backend/app/metrics.py
+#
+# HighChatLatency needs bucket boundaries around 11 s in http_request_duration_seconds. The
+# library default is (0.1, 0.5, 1) - with it the p95 can never exceed 1 s and the alert can never
+# fire. The api must pass e.g. latency_lowr_buckets=(0.1, 0.25, 0.5, 1, 2, 3, 5, 8, 11, 15, 20, 30, 60)
+# to Instrumentator().instrument(...). See docs/DEPLOYMENT.md.
+#
+# Probe and scrape endpoints are left out of the request/error ratios so they do not dilute them.
+# Unit tests for these rules: alerts.test.yml (`promtool test rules deploy/prometheus/alerts.test.yml`).
+groups:
+  - name: medlink-api
+    rules:
+      - alert: ApiDown
+        expr: up{job="medlink-api"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: MedLink API is down
+          description: Prometheus has failed to scrape the medlink-api target for more than 1 minute.
+
+      - alert: HighChatLatency
+        expr: |
+          histogram_quantile(0.95,
+            sum by (le) (
+              rate(http_request_duration_seconds_bucket{job="medlink-api", handler="/api/v1/chat"}[5m])
+            )
+          ) > 11
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: Chat p95 latency above 11 s
+          description: The 95th percentile latency of POST /api/v1/chat over 5 minutes has been above 11 s (the paper's p95 estimate) for 10 minutes.
+
+      - alert: HighErrorRate
+        expr: |
+          sum(rate(http_requests_total{job="medlink-api", status=~"5..", handler!~"/metrics|/healthz|/readyz"}[5m]))
+          /
+          sum(rate(http_requests_total{job="medlink-api", handler!~"/metrics|/healthz|/readyz"}[5m]))
+          > 0.05
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: API 5xx ratio above 5 %
+          description: More than 5 % of API requests have returned a 5xx status for 5 minutes.
+
+      - alert: LLMFallbackSpike
+        expr: |
+          sum(rate(medlink_llm_fallback_total{job="medlink-api"}[5m]))
+          /
+          sum(rate(medlink_llm_provider_total{job="medlink-api"}[5m]))
+          > 0.20
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: LLM fallback ratio above 20 %
+          description: More than 20 % of LLM calls have fallen back (template or secondary provider) for 10 minutes; check the LLM provider's health and quota.

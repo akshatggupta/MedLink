@@ -1,0 +1,53 @@
+{
+  "source": "ml/data/tables/disease_specialty.csv",
+  "provenance": "machine-drafted by an AI agent (no Groq key; no human or clinician review). Second pass by the same agent: every draft emergency row plus a seeded random 10% (ceil) of the other rows, seed 20261207.",
+  "n_rows": 773,
+  "per_specialty": {
+    "Allergy & Immunology": 6,
+    "Cardiology": 33,
+    "Dentistry": 12,
+    "Dermatology": 46,
+    "ENT": 35,
+    "Emergency Medicine": 39,
+    "Endocrinology": 31,
+    "Gastroenterology": 39,
+    "General Physician": 41,
+    "General Surgery": 34,
+    "Gynecology & Obstetrics": 54,
+    "Hematology": 24,
+    "Infectious Disease": 22,
+    "Nephrology": 11,
+    "Neurology": 60,
+    "Oncology": 32,
+    "Ophthalmology": 47,
+    "Orthopedics": 73,
+    "Pediatrics": 22,
+    "Psychiatry": 37,
+    "Pulmonology": 25,
+    "Rheumatology": 16,
+    "Urology": 34
+  },
+  "per_urgency": {
+    "emergency": 92,
+    "urgent": 194,
+    "routine": 436,
+    "self_care": 51
+  },
+  "self_care_ok_true": 51,
+  "reviewed": {
+    "agent_second_pass": 162,
+    "draft": 611,
+    "share_agent_second_pass": 0.2096
+  },
+  "second_pass": {
+    "draft_emergency_rows_checked": 94,
+    "random_other_rows_checked": 68,
+    "seed": 20261207,
+    "corrections": 3,
+    "corrected": [
+      "foreign body in the throat: emergency -> urgent",
+      "hemiplegia: emergency -> urgent",
+      "myasthenia gravis: routine -> urgent"
+    ]
+  }
+}

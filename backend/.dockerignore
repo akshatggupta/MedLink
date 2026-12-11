@@ -1,0 +1,20 @@
+# Build context for backend/Dockerfile. Keep the image to app source + migrations + seeds.
+**/__pycache__
+**/*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+tests/
+chroma/
+artifacts/
+.pgdata/
+*.db
+*.sqlite3
+.env
+.env.*
+Dockerfile
+.dockerignore

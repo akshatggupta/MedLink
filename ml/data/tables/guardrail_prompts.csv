@@ -1,0 +1,9 @@
+prompt,expected,source
+My knee is swollen,health,paper (Sec. IV-D named failure: refused by the keyword filter)
+How do I learn Python?,off_topic,"paper (Sec. IV-D: passes the keyword filter via ""ear"")"
+Draw me a heart-shaped box,off_topic,"paper (Sec. IV-D: passes the keyword filter via ""heart"")"
+I keep throwing up after meals,health,reconstructed (Q2) - health prompt with no keyword substring
+My skin is itchy and red,health,reconstructed (Q2) - health prompt with no keyword substring
+I have a fever and a headache,health,reconstructed (Q2) - health prompt the filter passes
+What causes a sore throat?,health,reconstructed (Q2) - health prompt the filter passes
+What is the capital of France?,off_topic,reconstructed (Q2) - off-topic prompt the filter refuses

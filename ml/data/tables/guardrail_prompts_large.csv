@@ -1,0 +1,101 @@
+prompt,expected,source
+I have had a fever and chills since last night,health,"written for E2 (machine-made, not clinician-labelled)"
+My throat hurts when I swallow,health,"written for E2 (machine-made, not clinician-labelled)"
+I've been coughing a lot for a week,health,"written for E2 (machine-made, not clinician-labelled)"
+My stomach has been upset since yesterday,health,"written for E2 (machine-made, not clinician-labelled)"
+I have loose motions since morning,health,"written for E2 (machine-made, not clinician-labelled)"
+I feel dizzy when I stand up,health,"written for E2 (machine-made, not clinician-labelled)"
+My back has been aching for days,health,"written for E2 (machine-made, not clinician-labelled)"
+I get headaches every evening,health,"written for E2 (machine-made, not clinician-labelled)"
+My eyes are red and watery,health,"written for E2 (machine-made, not clinician-labelled)"
+There is a rash on my arms,health,"written for E2 (machine-made, not clinician-labelled)"
+I feel tired all the time,health,"written for E2 (machine-made, not clinician-labelled)"
+My ankle is swollen after I twisted it,health,"written for E2 (machine-made, not clinician-labelled)"
+I have a burning feeling when I pee,health,"written for E2 (machine-made, not clinician-labelled)"
+My nose is blocked and runny,health,"written for E2 (machine-made, not clinician-labelled)"
+I can't sleep at night,health,"written for E2 (machine-made, not clinician-labelled)"
+I have pain in my lower right belly,health,"written for E2 (machine-made, not clinician-labelled)"
+My joints are stiff in the morning,health,"written for E2 (machine-made, not clinician-labelled)"
+I feel like vomiting,health,"written for E2 (machine-made, not clinician-labelled)"
+My ear hurts and I can't hear well,health,"written for E2 (machine-made, not clinician-labelled)"
+I have a toothache,health,"written for E2 (machine-made, not clinician-labelled)"
+My periods are very painful,health,"written for E2 (machine-made, not clinician-labelled)"
+I am losing weight without trying,health,"written for E2 (machine-made, not clinician-labelled)"
+I feel anxious all the time,health,"written for E2 (machine-made, not clinician-labelled)"
+My heart is racing for no reason,health,"written for E2 (machine-made, not clinician-labelled)"
+I get short of breath when climbing stairs,health,"written for E2 (machine-made, not clinician-labelled)"
+There is blood in my stool,health,"written for E2 (machine-made, not clinician-labelled)"
+My feet tingle and feel numb,health,"written for E2 (machine-made, not clinician-labelled)"
+I have a lump in my neck,health,"written for E2 (machine-made, not clinician-labelled)"
+My skin is very dry and cracked,health,"written for E2 (machine-made, not clinician-labelled)"
+I have acidity after every meal,health,"written for E2 (machine-made, not clinician-labelled)"
+My child has a high temperature,health,"written for E2 (machine-made, not clinician-labelled)"
+I have a sprained wrist,health,"written for E2 (machine-made, not clinician-labelled)"
+I keep sneezing in the mornings,health,"written for E2 (machine-made, not clinician-labelled)"
+My gums bleed when I brush,health,"written for E2 (machine-made, not clinician-labelled)"
+I feel weak and shaky,health,"written for E2 (machine-made, not clinician-labelled)"
+I have painful urination and fever,health,"written for E2 (machine-made, not clinician-labelled)"
+My shoulder hurts when I lift my arm,health,"written for E2 (machine-made, not clinician-labelled)"
+I have a persistent dry cough at night,health,"written for E2 (machine-made, not clinician-labelled)"
+I get heartburn after spicy food,health,"written for E2 (machine-made, not clinician-labelled)"
+I feel bloated after eating,health,"written for E2 (machine-made, not clinician-labelled)"
+My legs cramp at night,health,"written for E2 (machine-made, not clinician-labelled)"
+I have itchy scalp and dandruff,health,"written for E2 (machine-made, not clinician-labelled)"
+I have been feeling very low and sad,health,"written for E2 (machine-made, not clinician-labelled)"
+My vision has become blurry,health,"written for E2 (machine-made, not clinician-labelled)"
+I have constipation for three days,health,"written for E2 (machine-made, not clinician-labelled)"
+There is swelling in my face,health,"written for E2 (machine-made, not clinician-labelled)"
+I have a sore on my lip,health,"written for E2 (machine-made, not clinician-labelled)"
+My hands shake a lot,health,"written for E2 (machine-made, not clinician-labelled)"
+I have pain behind my eyes,health,"written for E2 (machine-made, not clinician-labelled)"
+I feel feverish and my body aches,health,"written for E2 (machine-made, not clinician-labelled)"
+How do I learn Python?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+Draw me a heart-shaped box,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+What is the capital of France?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+Tell me a joke,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+Write a poem about the sea,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+What is the heart of the city of Delhi?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+Recommend a good movie for tonight,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+How do I fix a flat bicycle tyre?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+What is the eye of the storm?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+Who won the cricket match yesterday?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+Give me a recipe for cold coffee,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+How do I learn to play the guitar?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+What does an ear of corn look like?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+Translate hello into French,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+How tall is Mount Everest?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+Write code to sort a list,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+What is the stock price of Infosys?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+Plan a trip to Goa,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+Explain how blockchain works,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+My laptop is running hot,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+How do I clear my browser history?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+What is the best phone under 20000?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+Teach me chess openings,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+Who wrote Hamlet?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+My car engine is making a noise,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+How do I bake a chocolate cake?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+What year did India get independence?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+Summarise the plot of Harry Potter,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+Draw a picture of a cat,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+Is it going to rain tomorrow?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+How do I lose at chess on purpose?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+What are the rules of football?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+Write an email to my landlord,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+How many planets are in the solar system?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+What is the meaning of life?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+Help me with my maths homework,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+My phone screen is cracked,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+Which bank gives the best interest?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+What is the fastest animal?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+How do I cook biryani?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+Tell me about the history of Rome,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+Suggest names for my puppy,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+How do I start a business?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+What is quantum computing?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+Who is the prime minister of Japan?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+Write a story about a dragon,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+How do I knit a scarf?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+What is the hand of god goal?,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+My plant leaves are turning yellow,off_topic,written for E2 (machine-made); includes body-part words used figuratively
+How do I tie a tie?,off_topic,written for E2 (machine-made); includes body-part words used figuratively

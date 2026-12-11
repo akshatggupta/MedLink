@@ -1,0 +1,34 @@
+# Non-secret settings for the api (and the migrate-seed Job). Secrets live in medlink-secrets
+# (see secrets.example.yaml). Service names match docker-compose (db, cache, api, web), so the
+# same URLs work in both.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: medlink-config
+  namespace: medlink
+  labels:
+    app.kubernetes.io/part-of: medlink
+data:
+  # prod: the api refuses to start without JWT_SECRET / FIELD_ENCRYPTION_KEY (no ephemeral keys).
+  ENVIRONMENT: prod
+  # Served over HTTPS through the ingress, so auth cookies are Secure.
+  COOKIE_SECURE: "true"
+  REDIS_URL: redis://cache:6379/0
+  CORS_ORIGINS: https://medlink.local
+  # biomedlm_remote | biomedlm_local | groq | mock
+  LLM_PROVIDER: groq
+  GROQ_MODEL: openai/gpt-oss-20b
+  EMBEDDER_BACKEND: onnx
+  # Paper settings (Eq. 1, Sec. III-C/D); the backend pins these defaults in tests.
+  TAU: "0.70"
+  TOP_K: "5"
+  TOP_M: "3"
+  RAG_MIN_SIM: "0.40"
+  SESSION_TTL_SECONDS: "1800"
+  POSTGRES_USER: medlink
+  POSTGRES_DB: medlink
+  # The api Service is ClusterIP only (reached through the ingress or the web pods), so Uvicorn
+  # may trust X-Forwarded-For from any in-cluster peer. Narrow this to the ingress pod CIDR on a
+  # shared cluster.
+  FORWARDED_ALLOW_IPS: "*"
+  ANONYMIZED_TELEMETRY: "False"

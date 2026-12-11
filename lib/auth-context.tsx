@@ -1,145 +1,111 @@
-"use client";
+"use client"
 
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useState,
-  ReactNode,
-} from "react";
+/**
+ * Cookie-backed auth (P6.3). The backend sets httpOnly cookies on login; this context only
+ * mirrors `GET /me` in memory. Nothing about the user is written to localStorage.
+ */
 
-// ---------------- TYPES ----------------
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react"
+import { api, ApiError, type User } from "@/lib/api"
 
-type SignupRole = "patient" | "doctor";
+export type SignupRole = "patient" | "doctor"
 
-// Mocking the Firebase User interface to avoid breaking other components
-export interface User {
-  uid: string;
-  email: string | null;
-  displayName: string | null;
-  photoURL: string | null;
+export interface SignupInput {
+  email: string
+  password: string
+  name: string
+  role: SignupRole
+  consent: boolean
 }
 
 interface AuthContextType {
-  user: User | null;
-  loading: boolean;
-  signup: (
-    email: string,
-    password: string,
-    name: string,
-    role: SignupRole
-  ) => Promise<void>;
-  login: (email: string, password: string) => Promise<void>;
-  logout: () => Promise<void>;
+  user: User | null
+  loading: boolean
+  login: (email: string, password: string) => Promise<User>
+  signup: (input: SignupInput) => Promise<User>
+  logout: () => Promise<void>
+  refreshUser: () => Promise<User | null>
 }
 
-// ---------------- CONTEXT ----------------
-
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
-
-// ---------------- PROVIDER ----------------
+const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState<User | null>(null)
+  const [loading, setLoading] = useState(true)
 
-  // ✅ Check for existing session on mount
+  const refreshUser = useCallback(async () => {
+    try {
+      const me = await api.me()
+      setUser(me)
+      return me
+    } catch (e) {
+      // 401 = not logged in; network errors also leave the user logged out in the UI.
+      if (!(e instanceof ApiError)) console.error(e)
+      setUser(null)
+      return null
+    }
+  }, [])
+
   useEffect(() => {
-    const storedUser = localStorage.getItem("medlink_user");
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
+    let alive = true
+    api
+      .me()
+      .then((me) => alive && setUser(me))
+      .catch(() => alive && setUser(null))
+      .finally(() => alive && setLoading(false))
+    return () => {
+      alive = false
     }
-    setLoading(false);
-  }, []);
+  }, [])
 
-  // ✅ MOCK SIGNUP
-  const signup = async (
-    email: string,
-    password: string,
-    name: string,
-    role: SignupRole
-  ) => {
-    // Simulate API delay
-    await new Promise((resolve) => setTimeout(resolve, 500));
+  const login = useCallback(async (email: string, password: string) => {
+    await api.login({ email, password })
+    const me = await api.me()
+    setUser(me)
+    return me
+  }, [])
 
-    const newUser: User = {
-      uid: "mock-uid-" + Math.random().toString(36).substr(2, 9),
-      email,
-      displayName: name,
-      photoURL: null,
-    };
+  const signup = useCallback(
+    async (input: SignupInput) => {
+      if (!input.consent) throw new ApiError(400, "Please read the privacy notice and tick the consent box.")
+      await api.register(input)
+      // Register may or may not set cookies; logging in afterwards works either way.
+      return login(input.email, input.password)
+    },
+    [login],
+  )
 
-    // Save user and role
-    localStorage.setItem("medlink_user", JSON.stringify(newUser));
-    localStorage.setItem(
-      "medlink_user_role",
-      JSON.stringify({
-        uid: newUser.uid,
-        role,
-      })
-    );
-
-    setUser(newUser);
-  };
-
-  // ✅ MOCK LOGIN
-  const login = async (email: string, password: string) => {
-    // Simulate API delay
-    await new Promise((resolve) => setTimeout(resolve, 500));
-
-    // For hardcoded demo, we'll accept any valid input, 
-    // or you could enforce specific credentials like:
-    // if (email !== "admin@medlink.com" || password !== "admin") throw new Error("Invalid credentials");
-
-    const mockUser: User = {
-      uid: "mock-user-123",
-      email,
-      displayName: "Demo User",
-      photoURL: null,
-    };
-
-    // Check if we have a stored role, if not default to patient
-    const storedRole = localStorage.getItem("medlink_user_role");
-    if (!storedRole) {
-      localStorage.setItem(
-        "medlink_user_role",
-        JSON.stringify({
-          uid: mockUser.uid,
-          role: "patient",
-        })
-      );
+  const logout = useCallback(async () => {
+    try {
+      await api.logout()
+    } catch {
+      // ignore: the cookies are cleared server-side when reachable
     }
+    setUser(null)
+  }, [])
 
-    localStorage.setItem("medlink_user", JSON.stringify(mockUser));
-    setUser(mockUser);
-  };
+  const value = useMemo(
+    () => ({ user, loading, login, signup, logout, refreshUser }),
+    [user, loading, login, signup, logout, refreshUser],
+  )
 
-  // ✅ LOGOUT
-  const logout = async () => {
-    localStorage.removeItem("medlink_user");
-    localStorage.removeItem("medlink_user_role");
-    setUser(null);
-  };
-
-  const value: AuthContextType = {
-    user,
-    loading,
-    signup,
-    login,
-    logout,
-  };
-
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
 
-// ---------------- HOOK ----------------
-
 export function useAuth() {
-  const context = useContext(AuthContext);
+  const context = useContext(AuthContext)
+  if (!context) throw new Error("useAuth must be used inside AuthProvider")
+  return context
+}
 
-  if (!context) {
-    throw new Error("useAuth must be used inside AuthProvider");
-  }
+/** Where a user of this role lands after login. */
+export function homeForRole(role: User["role"] | undefined): string {
+  return role === "doctor" ? "/doctor-dashboard" : "/dashboard"
+}
 
-  return context;
+/** Only allow same-site relative return paths (no open redirects). */
+export function safeNext(next: string | null | undefined): string | null {
+  if (!next) return null
+  if (!next.startsWith("/") || next.startsWith("//") || next.startsWith("/\\")) return null
+  return next
 }

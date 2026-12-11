@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "medlink-backend"
+version = "0.1.0"
+requires-python = ">=3.11"
+description = "MedLink FastAPI service: auth, doctors, appointments and the four-stage triage pipeline"
+dependencies = [
+  "fastapi", "uvicorn[standard]", "sqlalchemy[asyncio]", "asyncpg", "alembic",
+  "pydantic", "pydantic-settings", "redis", "pyjwt", "pwdlib[argon2]", "cryptography",
+  "xgboost", "numpy", "chromadb", "onnxruntime", "tokenizers", "httpx", "pyyaml",
+  "prometheus-fastapi-instrumentator", "prometheus-client",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*", "seeds*"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-asyncio", "ruff", "fakeredis", "pgserver"]
+# scripts/run-local.sh: embedded Postgres + in-process store when no Redis server exists
+local = ["fakeredis", "pgserver"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+markers = ["integration: needs network, GPU, real index or real services; skipped by default"]
+addopts = "-m 'not integration'"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
